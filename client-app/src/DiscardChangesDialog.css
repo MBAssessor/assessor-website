@@ -1,0 +1,5 @@
+.customs-dialog.discard-changes-dialog{box-sizing:border-box;width:min(460px,94vw);max-height:90vh;border:1px solid #999;border-radius:6px;background:#f0f0f0;color:#111;padding:14px;font:14px/1.4 Arial,sans-serif}
+.discard-changes-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.discard-changes-dialog h3{font:14px Arial,sans-serif;margin:0}
+.discard-changes-dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.discard-changes-dialog button{background:linear-gradient(#fff,#e5e5e5);color:#111;border:1px solid #aaa;border-bottom:2px solid #999;border-radius:0;min-height:28px;padding:3px 10px;font:14px Arial,sans-serif}

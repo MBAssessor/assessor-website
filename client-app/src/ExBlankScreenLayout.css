@@ -1,0 +1,151 @@
+/* Screen controls use the existing native EX coordinate system.
+   Keep the printed reference geometry and every field binding unchanged. */
+@media screen {
+  .desktop-page .customs-sheet-mode > .customs-toolbar,
+  .desktop-page .customs-sheet-mode .sad-sheet-tabs.ex-native-navigator {
+    position: static;
+    inset: auto;
+  }
+  .desktop-page .customs-sheet-mode .ex-native-navigator {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    height: auto;
+    padding: 6px 8px;
+  }
+  .desktop-page .customs-sheet-mode .ex-native-navigator label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .desktop-page .customs-sheet-mode .sad-scroll {
+    min-width: 0;
+    max-width: 100%;
+    overflow: auto;
+  }
+  .desktop-page .customs-sheet-mode .ex-native-sheet input,
+  .desktop-page .customs-sheet-mode .ex-native-sheet textarea {
+    box-sizing: border-box;
+    min-height: 0;
+    scroll-margin-top: 180px;
+  }
+  .desktop-page .customs-sheet-mode .ex-native-sheet input:disabled,
+  .desktop-page .customs-sheet-mode .ex-native-sheet button:disabled {
+    color: var(--wa-muted, #52616b);
+    opacity: 1;
+  }
+  /* AEO controls must end before the following name line starts. */
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="2 · AEO"]),
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="8 · AEO"]) {
+    height: 17px !important;
+  }
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="14 · AEO"]) {
+    top: 243px !important;
+    height: 15px !important;
+  }
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="14 · Deklarantas"]) {
+    top: 242px !important;
+    height: 14px !important;
+  }
+  /* Keep list controls in their header row, away from the transport inputs. */
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="18 · Transporto priemonių sąrašas"]),
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="18 · Atverti transporto sąrašą"]),
+  .desktop-page .ex-native-sheet > .ex-native-control:has(button[title="Šiame EX profilyje leidžiama viena aktyvioji transporto priemonė"]) {
+    height: 14px !important;
+  }
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="18 · Transporto priemonės numeris"]) {
+    top: 308px !important;
+    height: 18px !important;
+  }
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="21 · Transporto priemonės numeris"]) {
+    top: 341px !important;
+    height: 18px !important;
+  }
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="20 · Pristatymo vieta"]) {
+    top: 308px !important;
+    height: 17px !important;
+  }
+  /* Signature lines are 19px apart; a 21px field covered its neighbour. */
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="54 · Deklaranto atstovas, pirma eilutė"]),
+  .desktop-page .ex-native-sheet > .ex-native-control:has([aria-label="54 · Deklaranto atstovas, antra eilutė"]) {
+    height: 19px !important;
+  }
+  /* Hit areas must stay inside their printed row, including border width. */
+  .desktop-page .customs-paper .ex-native-sheet button {
+    box-sizing: border-box;
+    min-height: 0;
+    vertical-align: top;
+  }
+  .desktop-page .ex-native-control > button {
+    display: block;
+  }
+  .desktop-page .ex-native-sheet .customs-code-trigger {
+    height: 100%;
+    margin: 0;
+    top: 0;
+    right: 0;
+    position: absolute;
+  }
+  .desktop-page .ex-native-sheet .customs-code-trigger > button {
+    height: 100%;
+    display: block;
+  }
+  .desktop-page .ex-native-sheet button[aria-label="34b · Pasirinkti kilmės regioną iš 7LT"] {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 12px;
+    height: 100%;
+  }
+  .desktop-page .ex-native-control:has([aria-label="30 · Suderinta (vietinė blanko žyma)"]) {
+    height: 11px !important;
+  }
+  .desktop-page .ex-native-sheet .ex-agreed-location {
+    display: flex;
+    height: 11px;
+  }
+  .desktop-page .ex-native-sheet input[aria-label="30 · Suderinta (vietinė blanko žyma)"] {
+    width: 12px !important;
+    height: 11px !important;
+    display: block;
+    vertical-align: top;
+  }
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="31 · Pakuočių skaičius"]),
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="31 · Pakuotės rūšis"]),
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label^="31 · Visos pakuotės"]),
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="31 · Vidinės pakuotės skaičius"]),
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="31 · Vidinės pakuotės rūšis"]),
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="31 · Pakuočių aprašymas"]) {
+    height: 19px !important;
+  }
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="31 · Prekės aprašymas"]) {
+    height: 44px !important;
+  }
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="31 · Kiekio aprašymas"]) {
+    height: 14px !important;
+  }
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="37 · Prašoma procedūra"]) {
+    width: 24px !important;
+  }
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="40 · Ankstesnių dokumentų sąrašas"]),
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="40 · Atverti dokumentų sąrašą"]) {
+    height: 13px !important;
+  }
+  .desktop-page .ex-native-goods-controls > .ex-native-control:has([aria-label="41 · Papildomas matavimo vienetas"]) {
+    width: 50px !important;
+  }
+  .desktop-page .ex-native-goods-controls > .ex-native-control[style*="top: 564px"] {
+    height: 14px !important;
+  }
+  .desktop-page .ex-native-goods-controls > .ex-native-control[style*="top: 583px"],
+  .desktop-page .ex-native-goods-controls > .ex-native-control[style*="top: 628px"] {
+    height: 17px !important;
+  }
+  .desktop-page .ex-native-sheet .customs-code-trigger > button::after,
+  .desktop-page .ex-native-sheet .ex-declarant-picker button::after,
+  .desktop-page .ex-native-sheet .ex-native-code-link button {
+    color: #8b3434;
+  }
+}

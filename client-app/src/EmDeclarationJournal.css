@@ -1,0 +1,123 @@
+.em-workspace .em-journal input{background:#fff;color:#17222c;border:1px solid #8b98a4;border-radius:2px;padding:5px 7px;max-width:220px}
+.em-workspace .em-journal .em-toolbar{align-items:end}
+.em-workspace .em-journal label{display:flex;flex-direction:column;gap:4px}
+.em-workspace .em-journal .em-configurable-table{min-width:0;max-width:none;table-layout:fixed}
+.em-workspace .em-journal .em-configurable-table small{white-space:inherit;overflow-wrap:inherit}
+.em-workspace .em-columns-panel{margin:12px 0;padding:12px;border:1px solid #9caab6;background:#f8fafc}
+.em-workspace .em-columns-editor{width:100%;min-width:650px;border-collapse:collapse;color:#17222c}
+.em-workspace .em-columns-editor th,.em-workspace .em-columns-editor td{padding:5px 8px;text-align:left;border:1px solid #bdc7d0}
+.em-workspace .em-columns-editor input[type=number]{width:95px}
+.em-workspace .em-columns-panel h4{margin-top:0}
+.em-workspace .em-column-fields{border:0;padding:0;margin:0;min-width:0}
+.em-workspace .em-journal small{display:block;color:#465565;font-size:11px;margin-top:5px}
+.em-workspace .em-journal tr[aria-selected=true]{background:#e4edf5}
+.em-workspace .em-journal-detail{border:1px solid #9caab6;background:#fff;margin-top:18px;padding:16px;color:#182532}
+.em-workspace .em-journal-split{display:grid;grid-template-columns:minmax(210px,28%) minmax(0,1fr);gap:20px;margin-top:14px}
+.em-workspace .em-journal-split nav button{display:block;width:100%;text-align:left;margin-bottom:7px}
+.em-workspace .em-journal button[aria-current=true],.em-workspace .em-journal button[aria-pressed=true]{background:#dce8f3;border-color:#476e91;color:#102d45}
+.em-workspace .em-journal pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f7;border:1px solid #aab7c2;padding:14px;max-height:420px;overflow:auto;color:#17222c}
+.em-workspace .em-journal .em-hash{font:12px monospace;overflow-wrap:anywhere}
+@media(max-width:900px){.em-workspace .em-journal-split{grid-template-columns:1fr}}
+
+/* Compact journal: keep explanations available without pushing down records. */
+.em-workspace .em-journal{padding:0 10px 10px}
+.em-workspace .em-journal .em-group-heading{margin:0 -10px 7px}
+.em-workspace .em-journal-controls{display:flex;flex-wrap:wrap;align-items:start;gap:6px 14px;margin-bottom:8px}
+.em-workspace .em-journal-controls .em-columns{min-width:0}
+.em-workspace .em-journal-controls .em-columns:has(button[aria-expanded=true]){flex-basis:100%;order:2}
+.em-workspace .em-journal-controls [role=status]{font-size:12px;margin:4px 0}
+.em-workspace .em-journal-help{font-size:12px;flex:1;min-width:160px;padding:4px 0;color:#384e60}
+.em-workspace .em-journal-help summary{cursor:pointer;max-width:max-content;text-decoration:underline;text-underline-offset:3px}
+.em-workspace .em-journal-help p{line-height:1.5;margin:7px 0;max-width:78ch}
+.em-workspace .em-journal .em-toolbar{gap:6px 8px;margin:7px 0}
+.em-workspace .em-journal label{gap:2px;font-size:12px;min-width:0}
+.em-workspace .em-journal input,.em-workspace .em-journal select{min-height:28px;padding:3px 5px;font-size:12px}
+.em-workspace .em-journal button:not(.em-nav-button){padding:4px 8px;border-radius:2px;font-size:12px}
+.em-workspace .em-journal .em-window-page>p[role=status]{margin:6px 0;font-size:12px}
+.em-workspace .em-journal .em-window-page>.em-grid-scroll{max-height:clamp(230px,48vh,520px);overflow:auto;scrollbar-gutter:stable;border:1px solid #a8b4bf;isolation:isolate}
+.em-workspace .em-journal .em-configurable-table{font-size:12px;border-collapse:separate;border-spacing:0}
+.em-workspace .em-journal .em-configurable-table th,.em-workspace .em-journal .em-configurable-table td{padding:4px 6px;border-width:0 1px 1px 0;height:29px;vertical-align:middle}
+.em-workspace .em-journal .em-configurable-table thead th{position:sticky;top:0;z-index:3;background:#dedede;box-shadow:0 1px #8f9eab}
+.em-workspace .em-journal .em-configurable-table tbody tr{--em-row-bg:#fff}
+.em-workspace .em-journal .em-configurable-table tbody tr:nth-child(even){--em-row-bg:#f3f6f8}
+.em-workspace .em-journal .em-configurable-table tbody tr:hover{--em-row-bg:#eaf2f9}
+.em-workspace .em-journal .em-configurable-table tbody tr[aria-selected=true]{--em-row-bg:#dceaf5}
+.em-workspace .em-journal .em-configurable-table tbody td{background:var(--em-row-bg)}
+.em-workspace .em-journal .em-configurable-table tr>:first-child{position:sticky;left:0;z-index:2}
+.em-workspace .em-journal .em-configurable-table tr>:nth-child(2){position:sticky;left:var(--em-first-width);z-index:2;box-shadow:2px 0 2px #73849555}
+.em-workspace .em-journal .em-configurable-table thead tr>:nth-child(-n+2){z-index:4}
+.em-workspace .em-journal .em-configurable-table small{margin-top:1px;font-size:10px}
+.em-workspace .em-journal-detail{margin-top:10px;padding:10px}
+.em-workspace .em-journal-detail h4{margin:0 0 5px}
+.em-workspace .em-journal-split{gap:10px;margin-top:8px}
+.em-workspace .em-journal-split>nav,.em-workspace .em-message-content{max-height:clamp(240px,55vh,640px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;min-width:0;border:1px solid #aab7c2;background:#fff;padding:7px;box-sizing:border-box}
+.em-workspace .em-journal-split>nav:focus-visible,.em-workspace .em-message-content:focus-visible{outline:2px solid #17649c;outline-offset:2px}
+.em-workspace .em-message-tree-heading{display:flex;align-items:stretch;gap:3px}
+.em-workspace .em-journal-split .em-message-tree-heading>button{margin-bottom:0}
+.em-workspace .em-journal-split .em-message-tree-heading>.em-message-tree-toggle{flex:0 0 26px;width:26px;padding:2px;text-align:center;align-self:stretch}
+.em-workspace .em-message-tree-heading>button:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.em-workspace .em-message-tree-branch+ .em-message-tree-branch{margin-top:7px}
+.em-workspace .em-message-tree-branch>ul{list-style:none;margin:4px 0 0 13px;padding-left:12px;border-left:1px solid #aab7c2}
+.em-workspace .em-message-tree-branch>ul[hidden]{display:none}
+.em-workspace .em-journal-split .em-message-tree-branch li>button{margin-bottom:2px}
+.em-workspace .em-message-tree-branch li{margin-bottom:6px;overflow-wrap:anywhere}
+.em-workspace .em-message-content>h5{margin:0 0 8px}
+.em-workspace .em-message-content pre{max-height:none;overflow:visible}
+.em-workspace .em-archive-copies{margin-top:10px;border:1px solid #aab7c2;background:#f5f7f9;padding:7px}
+.em-workspace .em-archive-copies>summary{cursor:pointer;font-size:12px;font-weight:600;color:#17222c}
+.em-workspace .em-archive-copies>.em-record-messages{margin-top:8px}
+.em-workspace .em-journal .em-configurable-table tbody tr:focus-visible{outline:2px solid #17649c;outline-offset:-2px}
+@media(max-width:900px){.em-workspace .em-journal-split>nav{max-height:220px}.em-workspace .em-message-content{max-height:65vh}}
+@media(max-width:560px){
+ .em-workspace .em-journal .em-configurable-table tr>:nth-child(2){position:static;box-shadow:none}
+ .em-workspace .em-journal .em-toolbar label{flex:1 1 130px}
+}
+.em-workspace .em-reading{display:inline-block;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:650;white-space:nowrap}
+.em-workspace .em-reading.is-unread{background:#e0edff;color:#123b74;border:1px solid #7398c9}
+.em-workspace .em-reading.is-read{background:#f0f2f4;color:#45515e;border:1px solid #aeb8c2}
+.em-workspace .em-reading-action{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.em-workspace .em-list-ribbon{display:flex;position:relative;align-items:center;gap:9px;padding:6px 9px 19px;border:1px solid #9caab6;border-radius:3px;background:linear-gradient(#f7f9fa,#dce3e7);color:#17222c}
+.em-workspace .em-list-ribbon>button:first-child{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:55px;padding:2px 8px}
+.em-workspace .em-filter-funnel{font-size:23px;line-height:24px;color:#586a77}
+.em-workspace .em-list-ribbon label{font-size:11px;gap:2px}
+.em-workspace .em-ribbon-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:10px;background:#aab6bf;color:#17222c;line-height:15px}
+.em-workspace .em-journal .em-advanced-filters[hidden]{display:none}
+.em-workspace .em-journal .em-advanced-filters{padding:7px;border:1px solid #aab6bf;background:#f4f6f8}
+.em-workspace .em-filter-profiles{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.em-workspace .em-filter-profiles select{max-width:220px}
+.em-workspace .em-profile-save{flex-basis:100%;padding:8px;background:#f7f9fa;border:1px solid #9caab6;display:flex;align-items:end;gap:7px;flex-wrap:wrap}
+.em-workspace .em-profile-save p{flex-basis:100%;margin:0;font-size:11px}
+.em-workspace .em-profile-filter-fields{display:flex;align-items:end;gap:7px;flex-wrap:wrap;border:0;padding:0;margin:0;min-width:0}
+.em-daily-print-backdrop{position:fixed;inset:0;z-index:1600;background:#0005;display:grid;place-items:center;padding:16px}.em-daily-print-dialog{background:#f8f8f8;border:1px solid #888;box-shadow:0 8px 30px #0005;width:min(1000px,96vw);max-height:94vh;overflow:auto;padding:16px;box-sizing:border-box}.em-daily-print-dialog>header{display:flex;justify-content:space-between;align-items:center;gap:12px}.em-daily-print-dialog h2{margin:0 0 12px;font-size:19px}.em-daily-print-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.em-daily-print-filters label{display:flex;flex-direction:column;gap:4px}.em-print-scope{background:#eef5fa;border:1px solid #aac2d2;padding:10px;margin:8px 0}.em-print-scope p{margin:5px 0}.em-print-volume-warning{background:#fff3d6;border:2px solid #b07811;padding:12px;margin:10px 0}.em-print-volume-warning button{margin-right:10px}.em-daily-print-dialog .avp-print-preview{width:100%;height:420px;background:white;border:1px solid #999}@media print{.em-daily-print-backdrop{display:none!important}}
+
+.em-workspace .em-journal .em-daily-print-dialog .avp-print-reference label{display:flex;flex-direction:row;align-items:center;gap:7px;margin:4px 0}.em-workspace .em-journal .em-daily-print-dialog input[type=checkbox]{width:16px;height:16px;min-height:16px;margin:0;flex:none}.em-workspace .em-journal .em-daily-print-dialog .avp-print-font input{width:60px}.em-workspace .em-journal .em-daily-print-dialog .avp-print-margins input{width:70px}.em-print-layout-details{border:1px solid #bbb;padding:8px;margin:10px 0}.em-print-layout-details>summary{cursor:pointer;font-weight:600}
+
+/* The merged Linux workspace navigation sits outside .em-workspace. */
+.em-live-additions > nav[aria-label="EM darbo sritys"] { color-scheme: light; }
+.em-live-additions > nav[aria-label="EM darbo sritys"] button { background: #f4f6f8; color: #17222c; border: 1px solid #8b98a4; border-radius: 2px; padding: 6px 12px; font: 13px Arial, sans-serif; }
+.em-live-additions > nav[aria-label="EM darbo sritys"] button[aria-pressed="true"] { background: #c9dfef; color: #102d45; border-color: #476e91; font-weight: 700; }
+.em-live-additions > nav[aria-label="EM darbo sritys"] button:hover:not(:disabled) { background: #fff2cf; color: #17222c; border-color: #8b6b24; }
+.em-live-additions > nav[aria-label="EM darbo sritys"] button:focus-visible { outline: 2px solid #17649c; outline-offset: 2px; }
+.em-live-additions > nav[aria-label="EM darbo sritys"] button:disabled { background: #e4e7ea; color: #5c6872; cursor: default; }
+
+/* Header edge resizing; existing sticky header/column positions stay intact. */
+.em-workspace .em-journal .em-configurable-table thead th{padding-right:13px;box-sizing:border-box}
+.em-workspace .em-journal .em-column-title{display:block;overflow:hidden;text-overflow:ellipsis}
+.em-workspace .em-journal .em-column-resize{position:absolute;right:0;top:0;bottom:0;width:9px;cursor:col-resize;touch-action:none;user-select:none;border-right:2px solid #718498;box-sizing:border-box;z-index:1}
+.em-workspace .em-journal .em-column-resize:hover,.em-workspace .em-journal .em-column-resize:focus-visible{background:#bed5eb;outline:2px solid #174e7b;outline-offset:-2px}
+.em-workspace .em-journal .em-column-resize[aria-disabled=true]{cursor:wait;opacity:.5}
+@media print{.em-workspace .em-journal .em-column-resize{display:none}}
+/* The narrow layout unpins column two; retain its local resize container. */
+@media(max-width:560px){.em-workspace .em-journal .em-configurable-table thead tr>:nth-child(2){position:relative;left:auto;top:auto}}
+
+/* Keep journal state mounted while independent read-only windows are open. */
+.em-workspace .em-journal .em-window-page[hidden]{display:none!important}
+.em-workspace .em-open-windows{display:flex;flex-wrap:wrap;gap:4px;margin:0 -10px 8px;padding:7px 10px;background:#d7e0e7;border-bottom:1px solid #8b9caa}
+.em-workspace .em-open-windows>span{display:inline-flex;max-width:100%}
+.em-workspace .em-open-windows button{background:#f5f7f9;color:#17222c;border:1px solid #8b9caa;overflow-wrap:anywhere}
+.em-workspace .em-journal tbody tr[tabindex]{cursor:default}
+.em-workspace .em-journal tbody tr[tabindex]:focus-visible{outline:2px solid #225d92;outline-offset:-2px}
+.em-workspace .em-journal .em-journal-row-help{font-size:12px;color:#465565;margin:8px 0}
+.em-workspace .em-journal .em-record-window{background:#f8fafb;border:1px solid #a8b4be;padding:12px;min-width:0}
+.em-workspace .em-journal .em-journal-split nav ul{padding-left:12px;list-style:none;margin:0 0 12px}
+.em-workspace .em-journal .em-journal-split nav li{margin-bottom:8px}

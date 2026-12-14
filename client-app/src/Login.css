@@ -1,0 +1,7 @@
+.login-screen,.login-loading{min-height:100vh;min-height:100dvh;background:#0b1220;color:#e2e8f0;box-sizing:border-box}
+.login-screen{display:flex;align-items:center;justify-content:center;padding:24px;font-family:Arial,sans-serif}
+.login-box{width:100%;max-width:520px}.login-box h1{margin:0 0 18px;font-size:clamp(28px,5vw,42px)}
+.login-card{padding:24px;border:1px solid #334155;border-radius:12px;background:#020617}.login-card h2{margin:0 0 20px}
+.login-card label{display:block;margin:0 0 6px}.login-card input{display:block;box-sizing:border-box;width:100%;padding:11px;margin:0 0 18px;background:#fff;color:#111827;border:1px solid #94a3b8;border-radius:4px;font-size:16px}
+.login-card button{padding:11px 20px;background:#1d4ed8;color:#fff;border:1px solid #3b82f6;border-radius:5px;cursor:pointer;font-size:16px}.login-card button:disabled{opacity:.65;cursor:wait}
+.login-card :focus-visible{outline:3px solid #60a5fa;outline-offset:2px}.login-error{padding:12px;border:1px solid #b91c1c;background:#2a0f12;color:#fecaca;border-radius:5px;overflow-wrap:anywhere}

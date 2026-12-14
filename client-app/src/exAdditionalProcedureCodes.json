@@ -1,0 +1,1006 @@
+{
+  "source": {
+    "label": "Įdiegtos Avildos EX papildomų procedūrų žinyno kopija",
+    "snapshot_date": "2026-09-27",
+    "database": "classif.db",
+    "tables": [
+      "imdas_8CMP",
+      "imdas_20lt"
+    ],
+    "database_sha256": "a876816682181c65cf77690a3e292efc9493e0bdf1d4ec296eb3f0376096da55",
+    "view": "imdas_additionalexportprocedures",
+    "join": "imdas_8CMP.code = imdas_20lt.code3",
+    "notice": "Atranka pagal įdiegtą žinyno kopiją ir datą; tai nėra visų muitinės taisyklių patikra."
+  },
+  "codes": [
+    {
+      "code": "0I9",
+      "description": "Prekėms taikomi mokesčiai Lietuvos muitinės turimomis priemonėmis negali būti apskaičiuoti automatiniu būdu, naudojantis LITAR sistemos duomenimis: kiti neautomatinio mokesčių skaičiavimo atvejai",
+      "national": 1,
+      "validfrom": "2017-07-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "code": "0N9",
+      "description": "Prekėms taikomi mokesčiai Lietuvos muitinės turimomis priemonėmis negali būti apskaičiuoti automatiniu būdu, naudojantis LITAR sistemos duomenimis: reeksportuojamos laikinai įvežtos prekės, kurios buvo iš dalies neapmokestintos importo muitais",
+      "national": 1,
+      "validfrom": "2017-07-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "code": "0T9",
+      "description": "Prekėms taikomi mokesčiai Lietuvos muitinės turimomis priemonėmis negali būti apskaičiuoti automatiniu būdu, naudojantis LITAR sistemos duomenimis:skirtingoms muitų tarifo subpozicijoms priskiriamų prekių deklaravimas pagal vieną subpociziją, jei siuntoje esančios prekės yra priskiriamos muitų tarifo subpozicijoms, kurioms taikomas pagal skirtingus matavimo vienetus apskaičiuotas specifinis muitas arba jei siuntoje esančios prekės yra priskiriamos muitų tarifo subpozicijoms, kurioms taikomas ad valorem muitas ir specifinis muitas",
+      "national": 1,
+      "validfrom": "2017-07-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "code": "A51",
+      "description": "Perdirbti produktai, gauti iš pieno ir pieno produktų",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "A52",
+      "description": "Perdirbtieji produktai, kuriems įforminta laikinojo įvežimo perdirbti procedūra (tik PVM)",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "A53",
+      "description": "Perdirbtieji produktai, kuriems įforminta laikinojo įvežimo perdirbti procedūra, skirti naudoti karo pramonėje užsienyje",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "B51",
+      "description": "Prekės, kurios buvo importuotos įforminus laikinojo įvežimo perdirbti procedūrą (IP) ir eksportuotos remontuoti įforminus laikinojo išvežimo perdirbti (OP) procedūrą",
+      "national": 0,
+      "validfrom": "2024-08-28 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "B52",
+      "description": "Prekės, kurios buvo importuotos įforminus laikinojo įvežimo perdirbti (IP) procedūrą ir eksportuotos, kad būtų pakeistos pagal garantiją",
+      "national": 0,
+      "validfrom": "2024-08-28 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "B53",
+      "description": "Laikinasis išvežimas perdirbti (OP) pagal susitarimus su trečiosiomis šalimis, kuris gali būti derinamas su PVM laikinuoju išvežimu perdirbti (OP)",
+      "national": 0,
+      "validfrom": "2024-08-28 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "B54",
+      "description": "Tik PVM laikinasis išvežimas perdirbti",
+      "national": 0,
+      "validfrom": "2024-08-28 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "C51",
+      "description": "Naminiai gyvūnai, išvežami perkeliant žemės ūkio veiklą iš Sąjungos į trečiąją šalį",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "C52",
+      "description": "Pašarai, išvežami kartu su gyvūnais",
+      "national": 0,
+      "validfrom": "2024-08-28 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "E51",
+      "description": "Sutarties dėl Europos Sąjungos veikimo I priede išvardyti žemės ūkio produktai, už kuriuos prašoma eksporto grąžinamųjų išmokų, skiriamų pateikus eksporto sertifikatą",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "E52",
+      "description": "Sutarties dėl Europos Sąjungos veikimo I priede išvardyti žemės ūkio produktai, už kuriuos prašoma grąžinamųjų eksporto išmokų, skiriamų nereikalaujant pateikti eksporto sertifikato",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "E53",
+      "description": "Sutarties dėl Europos Sąjungos veikimo I priede išvardyti mažais kiekiais eksportuojami žemės ūkio produktai, už kuriuos prašoma grąžinamųjų eksporto išmokų, skiriamų nereikalaujant pateikti eksporto sertifikato",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "E61",
+      "description": "Į Sutarties dėl Europos Sąjungos veikimo I priedą neįtraukti perdirbtieji žemės ūkio produktai, už kuriuos prašoma grąžinamųjų eksporto išmokų, skiriamų pateikus gražinamųjų išmokų sertifikatą",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "E62",
+      "description": "Į Sutarties dėl Europos Sąjungos veikimo I priedą neįtraukti perdirbtieji žemės ūkio produktai, už kuriuos prašoma grąžinamųjų eksporto išmokų, skiriamų nereikalaujant pateikti gražinamųjų išmokų sertifikato",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "E63",
+      "description": "Į Sutarties dėl Europos Sąjungos veikimo I priedą neįtraukti mažais kiekiais eksportuojami perdirbtieji žemės ūkio produktai, už kuriuos prašoma grąžinamųjų eksporto išmokų, skiriamų nereikalaujant pateikti gražinamųjų išmokų sertifikato",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "E71",
+      "description": "Mažais kiekiais eksportuojami žemės ūkio produktai, už kuriuos prašoma eksporto grąžinamųjų išmokų ir į kuriuos neatsižvelgiama apskaičiuojant minimalias patikrinimų normas.",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "F51",
+      "description": "Karinės paskirties eksportas",
+      "national": 0,
+      "validfrom": "2024-08-28 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "F61",
+      "description": "Maisto produktų tiekimas ir degalų atsargų pildymas",
+      "national": 0,
+      "validfrom": "2024-08-28 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "F62",
+      "description": "Prekių, už kurias gali būti skiriamos grąžinamosios išmokos, sandėliavimas",
+      "national": 0,
+      "validfrom": "2024-08-28 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "F63",
+      "description": "Produktų pristatymas į maisto tiekimo saugyklą (Komisijos reglamento (EB) Nr. 612/2009 ( 1 ) 37–40 straipsniai)",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "F64",
+      "description": "Prekių, skirtų sandėliuoti, išvežimas iš maisto tiekimo saugyklos",
+      "national": 0,
+      "validfrom": "2026-03-25 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "F65",
+      "description": "Kodekso 177 straipsnyje numatytas muitinės deklaracijų surašymo supaprastinimas, taikomas prekėms, priskiriamoms skirtingoms muitų tarifo subpozicijoms",
+      "national": 0,
+      "validfrom": "2026-06-18 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    },
+    {
+      "code": "F75",
+      "description": "Prekės, siunčiamos vykdant prekybą su specialiosiomis fiskalinėmis teritorijomis (Kodekso 1 straipsnio 3 dalis)",
+      "national": 0,
+      "validfrom": "2026-06-18 00:00:00",
+      "validto": "9999-12-31 23:59:59.9999999"
+    }
+  ],
+  "relations": [
+    {
+      "requested": "01",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "01",
+      "previous": "21",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "01",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "01",
+      "previous": "53",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "01",
+      "previous": "54",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "01",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "01",
+      "previous": "78",
+      "code": "0I9",
+      "validfrom": "2023-12-31 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "07",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "07",
+      "previous": "21",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "07",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "07",
+      "previous": "53",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "07",
+      "previous": "54",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "07",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "07",
+      "previous": "78",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "10",
+      "previous": "00",
+      "code": "0T9",
+      "validfrom": "2017-07-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "10",
+      "previous": "00",
+      "code": "F61",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "10",
+      "previous": "00",
+      "code": "F65",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "10",
+      "previous": "00",
+      "code": "F75",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "11",
+      "previous": "00",
+      "code": "F61",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "21",
+      "previous": "00",
+      "code": "B53",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "21",
+      "previous": "44",
+      "code": "B53",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "21",
+      "previous": "46",
+      "code": "B53",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "21",
+      "previous": "48",
+      "code": "0I9",
+      "validfrom": "2024-01-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "21",
+      "previous": "48",
+      "code": "B53",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "21",
+      "previous": "51",
+      "code": "B51",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "21",
+      "previous": "51",
+      "code": "B52",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "21",
+      "previous": "54",
+      "code": "B51",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "21",
+      "previous": "54",
+      "code": "B52",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "22",
+      "previous": "00",
+      "code": "B53",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "22",
+      "previous": "00",
+      "code": "B54",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "31",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2024-01-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "31",
+      "previous": "51",
+      "code": "F61",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "31",
+      "previous": "53",
+      "code": "0N9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "31",
+      "previous": "71",
+      "code": "F61",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "00",
+      "code": "0T9",
+      "validfrom": "2017-07-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "00",
+      "code": "C51",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "00",
+      "code": "C52",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "53",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "54",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "71",
+      "code": "C51",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "71",
+      "code": "C52",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "78",
+      "code": "C51",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "40",
+      "previous": "78",
+      "code": "C52",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "42",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "42",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "42",
+      "previous": "53",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "42",
+      "previous": "54",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "42",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "42",
+      "previous": "78",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "44",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "44",
+      "previous": "21",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "44",
+      "previous": "22",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "44",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "44",
+      "previous": "53",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "44",
+      "previous": "54",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "44",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "44",
+      "previous": "78",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "45",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "45",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "45",
+      "previous": "53",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "45",
+      "previous": "54",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "45",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "45",
+      "previous": "78",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "46",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "46",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "46",
+      "previous": "53",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "46",
+      "previous": "54",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "46",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "46",
+      "previous": "78",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "48",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "48",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "48",
+      "previous": "53",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "48",
+      "previous": "54",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "48",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "48",
+      "previous": "78",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "49",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "49",
+      "previous": "01",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "49",
+      "previous": "10",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "51",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "51",
+      "previous": "11",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "51",
+      "previous": "21",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "51",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "51",
+      "previous": "53",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "51",
+      "previous": "54",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "51",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "51",
+      "previous": "78",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "53",
+      "previous": "00",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "53",
+      "previous": "51",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "53",
+      "previous": "53",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "53",
+      "previous": "54",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "53",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "53",
+      "previous": "78",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "61",
+      "previous": "10",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "61",
+      "previous": "11",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "61",
+      "previous": "21",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "61",
+      "previous": "22",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "61",
+      "previous": "23",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "61",
+      "previous": "31",
+      "code": "0I9",
+      "validfrom": "2019-02-04 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "61",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "63",
+      "previous": "10",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "63",
+      "previous": "11",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "63",
+      "previous": "21",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "63",
+      "previous": "22",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "63",
+      "previous": "23",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "63",
+      "previous": "31",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "63",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "68",
+      "previous": "11",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "68",
+      "previous": "21",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "68",
+      "previous": "22",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "68",
+      "previous": "23",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "68",
+      "previous": "31",
+      "code": "0I9",
+      "validfrom": "2023-12-03 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    },
+    {
+      "requested": "68",
+      "previous": "71",
+      "code": "0I9",
+      "validfrom": "2016-05-01 00:00:00",
+      "validto": "4712-12-31 00:00:00"
+    }
+  ]
+}

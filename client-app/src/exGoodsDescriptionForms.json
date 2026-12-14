@@ -1,0 +1,65 @@
+{
+  "source": {
+    "kind": "installed_public_classifier",
+    "table": "papprekd",
+    "snapshot_date": "2026-09-27",
+    "sha256": "a876816682181c65cf77690a3e292efc9493e0bdf1d4ec296eb3f0376096da55",
+    "notice": "Įdiegtos Avildos viešo klasifikatoriaus kopija; nėra galiojimo datų. Tai specialios kortelės parinkimas, ne teisinė deklaracijos patikra."
+  },
+  "rows": [
+    {
+      "prefix": "8702",
+      "title": "Autotransporto priemonės, skirtos ne mažiau kaip dešimčiai žmonių, įskaitant vairuotoją, vežti",
+      "form": "frmCarData",
+      "source_version": 10
+    },
+    {
+      "prefix": "8703",
+      "title": "Automobiliai ir kitos autotransporto priemonės, daugiausia skirtos žmonėms vežti (išskyrus priskiriamas 8702 pozicijai), įskaitant lengvuosius keleivinius-krovininius automobilius (universalus) ir lenktyninius automobilius",
+      "form": "frmCarData",
+      "source_version": 10
+    },
+    {
+      "prefix": "8704",
+      "title": "Autotransporto priemonės, skirtos kroviniams vežti",
+      "form": "frmCarData",
+      "source_version": 10
+    },
+    {
+      "prefix": "8705",
+      "title": "Specialios autotransporto priemonės, išskyrus daugiausia skirtas žmonėms arba kroviniams vežti (techninės pagalbos automobiliai, automobiliniai kranai, priešgaisriniai automobiliai, automobilinės betonmaišės, automobiliniai laistytuvai-valytuvai, automobilinės dirbtuvės, mobilios radiologijos stotys)",
+      "form": "frmCarData",
+      "source_version": 10
+    },
+    {
+      "prefix": "8711",
+      "title": "Motociklai (įskaitant mopedus), dviračiai ir panašios transporto priemonės su pagalbiniais varikliais, su priekabomis arba be jų; priekabos",
+      "form": "frmCarData",
+      "source_version": 10
+    },
+    {
+      "prefix": "9301",
+      "title": "KOVINIS GINKLAS",
+      "form": "frmGunData",
+      "source_version": 10
+    },
+    {
+      "prefix": "9302",
+      "title": "REVOLVERIS ARBA PISTOLETAS",
+      "form": "frmGunData",
+      "source_version": 10
+    },
+    {
+      "prefix": "9303",
+      "title": "ŠAUNAMASIS GINKLAS ARBA PANAŠUS ĮTAISAS, VEIKIANTIS UŽDEGANT SPROGSTAMĄJĮ UŽTAISĄ",
+      "form": "frmGunData",
+      "source_version": 10
+    },
+    {
+      "prefix": "9304",
+      "title": "GINKLAS",
+      "form": "frmGunData",
+      "source_version": 10
+    }
+  ]
+}

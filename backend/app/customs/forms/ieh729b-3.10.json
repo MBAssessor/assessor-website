@@ -1,0 +1,287 @@
+{
+  "id": "ieh729b-3.10",
+  "record_type": "IM",
+  "message": "IEH729B",
+  "label": "RELEASE FOR LVC IMPORT DECLARATION (INFO FOR CARRIER)",
+  "description": "This message confirms the release of the low value consignment import declaration for the import procedure. It is\nsent to the Carrier (see LocationOfGoods.EconomicOperator) by Customs office of import and points to particular\nconsignment (see AdditionalReference). It is sent only when the natural person (declarant) presents the customs\ndeclaration by himself on the iMDAS Portal.",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "3.10",
+  "volume": "II",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IEH729B.xsd": "6ef91207be65549ff76c057e9d4901d5fdfd0b011aaf20ab70e3fd7a255dae83",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IEH729B",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IEH729B.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IEH729B.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IEH729B.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 277,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IEH729B.Declaration.mrn",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 277,
+            "de": null,
+            "description": "MRN",
+            "status": "R",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "releaseDate",
+            "label": "releaseDate",
+            "path": "IEH729B.Declaration.releaseDate",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 277,
+            "de": null,
+            "description": "Release date and time",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "dateTime"
+            },
+            "children": []
+          },
+          {
+            "tag": "CustomsOfficeOfImport",
+            "label": "Importo muitinės įstaiga",
+            "path": "IEH729B.Declaration.CustomsOfficeOfImport",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IEH729B.Declaration.CustomsOfficeOfImport.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R707LT"
+                ],
+                "source_page": 277,
+                "de": null,
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "GoodsShipment",
+            "label": "Prekių siunta",
+            "path": "IEH729B.Declaration.GoodsShipment",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "AdditionalReference",
+                "label": "Papildoma nuoroda",
+                "path": "IEH729B.Declaration.GoodsShipment.AdditionalReference",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "R",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "IEH729B.Declaration.GoodsShipment.AdditionalReference.referenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 278,
+                    "de": "12 04 001 000",
+                    "description": "Reference number                                                                                                               R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "LocationOfGoods",
+                "label": "Prekių buvimo vieta",
+                "path": "IEH729B.Declaration.GoodsShipment.LocationOfGoods",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "R",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "EconomicOperator",
+                    "label": "EconomicOperator",
+                    "path": "IEH729B.Declaration.GoodsShipment.LocationOfGoods.EconomicOperator",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "identificationNumber",
+                        "label": "Identifikavimo numeris / EORI",
+                        "path": "IEH729B.Declaration.GoodsShipment.LocationOfGoods.EconomicOperator.identificationNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R590LT"
+                        ],
+                        "source_page": 278,
+                        "de": "16 15 051 017",
+                        "description": "Identification number                                                                                                          R647LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "17",
+                          "pattern": [
+                            "[A-Z]{2}[!-~]{1,15}"
+                          ]
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IEH729B.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R707LT": "Office pointed in data item CustomsOfficeOfImport.referenceNumber must exist\nin correlation code list 94LT (code1) with role (code2) equal to \"9MV\" (see code\nlist 56)\nCustoms office of import must have \"presentation office of Low value consignment\" role."
+  },
+  "deferred_rules": [],
+  "deferred_until": null,
+  "direction_source": "iMDAS volume message introduction"
+}

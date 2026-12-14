@@ -1,0 +1,1117 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://lrmuitine.lt/mdas/cdmSTypes.xsd" targetNamespace="http://lrmuitine.lt/mdas/cdmSTypes.xsd" elementFormDefault="unqualified" attributeFormDefault="unqualified" version="2">
+	<xs:include schemaLocation="cdmSupplementarySTypes.xsd"/>
+	<xs:simpleType name="AdditionalDeclarationTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">87</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AdditionalFiscalReferenceRoleCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">207NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AdditionalFiscalReferenceVATIdentificationNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+			<xs:pattern value="\S+"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AdditionalInformationCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">210NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AdditionalInformationTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AdditionalProcedureCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">212NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AdditionalReferenceReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AdditionalReferenceTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">36LT_13I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AdditionalSupplyChainActorRoleST">
+		<xs:annotation>
+			<xs:documentation source="list">208NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AdditionsAndDeductionsAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AdditionsAndDeductionsCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">15CMP</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AddressCityST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AddressCountryST">
+		<xs:annotation>
+			<xs:documentation source="list">8I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AddressNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AddressPOBoxST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AddressPostcodeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AddressStreetAndNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AddressStreetST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AddressSubDivisionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AuthorisationHolderOfAuthorisationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+			<xs:pattern value="[A-Z]{2}[!-~]{1,15}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AuthorisationReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="[ -~]{1,35}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AuthorisationTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">217NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CommodityCodeCombinedNomenclatureST">
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CommodityCodeHarmonisedSystemSubheadingCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">435COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="6"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CommodityCodeNationalAdditionalCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">1CMP</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CommodityCodeTARICAdditionalCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">2CMP</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CommodityCodeTARICCodeST">
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CommunicationIdentifierST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CommunicationTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">361COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ContactPersonEmailAddressST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="256"/>
+			<xs:pattern value="\P{Z}[^@]*@[^\.]+\..*\P{Z}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ContactPersonNameST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ContactPersonPhoneNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ContainerIndicatorST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CountryOfDestinationST">
+		<xs:annotation>
+			<xs:documentation source="list">419COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CountryOfDispatchST">
+		<xs:annotation>
+			<xs:documentation source="list">619COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CountryOfExportST">
+		<xs:annotation>
+			<xs:documentation source="list">514COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CountryOfOriginST">
+		<xs:annotation>
+			<xs:documentation source="list">8I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CountryOfPreferentialOriginST">
+		<xs:annotation>
+			<xs:documentation source="list">-</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CountryOfRoutingOfConsignmentCountryST">
+		<xs:annotation>
+			<xs:documentation source="list">419COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CUSCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">494COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="9"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficeOfDestinationReferenceNumberST">
+		<xs:annotation>
+			<xs:documentation source="list">517COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficeOfExitReferenceNumberST">
+		<xs:annotation>
+			<xs:documentation source="list">518COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficeOfExportReferenceNumberST">
+		<xs:annotation>
+			<xs:documentation source="list">COL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficeOfGuaranteeReferenceNumberST">
+		<xs:annotation>
+			<xs:documentation source="list">COL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficeOfPresentationReferenceNumberST">
+		<xs:annotation>
+			<xs:documentation source="list">520COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DangerousGoodsUNNumberST">
+		<xs:annotation>
+			<xs:documentation source="list">472COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DateAndTimeOfPresentationOfGoodsST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DateOfAcceptanceST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationDateST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">8LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeferredPaymentST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeliveryTermsCountryST">
+		<xs:annotation>
+			<xs:documentation source="list">419COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeliveryTermsIncotermCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">436COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeliveryTermsLocationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeliveryTermsUNLocodeST">
+		<xs:annotation>
+			<xs:documentation source="list">484COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DescriptionOfGoodsST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DutiesAndTaxesMethodOfPaymentST">
+		<xs:annotation>
+			<xs:documentation source="list">104</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DutiesAndTaxesPayableTaxAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DutiesAndTaxesTaxBaseAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DutiesAndTaxesTaxBaseMeasurementUnitAndQualifierST">
+		<xs:annotation>
+			<xs:documentation source="list">228NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DutiesAndTaxesTaxBaseQuantityST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="6"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DutiesAndTaxesTaxBaseTaxAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DutiesAndTaxesTaxBaseTaxRateST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="17"/>
+			<xs:fractionDigits value="3"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DutiesAndTaxesTaxTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">42LT_98</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="EstimatedDateAndTimeOfArrivalAtPortOfUnloadingST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="ExchangeRateST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="12"/>
+			<xs:fractionDigits value="5"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GoodsItemNumberST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GrossMassST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="6"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GuaranteeReferenceAccessCodeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GuaranteeReferenceAmountToBeCoveredST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GuaranteeReferenceCurrencyST">
+		<xs:annotation>
+			<xs:documentation source="list">18LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GuaranteeReferenceGRNST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="24"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GuaranteeReferenceOtherGuaranteeReferenceST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GuaranteeTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">47LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InlandModeOfTransportST">
+		<xs:annotation>
+			<xs:documentation source="list">465COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InternalCurrencyUnitST">
+		<xs:annotation>
+			<xs:documentation source="list">493COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="IntrinsicValueAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="IntrinsicValueCurrencyST">
+		<xs:annotation>
+			<xs:documentation source="list">18LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvoiceCurrencyST">
+		<xs:annotation>
+			<xs:documentation source="list">18LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ItemAmountInvoicedST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsAdditionalIdentifier8ST">
+		<xs:annotation>
+			<xs:documentation source="list">2LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="8"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsAdditionalIdentifierST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="4"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsAuthorisationNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsCustomsOfficeReferenceNumberST">
+		<xs:annotation>
+			<xs:documentation source="list">COL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsEconomicOperatorIdentificationNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+			<xs:pattern value="[A-Z]{2}[!-~]{1,15}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsGNSSLatitudeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+			<xs:pattern value="[+-]?([0-8]?[0-9]\.[0-9]{5,7}|90.000000?0?)"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsGNSSLongitudeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+			<xs:pattern value="[+-]?((0?[0-9]?|1[0-7])[0-9]\.[0-9]{5,7}|180.000000?0?)"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsPostcodeAddressCountryST">
+		<xs:annotation>
+			<xs:documentation source="list">8I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsPostcodeAddressHouseNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsPostcodeAddressPostcodeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsQualifierOfIdentificationST">
+		<xs:annotation>
+			<xs:documentation source="list">276COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsTypeOfLocationST">
+		<xs:annotation>
+			<xs:documentation source="list">302COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LocationOfGoodsUnLocodeST">
+		<xs:annotation>
+			<xs:documentation source="list">484COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LRNST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="22"/>
+			<xs:pattern value="[0-9A-Za-z_:/\-\.\\]{1,}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ModeOfTransportAtBorderST">
+		<xs:annotation>
+			<xs:documentation source="list">465COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="NatureOfTransactionST">
+		<xs:annotation>
+			<xs:documentation source="list">7CMP</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="NetMassST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="6"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PackagingNumberOfPackagesST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="8"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PackagingShippingMarksST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PackagingTypeOfPackagesST">
+		<xs:annotation>
+			<xs:documentation source="list">17</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PersonIdentificationNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+			<xs:pattern value="[A-Z]{2}[!-~]{1,15}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PersonNameST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PersonTypeOfPersonST">
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PlaceCountryST">
+		<xs:annotation>
+			<xs:documentation source="list">356COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PlaceLocationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PlaceUnLocodeST">
+		<xs:annotation>
+			<xs:documentation source="list">484COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostalChargesAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostalChargesCurrencyST">
+		<xs:annotation>
+			<xs:documentation source="list">18LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostalValueAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostalValueCurrencyST">
+		<xs:annotation>
+			<xs:documentation source="list">18LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PreferenceST">
+		<xs:annotation>
+			<xs:documentation source="list">780COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PreviousDocumentComplementOfInformationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PreviousDocumentGoodsItemIdentifierST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="5"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PreviousDocumentMeasurementUnitAndQualifierST">
+		<xs:annotation>
+			<xs:documentation source="list">228NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PreviousDocumentNumberOfPackagesST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="8"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PreviousDocumentQuantityST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="6"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PreviousDocumentReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PreviousDocumentTypeOfPackagesST">
+		<xs:annotation>
+			<xs:documentation source="list">17</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PreviousDocumentTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">36LT_13I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ProcedurePreviousProcedureST">
+		<xs:annotation>
+			<xs:documentation source="list">93I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ProcedureRequestedProcedureST">
+		<xs:annotation>
+			<xs:documentation source="list">92I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="QuotaOrderNumberST">
+		<xs:restriction base="xs:string">
+			<xs:length value="6"/>
+			<xs:pattern value="[a-zA-Z0-9]{6}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ReceptacleIdentificationNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ReferenceNumberUCRST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="[!-~][ -~]{1,33}[!-~]|[!-~]{1,2}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RegionOfDestinationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RegionOfDispatchST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="9"/>
+			<xs:pattern value="[!-~]{1,}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RepresentativeStatusST">
+		<xs:annotation>
+			<xs:documentation source="list">94</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SealIdentifierST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SealNumberOfSealsST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="4"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SecurityST">
+		<xs:annotation>
+			<xs:documentation source="list">428COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SpecificCircumstanceIndicatorST">
+		<xs:annotation>
+			<xs:documentation source="list">456COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="StatisticalValueST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupervisingCustomsOfficeReferenceNumberST">
+		<xs:annotation>
+			<xs:documentation source="list">COL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupplementaryUnitsST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="6"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentComplementOfInformationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentCurrencyST">
+		<xs:annotation>
+			<xs:documentation source="list">18LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentDateOfValidityST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentDocumentLineItemNumberST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentIssuingAuthorityNameST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentMeasurementUnitAndQualifierST">
+		<xs:annotation>
+			<xs:documentation source="list">228NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentQuantityST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="6"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">36LT_13I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIRCarnetNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="12"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TotalAmountInvoicedST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TotalDutiesAndTaxesAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TotalGrossMassST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="6"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransportChargesMethodOfPaymentST">
+		<xs:annotation>
+			<xs:documentation source="list">463COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransportCostsToDestinationAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransportCostsToDestinationCurrencyST">
+		<xs:annotation>
+			<xs:documentation source="list">18LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransportDocumentReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransportDocumentTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">36LT_13I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransportEquipmentContainerIdentificationNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+			<xs:pattern value="[!-~][ -~]{1,}[!-~]|[!-~]{1,2}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransportEquipmentContainerPackedStatusST">
+		<xs:annotation>
+			<xs:documentation source="list">363COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransportMeansIdentificationNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransportMeansNationalityST">
+		<xs:annotation>
+			<xs:documentation source="list">500COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransportMeansTypeOfIdentificationST">
+		<xs:annotation>
+			<xs:documentation source="list">467COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TypeOfGoodsST">
+		<xs:annotation>
+			<xs:documentation source="list">209NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValuationIndicatorsST">
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+			<xs:pattern value="[01]{4}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValuationMethodST">
+		<xs:annotation>
+			<xs:documentation source="list">611COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WarehouseIdentifierST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="[ -~]{1,35}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WarehouseTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">475COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

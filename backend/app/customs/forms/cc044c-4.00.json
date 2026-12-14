@@ -1,0 +1,2264 @@
+{
+  "id": "cc044c-4.00",
+  "record_type": "TR",
+  "message": "CC044C",
+  "label": "UNLOADING REMARKS",
+  "description": "NTKS kliento sąsajos pranešimas. Žr. veiksmų seką oficialioje specifikacijoje.",
+  "mode": "related_message",
+  "direction": "outgoing",
+  "version": "4.00",
+  "effective_date": "2026-03-31",
+  "source_url": "https://mano.muitine.lt/lt/knowledge-bank/software-developers/national-transit-control-system-ntks",
+  "source_files": {
+    "CC044C.xsd": "f1f7344daae411c021dd977a4e2579c661bd0b0a43e45ed2117d48c53e554b56",
+    "ctypes.xsd": "e81c417f2a208cc195a832c14261cbd3b57b186a6d76393e453a70f0985c72cd",
+    "doc.xsd": "696b198d67922599934e733b2bb62c44fd8543004c68763b8b95f7308f6e660c",
+    "stypes.xsd": "3ddace315b4b35cf33679906264ec8b2aad3bc7ef1b3c65a1e9dfd0eaffad597",
+    "tcl.xsd": "8e3fc4fba3ef461db727421f1af313bfa944ff1c11af94a7f2316dbc2ef41421",
+    "htypes.xsd": "9a6efd2562694ae6fbf5d74a2d4351ea79e9a08273bc219e57dc415e515382db"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "CC044C",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "CC044C.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message sender",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageRecipient",
+        "label": "messageRecipient",
+        "path": "CC044C.messageRecipient",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message recipient",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "CC044C.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Preparation date and time",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime",
+          "pattern": [
+            "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "CC044C.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message identification",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageType",
+        "label": "messageType",
+        "path": "CC044C.messageType",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message type",
+        "status": "R",
+        "system": true,
+        "codelist": null,
+        "facets": {
+          "base": "token",
+          "enumeration": [
+            "CC004C",
+            "CC004D",
+            "CC007C",
+            "CC009C",
+            "CC009D",
+            "CC013C",
+            "CC014C",
+            "CC015C",
+            "CC017C",
+            "CC019C",
+            "CC022C",
+            "CC023C",
+            "CC025C",
+            "CC026C",
+            "CC028C",
+            "CC028D",
+            "CC029C",
+            "CC034C",
+            "CC035C",
+            "CC037C",
+            "CC040C",
+            "CC042C",
+            "CC043C",
+            "CC043D",
+            "CC044C",
+            "CC045C",
+            "CC048C",
+            "CC051C",
+            "CC054C",
+            "CC055C",
+            "CC056C",
+            "CC056D",
+            "CC057C",
+            "CC058D",
+            "CC060C",
+            "CC060D",
+            "CC117D",
+            "CC140C",
+            "CC141C",
+            "CC170C",
+            "CC182C",
+            "CC190C",
+            "CC191C",
+            "CC224C",
+            "CC225C",
+            "CC228C",
+            "CC229C",
+            "CC231C",
+            "CC906C",
+            "CC917C",
+            "CC928C",
+            "CC928D",
+            "CCA13D",
+            "CCA15D",
+            "CCA28D",
+            "CCA29D",
+            "CCA64D",
+            "CCA70D",
+            "CCA71D",
+            "CCA91D",
+            "CD001C",
+            "CD002C",
+            "CD003C",
+            "CD004D",
+            "CD006C",
+            "CD009D",
+            "CD010C",
+            "CD014D",
+            "CD018C",
+            "CD024C",
+            "CD027C",
+            "CD038C",
+            "CD049C",
+            "CD050C",
+            "CD056D",
+            "CD059C",
+            "CD060D",
+            "CD063C",
+            "CD070C",
+            "CD071C",
+            "CD078C",
+            "CD094C",
+            "CD095C",
+            "CD114C",
+            "CD115C",
+            "CD117D",
+            "CD118C",
+            "CD119D",
+            "CD142C",
+            "CD143C",
+            "CD144C",
+            "CD145C",
+            "CD150C",
+            "CD151C",
+            "CD152C",
+            "CD160C",
+            "CD164C",
+            "CD165C",
+            "CD168C",
+            "CD180C",
+            "CD181C",
+            "CD200C",
+            "CD201C",
+            "CD203C",
+            "CD204C",
+            "CD205C",
+            "CD209C",
+            "CD411D",
+            "CD903D",
+            "CD906C",
+            "CD906D",
+            "CD917C",
+            "CD917D",
+            "CD927D",
+            "CD928D",
+            "CD971C",
+            "CD974C",
+            "CD975C",
+            "CDA13D",
+            "CDA15D",
+            "CDA52D",
+            "CDA64D",
+            "CDA70D",
+            "CDA71D",
+            "CDA93D"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "correlationIdentifier",
+        "label": "correlationIdentifier",
+        "path": "CC044C.correlationIdentifier",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Correlation identifier",
+        "status": "O",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "TransitOperation",
+        "label": "Tranzito operacija",
+        "path": "CC044C.TransitOperation",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "TRANSIT OPERATION",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "MRN",
+            "label": "MRN",
+            "path": "CC044C.TransitOperation.MRN",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "MRN",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "pattern": [
+                "([0-1][0-9]|[2][0-4])[A-Z]{2}[A-Z0-9]{13}[0-9]",
+                "([2][4-9]|[3-9][0-9])[A-Z]{2}[A-Z0-9]{12}[J-M][0-9]"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "otherThingsToReport",
+            "label": "otherThingsToReport",
+            "path": "CC044C.TransitOperation.otherThingsToReport",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Other things to report",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "512",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "CustomsOfficeOfDestinationActual",
+        "label": "CustomsOfficeOfDestinationActual",
+        "path": "CC044C.CustomsOfficeOfDestinationActual",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "CUSTOMS OFFICE OF DESTINATION (ACTUAL)",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "referenceNumber",
+            "label": "Nuorodos numeris",
+            "path": "CC044C.CustomsOfficeOfDestinationActual.referenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Reference number",
+            "status": "R",
+            "system": false,
+            "codelist": "CL172",
+            "facets": {
+              "base": "normalizedString",
+              "length": "8",
+              "pattern": [
+                "[A-Z]{2}[A-Z0-9]{6}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "TraderAtDestination",
+        "label": "TraderAtDestination",
+        "path": "CC044C.TraderAtDestination",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "TRADER AT DESTINATION",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "identificationNumber",
+            "label": "Identifikavimo numeris / EORI",
+            "path": "CC044C.TraderAtDestination.identificationNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Identification number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "17",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "UnloadingRemark",
+        "label": "UnloadingRemark",
+        "path": "CC044C.UnloadingRemark",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "UNLOADING REMARK",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "conform",
+            "label": "conform",
+            "path": "CC044C.UnloadingRemark.conform",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Conform",
+            "status": "R",
+            "system": false,
+            "codelist": "CL027",
+            "facets": {
+              "base": "token",
+              "enumeration": [
+                "0",
+                "1"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "unloadingCompletion",
+            "label": "unloadingCompletion",
+            "path": "CC044C.UnloadingRemark.unloadingCompletion",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Unloading completion",
+            "status": "R",
+            "system": false,
+            "codelist": "CL027",
+            "facets": {
+              "base": "token",
+              "enumeration": [
+                "0",
+                "1"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "unloadingDate",
+            "label": "unloadingDate",
+            "path": "CC044C.UnloadingRemark.unloadingDate",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Unloading date",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "date",
+              "pattern": [
+                "\\d{4}-\\d{2}-\\d{2}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "stateOfSeals",
+            "label": "stateOfSeals",
+            "path": "CC044C.UnloadingRemark.stateOfSeals",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "State of seals",
+            "status": "D",
+            "system": false,
+            "codelist": "CL027",
+            "facets": {
+              "base": "token",
+              "enumeration": [
+                "0",
+                "1"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "unloadingRemark",
+            "label": "unloadingRemark",
+            "path": "CC044C.UnloadingRemark.unloadingRemark",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Unloading remark",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "512",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "Consignment",
+        "label": "Krovinys",
+        "path": "CC044C.Consignment",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "CONSIGNMENT",
+        "status": "O",
+        "system": false,
+        "children": [
+          {
+            "tag": "grossMass",
+            "label": "Bruto svoris",
+            "path": "CC044C.Consignment.grossMass",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Gross mass",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "decimal",
+              "totalDigits": "16",
+              "fractionDigits": "6",
+              "pattern": [
+                "[1-9]\\d*(\\.\\d+)?",
+                "0\\.\\d*[1-9]\\d*"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "referenceNumberUCR",
+            "label": "referenceNumberUCR",
+            "path": "CC044C.Consignment.referenceNumberUCR",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Reference number UCR",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "minLength": "1",
+              "maxLength": "70",
+              "pattern": [
+                "[ -~]{1,70}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "TransportEquipment",
+            "label": "Transporto įranga",
+            "path": "CC044C.Consignment.TransportEquipment",
+            "min": 0,
+            "max": 9999,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "TRANSPORT EQUIPMENT",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "CC044C.Consignment.TransportEquipment.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "minInclusive": "1",
+                  "maxInclusive": "99999",
+                  "pattern": [
+                    "[1-9][0-9]{0,4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "containerIdentificationNumber",
+                "label": "containerIdentificationNumber",
+                "path": "CC044C.Consignment.TransportEquipment.containerIdentificationNumber",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Container identification number",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "minLength": "1",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[!-~][ -~]{1,15}[!-~]|[!-~]{1,2}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "numberOfSeals",
+                "label": "numberOfSeals",
+                "path": "CC044C.Consignment.TransportEquipment.numberOfSeals",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Number of seals",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "minInclusive": "0",
+                  "maxInclusive": "9999",
+                  "pattern": [
+                    "(0|[1-9][0-9]{0,3})"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "Seal",
+                "label": "Seal",
+                "path": "CC044C.Consignment.TransportEquipment.Seal",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "SEAL",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "CC044C.Consignment.TransportEquipment.Seal.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "1",
+                      "maxInclusive": "99999",
+                      "pattern": [
+                        "[1-9][0-9]{0,4}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "identifier",
+                    "label": "identifier",
+                    "path": "CC044C.Consignment.TransportEquipment.Seal.identifier",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Identifier",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "20",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "GoodsReference",
+                "label": "GoodsReference",
+                "path": "CC044C.Consignment.TransportEquipment.GoodsReference",
+                "min": 0,
+                "max": 9999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "GOODS REFERENCE",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "CC044C.Consignment.TransportEquipment.GoodsReference.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "1",
+                      "maxInclusive": "99999",
+                      "pattern": [
+                        "[1-9][0-9]{0,4}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "declarationGoodsItemNumber",
+                    "label": "Deklaracijos prekės numeris",
+                    "path": "CC044C.Consignment.TransportEquipment.GoodsReference.declarationGoodsItemNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Declaration goods item number",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "1",
+                      "maxInclusive": "1999",
+                      "pattern": [
+                        "[1-9][0-9]{0,2}|[1][0-9]{3}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "DepartureTransportMeans",
+            "label": "Transporto priemonė išvykstant",
+            "path": "CC044C.Consignment.DepartureTransportMeans",
+            "min": 0,
+            "max": 999,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "DEPARTURE TRANSPORT MEANS",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "CC044C.Consignment.DepartureTransportMeans.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "minInclusive": "1",
+                  "maxInclusive": "99999",
+                  "pattern": [
+                    "[1-9][0-9]{0,4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "typeOfIdentification",
+                "label": "Identifikavimo rūšis",
+                "path": "CC044C.Consignment.DepartureTransportMeans.typeOfIdentification",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Type of identification",
+                "status": "O",
+                "system": false,
+                "codelist": "CL750",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    "[0-9]{2}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "CC044C.Consignment.DepartureTransportMeans.identificationNumber",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Identification number",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "35",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "nationality",
+                "label": "Registracijos šalis",
+                "path": "CC044C.Consignment.DepartureTransportMeans.nationality",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Nationality",
+                "status": "O",
+                "system": false,
+                "codelist": "CL165",
+                "facets": {
+                  "base": "normalizedString",
+                  "length": "2",
+                  "pattern": [
+                    "[A-Z]{2}"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CountryOfRoutingOfConsignment",
+            "label": "CountryOfRoutingOfConsignment",
+            "path": "CC044C.Consignment.CountryOfRoutingOfConsignment",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "COUNTRY OF ROUTING OF CONSIGNMENT",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "CC044C.Consignment.CountryOfRoutingOfConsignment.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "minInclusive": "1",
+                  "maxInclusive": "99999",
+                  "pattern": [
+                    "[1-9][0-9]{0,4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "country",
+                "label": "Šalis",
+                "path": "CC044C.Consignment.CountryOfRoutingOfConsignment.country",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Country",
+                "status": "O",
+                "system": false,
+                "codelist": "CL008",
+                "facets": {
+                  "base": "normalizedString",
+                  "length": "2",
+                  "pattern": [
+                    "[A-Z]{2}"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "SupportingDocument",
+            "label": "Pateikiamas dokumentas",
+            "path": "CC044C.Consignment.SupportingDocument",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "SUPPORTING DOCUMENT",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "CC044C.Consignment.SupportingDocument.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "minInclusive": "1",
+                  "maxInclusive": "99999",
+                  "pattern": [
+                    "[1-9][0-9]{0,4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "type",
+                "label": "Rūšies kodas",
+                "path": "CC044C.Consignment.SupportingDocument.type",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Type",
+                "status": "O",
+                "system": false,
+                "codelist": "CL213",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    ".{4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "CC044C.Consignment.SupportingDocument.referenceNumber",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Reference number",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "complementOfInformation",
+                "label": "complementOfInformation",
+                "path": "CC044C.Consignment.SupportingDocument.complementOfInformation",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Complement of information",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "35",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "TransportDocument",
+            "label": "Transporto dokumentas",
+            "path": "CC044C.Consignment.TransportDocument",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "TRANSPORT DOCUMENT",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "CC044C.Consignment.TransportDocument.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "minInclusive": "1",
+                  "maxInclusive": "99999",
+                  "pattern": [
+                    "[1-9][0-9]{0,4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "type",
+                "label": "Rūšies kodas",
+                "path": "CC044C.Consignment.TransportDocument.type",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Type",
+                "status": "O",
+                "system": false,
+                "codelist": "CL754",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    ".{4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "CC044C.Consignment.TransportDocument.referenceNumber",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Reference number",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "AdditionalReference",
+            "label": "Papildoma nuoroda",
+            "path": "CC044C.Consignment.AdditionalReference",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "ADDITIONAL REFERENCE",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "CC044C.Consignment.AdditionalReference.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "minInclusive": "1",
+                  "maxInclusive": "99999",
+                  "pattern": [
+                    "[1-9][0-9]{0,4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "type",
+                "label": "Rūšies kodas",
+                "path": "CC044C.Consignment.AdditionalReference.type",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Type",
+                "status": "O",
+                "system": false,
+                "codelist": "CL380",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    ".{4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "CC044C.Consignment.AdditionalReference.referenceNumber",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Reference number",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "HouseConsignment",
+            "label": "Atskira siunta",
+            "path": "CC044C.Consignment.HouseConsignment",
+            "min": 0,
+            "max": 1999,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "HOUSE CONSIGNMENT",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "CC044C.Consignment.HouseConsignment.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "minInclusive": "1",
+                  "maxInclusive": "99999",
+                  "pattern": [
+                    "[1-9][0-9]{0,4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "grossMass",
+                "label": "Bruto svoris",
+                "path": "CC044C.Consignment.HouseConsignment.grossMass",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Gross mass",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "decimal",
+                  "totalDigits": "16",
+                  "fractionDigits": "6",
+                  "pattern": [
+                    "(0|[1-9]\\d*)(\\.\\d+)?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "referenceNumberUCR",
+                "label": "referenceNumberUCR",
+                "path": "CC044C.Consignment.HouseConsignment.referenceNumberUCR",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Reference number UCR",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "minLength": "1",
+                  "maxLength": "70",
+                  "pattern": [
+                    "[ -~]{1,70}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "DepartureTransportMeans",
+                "label": "Transporto priemonė išvykstant",
+                "path": "CC044C.Consignment.HouseConsignment.DepartureTransportMeans",
+                "min": 0,
+                "max": 999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "DEPARTURE TRANSPORT MEANS",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "CC044C.Consignment.HouseConsignment.DepartureTransportMeans.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "1",
+                      "maxInclusive": "99999",
+                      "pattern": [
+                        "[1-9][0-9]{0,4}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "typeOfIdentification",
+                    "label": "Identifikavimo rūšis",
+                    "path": "CC044C.Consignment.HouseConsignment.DepartureTransportMeans.typeOfIdentification",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Type of identification",
+                    "status": "O",
+                    "system": false,
+                    "codelist": "CL750",
+                    "facets": {
+                      "base": "token",
+                      "pattern": [
+                        "[0-9]{2}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "identificationNumber",
+                    "label": "Identifikavimo numeris / EORI",
+                    "path": "CC044C.Consignment.HouseConsignment.DepartureTransportMeans.identificationNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Identification number",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "nationality",
+                    "label": "Registracijos šalis",
+                    "path": "CC044C.Consignment.HouseConsignment.DepartureTransportMeans.nationality",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Nationality",
+                    "status": "O",
+                    "system": false,
+                    "codelist": "CL165",
+                    "facets": {
+                      "base": "normalizedString",
+                      "length": "2",
+                      "pattern": [
+                        "[A-Z]{2}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "SupportingDocument",
+                "label": "Pateikiamas dokumentas",
+                "path": "CC044C.Consignment.HouseConsignment.SupportingDocument",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "SUPPORTING DOCUMENT",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "CC044C.Consignment.HouseConsignment.SupportingDocument.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "1",
+                      "maxInclusive": "99999",
+                      "pattern": [
+                        "[1-9][0-9]{0,4}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "type",
+                    "label": "Rūšies kodas",
+                    "path": "CC044C.Consignment.HouseConsignment.SupportingDocument.type",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Type",
+                    "status": "O",
+                    "system": false,
+                    "codelist": "CL213",
+                    "facets": {
+                      "base": "token",
+                      "pattern": [
+                        ".{4}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "CC044C.Consignment.HouseConsignment.SupportingDocument.referenceNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Reference number",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "complementOfInformation",
+                    "label": "complementOfInformation",
+                    "path": "CC044C.Consignment.HouseConsignment.SupportingDocument.complementOfInformation",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Complement of information",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "TransportDocument",
+                "label": "Transporto dokumentas",
+                "path": "CC044C.Consignment.HouseConsignment.TransportDocument",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "TRANSPORT DOCUMENT",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "CC044C.Consignment.HouseConsignment.TransportDocument.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "1",
+                      "maxInclusive": "99999",
+                      "pattern": [
+                        "[1-9][0-9]{0,4}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "type",
+                    "label": "Rūšies kodas",
+                    "path": "CC044C.Consignment.HouseConsignment.TransportDocument.type",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Type",
+                    "status": "O",
+                    "system": false,
+                    "codelist": "CL754",
+                    "facets": {
+                      "base": "token",
+                      "pattern": [
+                        ".{4}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "CC044C.Consignment.HouseConsignment.TransportDocument.referenceNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Reference number",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "AdditionalReference",
+                "label": "Papildoma nuoroda",
+                "path": "CC044C.Consignment.HouseConsignment.AdditionalReference",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "ADDITIONAL REFERENCE",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "CC044C.Consignment.HouseConsignment.AdditionalReference.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "1",
+                      "maxInclusive": "99999",
+                      "pattern": [
+                        "[1-9][0-9]{0,4}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "type",
+                    "label": "Rūšies kodas",
+                    "path": "CC044C.Consignment.HouseConsignment.AdditionalReference.type",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Type",
+                    "status": "O",
+                    "system": false,
+                    "codelist": "CL380",
+                    "facets": {
+                      "base": "token",
+                      "pattern": [
+                        ".{4}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "CC044C.Consignment.HouseConsignment.AdditionalReference.referenceNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Reference number",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "ConsignmentItem",
+                "label": "Siuntos prekė",
+                "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem",
+                "min": 0,
+                "max": 999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "CONSIGNMENT ITEM",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "goodsItemNumber",
+                    "label": "Prekės eilės numeris",
+                    "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.goodsItemNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Goods item number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "1",
+                      "maxInclusive": "99999",
+                      "pattern": [
+                        "[1-9][0-9]{0,4}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "declarationGoodsItemNumber",
+                    "label": "Deklaracijos prekės numeris",
+                    "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.declarationGoodsItemNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Declaration goods item number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "1",
+                      "maxInclusive": "1999",
+                      "pattern": [
+                        "[1-9][0-9]{0,2}|[1][0-9]{3}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumberUCR",
+                    "label": "referenceNumberUCR",
+                    "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.referenceNumberUCR",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Reference number UCR",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "minLength": "1",
+                      "maxLength": "70",
+                      "pattern": [
+                        "[ -~]{1,70}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "Commodity",
+                    "label": "Prekės duomenys",
+                    "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Commodity",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "COMMODITY",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "descriptionOfGoods",
+                        "label": "Prekės aprašymas",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Commodity.descriptionOfGoods",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Description of goods",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "normalizedString",
+                          "maxLength": "512",
+                          "pattern": [
+                            "\\P{Z}(.*\\P{Z})?"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "cusCode",
+                        "label": "cusCode",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Commodity.cusCode",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "CUS code",
+                        "status": "O",
+                        "system": false,
+                        "codelist": "CL016",
+                        "facets": {
+                          "base": "token",
+                          "pattern": [
+                            ".{9}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "CommodityCode",
+                        "label": "Prekės kodas",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Commodity.CommodityCode",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "COMMODITY CODE",
+                        "status": "O",
+                        "system": false,
+                        "children": [
+                          {
+                            "tag": "harmonizedSystemSubHeadingCode",
+                            "label": "HS kodas",
+                            "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Commodity.CommodityCode.harmonizedSystemSubHeadingCode",
+                            "min": 1,
+                            "max": 1,
+                            "rules": [],
+                            "source_page": null,
+                            "de": null,
+                            "description": "Harmonized System sub-heading code",
+                            "status": "R",
+                            "system": false,
+                            "codelist": "CL152",
+                            "facets": {
+                              "base": "token",
+                              "pattern": [
+                                ".{6}"
+                              ]
+                            },
+                            "children": []
+                          },
+                          {
+                            "tag": "combinedNomenclatureCode",
+                            "label": "KN kodas",
+                            "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Commodity.CommodityCode.combinedNomenclatureCode",
+                            "min": 0,
+                            "max": 1,
+                            "rules": [],
+                            "source_page": null,
+                            "de": null,
+                            "description": "Combined nomenclature code",
+                            "status": "D",
+                            "system": false,
+                            "facets": {
+                              "base": "normalizedString",
+                              "length": "2",
+                              "pattern": [
+                                "\\P{Z}(.*\\P{Z})?"
+                              ]
+                            },
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "GoodsMeasure",
+                        "label": "Kiekiai ir svoriai",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Commodity.GoodsMeasure",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "GOODS MEASURE",
+                        "status": "O",
+                        "system": false,
+                        "children": [
+                          {
+                            "tag": "grossMass",
+                            "label": "Bruto svoris",
+                            "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Commodity.GoodsMeasure.grossMass",
+                            "min": 0,
+                            "max": 1,
+                            "rules": [],
+                            "source_page": null,
+                            "de": null,
+                            "description": "Gross mass",
+                            "status": "O",
+                            "system": false,
+                            "facets": {
+                              "base": "decimal",
+                              "totalDigits": "16",
+                              "fractionDigits": "6",
+                              "pattern": [
+                                "(0|[1-9]\\d*)(\\.\\d+)?"
+                              ]
+                            },
+                            "children": []
+                          },
+                          {
+                            "tag": "netMass",
+                            "label": "Neto svoris",
+                            "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Commodity.GoodsMeasure.netMass",
+                            "min": 0,
+                            "max": 1,
+                            "rules": [],
+                            "source_page": null,
+                            "de": null,
+                            "description": "Net mass",
+                            "status": "O",
+                            "system": false,
+                            "facets": {
+                              "base": "decimal",
+                              "totalDigits": "16",
+                              "fractionDigits": "6",
+                              "pattern": [
+                                "[1-9]\\d*(\\.\\d+)?",
+                                "0\\.\\d*[1-9]\\d*"
+                              ]
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "Packaging",
+                    "label": "Pakuotė",
+                    "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Packaging",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "PACKAGING",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Packaging.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "minInclusive": "1",
+                          "maxInclusive": "99999",
+                          "pattern": [
+                            "[1-9][0-9]{0,4}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "typeOfPackages",
+                        "label": "Pakuotės rūšis",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Packaging.typeOfPackages",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Type of packages",
+                        "status": "O",
+                        "system": false,
+                        "codelist": "CL017",
+                        "facets": {
+                          "base": "token",
+                          "pattern": [
+                            ".{2}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "numberOfPackages",
+                        "label": "Pakuočių skaičius",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Packaging.numberOfPackages",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Number of packages",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "minInclusive": "0",
+                          "maxInclusive": "99999999",
+                          "pattern": [
+                            "(0|[1-9][0-9]{0,7})"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "shippingMarks",
+                        "label": "Ženklai ir numeriai",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.Packaging.shippingMarks",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Shipping marks",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "normalizedString",
+                          "maxLength": "512",
+                          "pattern": [
+                            "\\P{Z}(.*\\P{Z})?"
+                          ]
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "SupportingDocument",
+                    "label": "Pateikiamas dokumentas",
+                    "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.SupportingDocument",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "SUPPORTING DOCUMENT",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.SupportingDocument.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "minInclusive": "1",
+                          "maxInclusive": "99999",
+                          "pattern": [
+                            "[1-9][0-9]{0,4}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "type",
+                        "label": "Rūšies kodas",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.SupportingDocument.type",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Type",
+                        "status": "O",
+                        "system": false,
+                        "codelist": "CL213",
+                        "facets": {
+                          "base": "token",
+                          "pattern": [
+                            ".{4}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "referenceNumber",
+                        "label": "Nuorodos numeris",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.SupportingDocument.referenceNumber",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Reference number",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "normalizedString",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\P{Z}(.*\\P{Z})?"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "complementOfInformation",
+                        "label": "complementOfInformation",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.SupportingDocument.complementOfInformation",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Complement of information",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "normalizedString",
+                          "maxLength": "35",
+                          "pattern": [
+                            "\\P{Z}(.*\\P{Z})?"
+                          ]
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "TransportDocument",
+                    "label": "Transporto dokumentas",
+                    "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.TransportDocument",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "TRANSPORT DOCUMENT",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.TransportDocument.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "minInclusive": "1",
+                          "maxInclusive": "99999",
+                          "pattern": [
+                            "[1-9][0-9]{0,4}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "type",
+                        "label": "Rūšies kodas",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.TransportDocument.type",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Type",
+                        "status": "O",
+                        "system": false,
+                        "codelist": "CL754",
+                        "facets": {
+                          "base": "token",
+                          "pattern": [
+                            ".{4}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "referenceNumber",
+                        "label": "Nuorodos numeris",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.TransportDocument.referenceNumber",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Reference number",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "normalizedString",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\P{Z}(.*\\P{Z})?"
+                          ]
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "AdditionalReference",
+                    "label": "Papildoma nuoroda",
+                    "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.AdditionalReference",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "ADDITIONAL REFERENCE",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.AdditionalReference.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "minInclusive": "1",
+                          "maxInclusive": "99999",
+                          "pattern": [
+                            "[1-9][0-9]{0,4}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "type",
+                        "label": "Rūšies kodas",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.AdditionalReference.type",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Type",
+                        "status": "O",
+                        "system": false,
+                        "codelist": "CL380",
+                        "facets": {
+                          "base": "token",
+                          "pattern": [
+                            ".{4}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "referenceNumber",
+                        "label": "Nuorodos numeris",
+                        "path": "CC044C.Consignment.HouseConsignment.ConsignmentItem.AdditionalReference.referenceNumber",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Reference number",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "normalizedString",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\P{Z}(.*\\P{Z})?"
+                          ]
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "rules": {},
+  "direction_source": "LT-NTKS-TIS-EN-v4.00 scenarios and external-message list"
+}

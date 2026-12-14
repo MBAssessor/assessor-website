@@ -1,0 +1,13 @@
+.form-operator-panel{margin:8px 0;padding:8px 10px;border:1px solid #adb7b2;background:#f0f2f1;color:#23342d;font-size:13px}
+.form-operator-selectors{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.form-operator-panel label{display:flex;align-items:center;gap:6px;margin:3px 0}
+.form-operator-panel select,.form-operator-panel input{background:#fff;color:#172b21;border:1px solid #8e9e95;min-width:0}
+.form-operator-panel p{margin:6px 0}.form-operator-panel [role=alert]{color:#8a2630}
+.form-operator-panel table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0}
+.form-operator-panel th,.form-operator-panel td{border:1px solid #abb6b0;padding:5px;text-align:left;overflow-wrap:anywhere}
+.form-operator-edit{padding:8px;margin-top:8px;border:1px solid #adb7b2}
+.form-operator-edit>div{display:grid;grid-template-columns:repeat(2,minmax(160px,1fr));gap:6px 14px}
+.form-operator-edit label{display:grid;grid-template-columns:140px minmax(0,1fr)}
+.form-operator-edit input{width:100%;box-sizing:border-box;padding:4px}
+.form-operator-edit .form-operator-active{display:flex}.form-operator-edit .form-operator-active input{width:auto}
+@media(max-width:700px){.form-operator-edit>div{grid-template-columns:1fr}}

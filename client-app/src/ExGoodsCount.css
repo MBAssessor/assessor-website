@@ -1,0 +1,26 @@
+.ex-goods-count-controls{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;font:12px Arial,sans-serif}
+.ex-goods-count-controls label{display:inline-flex;align-items:center;gap:5px}
+.ex-goods-count-controls input{width:60px;box-sizing:border-box;background:#fff;color:#111;border:1px solid #999;border-radius:0;padding:3px 5px;font:13px Arial,sans-serif;height:28px}
+.ex-goods-count-error{color:#9b1919;white-space:normal}
+.sad-sheet-tabs.ex-native-navigator{flex-wrap:wrap}
+.customs-dialog.ex-goods-count-dialog{width:min(740px,95vw);max-height:90vh;overflow:auto;box-sizing:border-box;background:#efefef;color:#111;border:1px solid #999;border-radius:0;padding:12px;font:13px Arial,sans-serif}
+.ex-goods-count-dialog::backdrop{background:#0005}
+.ex-goods-count-dialog header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ex-goods-count-dialog header h3{margin:0;font-size:15px}
+.ex-goods-count-dialog p{margin:10px 0}
+.ex-goods-count-target{display:flex;align-items:center;gap:12px}
+.ex-goods-count-target input{width:100px;border:1px solid #888;border-radius:0;padding:5px;background:#fff;color:#111;font:14px Arial,sans-serif}
+.ex-goods-count-preview{max-height:28vh;overflow:auto;background:#fff;border:1px solid #aaa;margin:8px 0}
+.ex-goods-count-preview table{width:100%;border-collapse:collapse;table-layout:fixed}
+.ex-goods-count-preview th,.ex-goods-count-preview td{border:1px solid #bbb;padding:5px;text-align:left;overflow-wrap:anywhere;vertical-align:top}
+.ex-goods-count-preview th{background:#e1e1e1;position:sticky;top:0}
+.ex-goods-count-preview th:first-child{width:70px}
+.ex-goods-count-preview th:nth-child(2){width:110px}
+.ex-goods-count-dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}
+.customs-dialog.ex-goods-count-dialog button{background:linear-gradient(#fff,#e2e2e2);border:1px solid #999;border-radius:0;color:#111;padding:5px 10px;font:13px Arial,sans-serif}
+.customs-dialog.ex-goods-count-dialog button:disabled{color:#888}
+.ex-goods-count-dialog [role=alert]{color:#971717;white-space:pre-wrap}
+.ex-goods-count-dialog details{margin:10px 0}
+.ex-goods-count-notice{font:12px Arial,sans-serif;white-space:normal}
+.ex-goods-count-notice[open]{flex-basis:100%}
+.ex-goods-count-notice p{margin:6px 0}

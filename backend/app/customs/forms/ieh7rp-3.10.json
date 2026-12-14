@@ -1,0 +1,443 @@
+{
+  "id": "ieh7rp-3.10",
+  "record_type": "IM",
+  "message": "IEH7RP",
+  "label": "LVC IMPORT DECLARATION - READY FOR PAYMENT",
+  "description": "The  message  notifies  the  Declarant/Representative  that  customs  systems  are  ready  to  receive  payment  for\ndeclaration i.e. declaration is not paid yet or is not covered by the guarantee. The problems with payments (if any)\nare pointed in PaymentControl.resultDescription data item. The message is sent in cyclic manner till payment time\nor invalidation/\"no release\" decision for declaration.",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "3.10",
+  "volume": "II",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IEH7RP.xsd": "4434240b520773c0c1b231b9ab2ffa7a8edd1369893772c67135e9b97ab41bd9",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IEH7RP",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IEH7RP.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IEH7RP.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IEH7RP.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 330,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IEH7RP.Declaration.mrn",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 330,
+            "de": null,
+            "description": "MRN                                                                                                                            R588LT",
+            "status": "R",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ],
+              "length": "18"
+            },
+            "children": []
+          },
+          {
+            "tag": "PaymentControl",
+            "label": "PaymentControl",
+            "path": "IEH7RP.Declaration.PaymentControl",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "controlTime",
+                "label": "controlTime",
+                "path": "IEH7RP.Declaration.PaymentControl.controlTime",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 330,
+                "de": null,
+                "description": "Control time",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "dateTime"
+                },
+                "children": []
+              },
+              {
+                "tag": "resultDescription",
+                "label": "resultDescription",
+                "path": "IEH7RP.Declaration.PaymentControl.resultDescription",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 330,
+                "de": null,
+                "description": "Result description                                                                                                             R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "512"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "Declarant",
+            "label": "Deklarantas",
+            "path": "IEH7RP.Declaration.Declarant",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 330,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IEH7RP.Declaration.Declarant.name",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R645LT"
+                ],
+                "source_page": 330,
+                "de": "13 05 016 000",
+                "description": "Name                                                                                                                           R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IEH7RP.Declaration.Declarant.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 331,
+                "de": "13 05 017 000",
+                "description": "Identification number                                                                                                        R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IEH7RP.Declaration.Declarant.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "IEH7RP.Declaration.Declarant.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 331,
+                    "de": "13 05 018 019",
+                    "description": "Street and number                                                                                                            R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IEH7RP.Declaration.Declarant.Address.postcode",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 331,
+                    "de": "13 05 018 021",
+                    "description": "Postcode                                                                                                                     R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IEH7RP.Declaration.Declarant.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 331,
+                    "de": "13 05 018 022",
+                    "description": "City                                                                                                                         R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IEH7RP.Declaration.Declarant.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 331,
+                    "de": "13 05 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Representative",
+            "label": "Atstovas",
+            "path": "IEH7RP.Declaration.Representative",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": 331,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IEH7RP.Declaration.Representative.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R675LT"
+                ],
+                "source_page": 331,
+                "de": "13 06 017 000",
+                "description": "Identification number                                                                                                        R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "status",
+                "label": "Statuso kodas",
+                "path": "IEH7RP.Declaration.Representative.status",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R633LT"
+                ],
+                "source_page": 331,
+                "de": "13 06 030 000",
+                "description": "Status",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfImport",
+            "label": "Importo muitinės įstaiga",
+            "path": "IEH7RP.Declaration.CustomsOfficeOfImport",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IEH7RP.Declaration.CustomsOfficeOfImport.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R707LT"
+                ],
+                "source_page": 331,
+                "de": null,
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IEH7RP.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R633LT": "Only '2', '3' values of code list 94 are allowed.\nOnly direct (2) or indirect (3) representation can be used.",
+    "R645LT": "IF identificationNumber = 'LT999999999999999' THEN\nname and Address are required\nELSE\nname and Address cannot be used\nIn case when declaration is made on behalf of natural person  (EORI code \"LT999999999999999\" is indicated)\nthe name and address are required.\nIn case EORI code of trader is indicated, the name and address cannot be used.",
+    "R675LT": "Representative.identificationNumber cannot be the same as Declarant.identificationNumber\nRemarks\n- This rule is not applied for IEH* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\n\"C08\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\nAND GoodsItem.preference = \"500\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure \"C01\", \"C08\"\nAND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists on this GoodsItem or GoodsShipment\nAdditionalReference.type = \"Y128\"\nAND Representative.status = \"3\"\nRepresentative shall not be equal to Declarant.",
+    "R707LT": "Office pointed in data item CustomsOfficeOfImport.referenceNumber must exist\nin correlation code list 94LT (code1) with role (code2) equal to \"9MV\" (see code\nlist 56)\nCustoms office of import must have \"presentation office of Low value consignment\" role."
+  },
+  "deferred_rules": [],
+  "deferred_until": null,
+  "direction_source": "iMDAS volume message introduction"
+}

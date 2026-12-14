@@ -1,0 +1,503 @@
+{
+  "id": "ie414-3.10",
+  "record_type": "IM",
+  "message": "IE414",
+  "label": "IMPORT INVALIDATION REQUEST",
+  "description": "The message is a request for cancellation (before MRN allocation) or invalidation (after MRN allocation) of the import\ndeclaration. It is sent by Declarant or Representative to Customs Office of Import.",
+  "mode": "related_message",
+  "direction": "outgoing",
+  "version": "3.10",
+  "volume": "IV",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IE414.xsd": "76f6397427f27f281a313407a6f2d9e4b0b8c76c958b63371da439ac7e0fcaad",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IE414",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "IE414.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "255",
+          "enumeration": [
+            "/IE414/Declaration/Declarant/identificationNumber",
+            "/IE414/Declaration/Representative/identificationNumber"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IE414.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IE414.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IE414.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 74,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "lrn",
+            "label": "lrn",
+            "path": "IE414.Declaration.lrn",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R591LT",
+              "R1203LT"
+            ],
+            "source_page": 74,
+            "de": "12 09 000 000",
+            "description": "LRN                                                                                                                             R660LT",
+            "status": "O",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "22",
+              "pattern": [
+                "[0-9A-Za-z_:/\\-\\.\\\\]{1,}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IE414.Declaration.mrn",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R580LT",
+              "R665LT",
+              "R1205LT"
+            ],
+            "source_page": 74,
+            "de": null,
+            "description": "MRN                                                                                                                             R588LT",
+            "status": "O",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ],
+              "length": "18"
+            },
+            "children": []
+          },
+          {
+            "tag": "Invalidation",
+            "label": "Invalidation",
+            "path": "IE414.Declaration.Invalidation",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 74,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "invalidationRequestDateAndTime",
+                "label": "invalidationRequestDateAndTime",
+                "path": "IE414.Declaration.Invalidation.invalidationRequestDateAndTime",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R1137LT"
+                ],
+                "source_page": 74,
+                "de": null,
+                "description": "Date and time of request",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "dateTime"
+                },
+                "children": []
+              },
+              {
+                "tag": "invalidationReason",
+                "label": "invalidationReason",
+                "path": "IE414.Declaration.Invalidation.invalidationReason",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 74,
+                "de": null,
+                "description": "Reason                                                                                                                          R596LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "512",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "Declarant",
+            "label": "Deklarantas",
+            "path": "IE414.Declaration.Declarant",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 75,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IE414.Declaration.Declarant.name",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R645LT"
+                ],
+                "source_page": 75,
+                "de": "13 05 016 000",
+                "description": "Name                                                                                                                           R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE414.Declaration.Declarant.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 75,
+                "de": "13 05 017 000",
+                "description": "Identification number                                                                                                          R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IE414.Declaration.Declarant.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "IE414.Declaration.Declarant.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 75,
+                    "de": "13 05 018 019",
+                    "description": "Street and number                                                                                                             R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IE414.Declaration.Declarant.Address.postcode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R1058LT"
+                    ],
+                    "source_page": 75,
+                    "de": "13 05 018 021",
+                    "description": "Postcode                                                                                                                      R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IE414.Declaration.Declarant.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 75,
+                    "de": "13 05 018 022",
+                    "description": "City                                                                                                                          R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IE414.Declaration.Declarant.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 75,
+                    "de": "13 05 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "620COM",
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Representative",
+            "label": "Atstovas",
+            "path": "IE414.Declaration.Representative",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": 75,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE414.Declaration.Representative.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R665LT",
+                  "R675LT"
+                ],
+                "source_page": 75,
+                "de": "13 06 017 000",
+                "description": "Identification number                                                                                                         R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "status",
+                "label": "Statuso kodas",
+                "path": "IE414.Declaration.Representative.status",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R1138LT"
+                ],
+                "source_page": 75,
+                "de": "13 06 030 000",
+                "description": "Status",
+                "status": "R",
+                "system": false,
+                "codelist": "596COM",
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfImport",
+            "label": "Importo muitinės įstaiga",
+            "path": "IE414.Declaration.CustomsOfficeOfImport",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE414.Declaration.CustomsOfficeOfImport.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 76,
+                "de": null,
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IE414.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R1058LT": "IF Address.country does not exist in code list 574COM (countries without zip code) THEN\nAddress.postcode is required\nPost code of the address can be skipped only for countries put into code list 574COM (countries without zip code).",
+    "R1137LT": "Declaration.Invalidation.invalidationRequestDateAndTime cannot be future date and time\nInvalidation request date and time cannot be future date and time.",
+    "R1138LT": "IF Declaration.CustomsOfficeOfPresentation.referenceNumber exists AND its 1..2 characters <> \"LT\" (CCI) THEN\nonly value \"2\" of Representative.status is valid\nELSE\nonly values \"2\", \"3\" of Representative.status are valid\nIn case of centralised clearance only direct representation (2) is allowed.\nAllowed values of representation status are: direct representation (2) and indirect representation (3).",
+    "R1203LT": "IF Declaration.CustomsOfficeOfPresentation.referenceNumber exists AND its 1..2 characters <> \"LT\" (CCI) THEN\nDeclaration.lrn may contain only the following characters: '0-9', 'A-Z', 'a-z'\nIn case of Centralise Clearance the LRN may contain only the following characters: '0-9', 'A-Z', 'a-z'.",
+    "R1205LT": "Although Declaration.mrn is in final stated appropriate for post-clearance amendment/invalidation the\namendment/invalidation request message cannot be accepted.\nRemark\nThis is only temporary rule.\nThe ability to initiate post-clearance amendment/invalidation via request message from a trader is temporary\ndisabled.",
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R591LT": "Declaration.lrn cannot be empty and may contain only the following characters:\n'0-9', 'A-Z', 'a-z', '-', '_', '.', ':', '/', '\\'\nLRN cannot be empty and may contain only the following characters:\n'0-9', 'A-Z', 'a-z', '-', '_', '.', ':', '/', '\\'.",
+    "R645LT": "IF identificationNumber = 'LT999999999999999' THEN\nname and Address are required\nELSE\nname and Address cannot be used\nIn case when declaration is made on behalf of natural person  (EORI code \"LT999999999999999\" is indicated)\nthe name and address are required.\nIn case EORI code of trader is indicated, the name and address cannot be used.",
+    "R665LT": "IF Declaration.lrn of invalidation request message is provided THEN\nDeclaration.lrn (together with message sender identifier see messageSender data item) must point to\nexisting, not rejected declaration, where MRN is not assigned yet\nELSE\nDeclaration.mrn must point to existing declaration with exclusion of the following cases:\n- declaration is invalidated\n- no-release decision was already taken\n- declaration is under goods examination\n- declaration is under post-clearance\n- declaration is registered under fall-back procedure\n- in case of CCE, communication with presentation office is already started and not finished yet\n- IETS14 (temporary storage) points to not finalized declaration\n- IE614 (exit summary declaration case) points to finalized declaration\n- IE614 (re-export notification case) points to finalized declaration\n- date limit for invalidation after release expired\nDeclaration cannot wait for acceptance/rejection of previous invalidation or amendment request, if any\nThe following message data must be exactly the same as in pointed declaration:\n- messageSender,\n- Declaration.lrn/mrn\n- Declaration.Declarant.identificationNumber,\n- Declaration.Representative.identificationNumber,\n- Declaration.CustomsOfficeOfImport.referenceNumber (where relevant),\n- Declaration.CustomsOfficeOfExport.referenceNumber (where relevant),\n- Declaration.CustomsOfficeOfExit.referenceNumber (where relevant)\n- Declaration.SupervisingCustomsOffice.referenceNumber (where relevant).\nWhen LRN of invalidation request message is provided then LRN must point to existing, not rejected\ndeclaration, where MRN is not assigned yet.\nDeclaration is already invalidated.\nInvalidation request cannot point to the declaration where no                 -release decision is already taken.\nDeclaration cannot be invalidated during goods examination.\nInvalidation request cannot be processed because of already started post                    -clearance amendment process.\nInvalidation request cannot be processed for declaration registered under fall                    -back procedure.\nInvalidation during communication with presentation office under centralise clearance cannot be done.\nTemporary storage declaration (where MRN is assigned) can be invalidated only after its finalization.\nExit summary declaration cannot be invalidated after its finalization.\nRe-export notification cannot be invalidated after its finalization.\nDate limit for invalidation after release expired (see Article 148 (1)(a) of the UCC DA)\nDeclaration cannot be invalidated when previous invalidation request still waits for acceptance/rejection.\nDeclaration cannot be invalidated when previous amendment still waits for acceptance/rejection.\nThe following message data must be exactly the same as in pointed declaration:\n- message sender,\n- LRN/MRN,\n- identification number of declarant,\n- identification number of representative,\n- reference number of import/export/exit customs office.",
+    "R675LT": "Representative.identificationNumber cannot be the same as Declarant.identificationNumber\nRemarks\n- This rule is not applied for IEH* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\n\"C08\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\nAND GoodsItem.preference = \"500\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure \"C01\", \"C08\"\nAND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists on this GoodsItem or GoodsShipment\nAdditionalReference.type = \"Y128\"\nAND Representative.status = \"3\"\nRepresentative shall not be equal to Declarant."
+  },
+  "deferred_rules": [],
+  "deferred_until": null,
+  "direction_source": "iMDAS volume message introduction"
+}

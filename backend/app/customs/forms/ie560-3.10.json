@@ -1,0 +1,824 @@
+{
+  "id": "ie560-3.10",
+  "record_type": "EX",
+  "message": "IE560",
+  "label": "EXPORT CONTROL DECISION NOTIFICATION",
+  "description": "The message notifies about control decision (or control intention if it is sent before MRN allocation). It contains data\nabout control and necessary for control requested documents information (including attachments when relevant).\nIt is sent back to the Declarant/Representative by Customs office of export. This message can be sent more times\nduring control.",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "3.10",
+  "volume": "III",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IE560.xsd": "5c02c204273e92611d180608cbfd06ea1f994653653fc32d26150ca4d86dd860",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IE560",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IE560.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IE560.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IE560.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 242,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "lrn",
+            "label": "lrn",
+            "path": "IE560.Declaration.lrn",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R591LT"
+            ],
+            "source_page": 242,
+            "de": "12 09 000 000",
+            "description": "LRN                                                                                                                             R660LT",
+            "status": "O",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "22",
+              "pattern": [
+                "[0-9A-Za-z_:/\\-\\.\\\\]{1,}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IE560.Declaration.mrn",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 242,
+            "de": null,
+            "description": "MRN                                                                                                                             R588LT",
+            "status": "O",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ],
+              "length": "18"
+            },
+            "children": []
+          },
+          {
+            "tag": "ControlNotification",
+            "label": "ControlNotification",
+            "path": "IE560.Declaration.ControlNotification",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "controlNotificationDate",
+                "label": "controlNotificationDate",
+                "path": "IE560.Declaration.ControlNotification.controlNotificationDate",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 242,
+                "de": null,
+                "description": "Date of control notification",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "dateTime"
+                },
+                "children": []
+              },
+              {
+                "tag": "notificationType",
+                "label": "notificationType",
+                "path": "IE560.Declaration.ControlNotification.notificationType",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R666LT"
+                ],
+                "source_page": 242,
+                "de": null,
+                "description": "Control notification type",
+                "status": "R",
+                "system": false,
+                "codelist": "308COM",
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              },
+              {
+                "tag": "anticipatedControlDate",
+                "label": "anticipatedControlDate",
+                "path": "IE560.Declaration.ControlNotification.anticipatedControlDate",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": 242,
+                "de": null,
+                "description": "Anticipated control date",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "dateTime"
+                },
+                "children": []
+              },
+              {
+                "tag": "text",
+                "label": "Paaiškinimas",
+                "path": "IE560.Declaration.ControlNotification.text",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 242,
+                "de": null,
+                "description": "Text of control notification                                                                                                    R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "512",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "TypeOfControl",
+            "label": "TypeOfControl",
+            "path": "IE560.Declaration.TypeOfControl",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE560.Declaration.TypeOfControl.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R589LT"
+                ],
+                "source_page": 243,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "type",
+                "label": "Rūšies kodas",
+                "path": "IE560.Declaration.TypeOfControl.type",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 243,
+                "de": null,
+                "description": "Type of control",
+                "status": "R",
+                "system": false,
+                "codelist": "309COM",
+                "facets": {
+                  "base": "string",
+                  "maxLength": "3"
+                },
+                "children": []
+              },
+              {
+                "tag": "text",
+                "label": "Paaiškinimas",
+                "path": "IE560.Declaration.TypeOfControl.text",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R669LT"
+                ],
+                "source_page": 243,
+                "de": null,
+                "description": "Text                                                                                                                       R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "512",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "RequestedDocument",
+            "label": "RequestedDocument",
+            "path": "IE560.Declaration.RequestedDocument",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE560.Declaration.RequestedDocument.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 243,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE560.Declaration.RequestedDocument.referenceNumber",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 243,
+                "de": null,
+                "description": "Reference number                                                                                                          R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "type",
+                "label": "Rūšies kodas",
+                "path": "IE560.Declaration.RequestedDocument.type",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": 243,
+                "de": null,
+                "description": "Document type",
+                "status": "O",
+                "system": false,
+                "codelist": "502COM",
+                "facets": {
+                  "base": "string",
+                  "maxLength": "4"
+                },
+                "children": []
+              },
+              {
+                "tag": "description",
+                "label": "description",
+                "path": "IE560.Declaration.RequestedDocument.description",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R1036LT"
+                ],
+                "source_page": 243,
+                "de": null,
+                "description": "Description                                                                                                               R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "512",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "RequestAttachment",
+                "label": "RequestAttachment",
+                "path": "IE560.Declaration.RequestedDocument.RequestAttachment",
+                "min": 0,
+                "max": 9,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE560.Declaration.RequestedDocument.RequestAttachment.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 243,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "content",
+                    "label": "content",
+                    "path": "IE560.Declaration.RequestedDocument.RequestAttachment.content",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R688LT"
+                    ],
+                    "source_page": 243,
+                    "de": null,
+                    "description": "Content                                                                                                                    R689LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "base64Binary"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "mimeType",
+                    "label": "mimeType",
+                    "path": "IE560.Declaration.RequestedDocument.RequestAttachment.mimeType",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 244,
+                    "de": null,
+                    "description": "MIME type",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "255"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "name",
+                    "label": "Pavadinimas",
+                    "path": "IE560.Declaration.RequestedDocument.RequestAttachment.name",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 244,
+                    "de": null,
+                    "description": "Name                                                                                                                            R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "255",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "description",
+                    "label": "description",
+                    "path": "IE560.Declaration.RequestedDocument.RequestAttachment.description",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 244,
+                    "de": null,
+                    "description": "Description of attachment                                                                                                       R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "1024",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Declarant",
+            "label": "Deklarantas",
+            "path": "IE560.Declaration.Declarant",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 244,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IE560.Declaration.Declarant.name",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R645LT",
+                  "R733LT"
+                ],
+                "source_page": 244,
+                "de": "13 05 016 000",
+                "description": "Name                                                                                                                            R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE560.Declaration.Declarant.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 244,
+                "de": "13 05 017 000",
+                "description": "Identification number                                                                                                           R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IE560.Declaration.Declarant.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "IE560.Declaration.Declarant.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R733LT"
+                    ],
+                    "source_page": 244,
+                    "de": "13 05 018 019",
+                    "description": "Street and number                                                                                                               R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IE560.Declaration.Declarant.Address.postcode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R720LT",
+                      "R735LT"
+                    ],
+                    "source_page": 244,
+                    "de": "13 05 018 021",
+                    "description": "Postcode                                                                                                                        R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IE560.Declaration.Declarant.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 244,
+                    "de": "13 05 018 022",
+                    "description": "City                                                                                                                            R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IE560.Declaration.Declarant.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 244,
+                    "de": "13 05 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "505COM",
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Representative",
+            "label": "Atstovas",
+            "path": "IE560.Declaration.Representative",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE560.Declaration.Representative.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R675LT"
+                ],
+                "source_page": 245,
+                "de": "13 06 017 000",
+                "description": "Identification number                                                                                                           R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "status",
+                "label": "Statuso kodas",
+                "path": "IE560.Declaration.Representative.status",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R972LT"
+                ],
+                "source_page": 245,
+                "de": "13 06 030 000",
+                "description": "Status",
+                "status": "R",
+                "system": false,
+                "codelist": "450COM",
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfExport",
+            "label": "Eksporto muitinės įstaiga",
+            "path": "IE560.Declaration.CustomsOfficeOfExport",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE560.Declaration.CustomsOfficeOfExport.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R731LT"
+                ],
+                "source_page": 245,
+                "de": "17 02 001 000",
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IE560.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R1036LT": "IF RequestedDocument.type is not present THEN\nRequestedDocument.description is required\nWhen type of requested document is not present then description is required.",
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R589LT": "Each sequenceNumber is unique for the Data group it belongs to. The sequence numbers shall be sequential,\nstarting from \"1\" for the first iteration of the Data group and increasing by \"1\" for each iteration.\nSequence numbers must be unique sequential numbers in collection starting from 1.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R591LT": "Declaration.lrn cannot be empty and may contain only the following characters:\n'0-9', 'A-Z', 'a-z', '-', '_', '.', ':', '/', '\\'\nLRN cannot be empty and may contain only the following characters:\n'0-9', 'A-Z', 'a-z', '-', '_', '.', ':', '/', '\\'.",
+    "R645LT": "IF identificationNumber = 'LT999999999999999' THEN\nname and Address are required\nELSE\nname and Address cannot be used\nIn case when declaration is made on behalf of natural person  (EORI code \"LT999999999999999\" is indicated)\nthe name and address are required.\nIn case EORI code of trader is indicated, the name and address cannot be used.",
+    "R666LT": "IF Declaration.lrn is declared THEN\nDeclaration.ControlNotification.notificationType must be equal to \"2\"\nWhen LRN of control decision notification message is provided (i.e., MRN is not allocated yet) then\nnotificationType must be equal to \"Intention to Control\" (2).",
+    "R669LT": "IF TypeOfControl.type = '50' (Other) THEN\nTypeOfControl.text is required\nIn case type of control \"Other\" (50) the text is required.",
+    "R675LT": "Representative.identificationNumber cannot be the same as Declarant.identificationNumber\nRemarks\n- This rule is not applied for IEH* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\n\"C08\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\nAND GoodsItem.preference = \"500\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure \"C01\", \"C08\"\nAND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists on this GoodsItem or GoodsShipment\nAdditionalReference.type = \"Y128\"\nAND Representative.status = \"3\"\nRepresentative shall not be equal to Declarant.",
+    "R688LT": "Content of attachment has to be aligned with mimeType\nMime type and content of attachment must be in line.",
+    "R720LT": "IF Address.country does not exist in code list 515COM (countries without zip code) THEN\nAddress.postcode is required\nPost code of the address can be skipped only for countries put into code list 515COM (countries without zip code).",
+    "R731LT": "In case of electronic communication only offices with roles \"EXP\" + \"9PM\" are allowed.\nIn case of manual registration under fallback procedure only offices with role \"9PI\" are allowed.\nRemarks\n- 9PM and 9PI roles are checked in 94LT correlation table (code1 is office reference number, code2 is role).\nIn case of electronic communication only offices with roles \"EXP\" + \"9PM\" are allowed.\nIn case of manual registration under fallback procedure only offices with role \"9PI\" are allowed.",
+    "R733LT": "IF validation date <= <TPendDate> THEN\n- <trader>.name\n- <trader>.Address.streetAndNumber\n- SupportingDocument.referenceNumber\n- TransportDocument.referenceNumber\n- PreviousDocument.referenceNumber\n- AdditionalReference.referenceNumber\nformat shall be an..35\nBefore end of transitional period this data item cannot be longer than 35 characters.",
+    "R735LT": "IF validation date <= <TPendDate> THEN\nAddress.postcode format shall be an..9\nBefore end of transitional period post code cannot be longer than 9 characters.",
+    "R972LT": "IF Declaration.CustomsOfficeOfPresentation.referenceNumber exists AND its 1..2 characters <> \"LT\" (CCE) THEN\nonly value \"2\" of Representative.status is valid\nELSE\nonly values \"2\", \"3\" of Representative.status are valid\nIn case of centralised clearance only direct representation (2) is allowed.\nAllowed values of representation status are: direct representation (2) and indirect representation (3)."
+  },
+  "deferred_rules": [
+    "R745LT",
+    "R771LT",
+    "R906LT",
+    "R0972LT",
+    "R972LT",
+    "R1028LT"
+  ],
+  "deferred_until": "2026-10-01T02:59:59 Europe/Vilnius",
+  "direction_source": "iMDAS volume message introduction"
+}

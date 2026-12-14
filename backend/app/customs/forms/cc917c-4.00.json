@@ -1,0 +1,493 @@
+{
+  "id": "cc917c-4.00",
+  "record_type": "TR",
+  "message": "CC917C",
+  "label": "XML NACK",
+  "description": "NTKS kliento sąsajos pranešimas. Žr. veiksmų seką oficialioje specifikacijoje.",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "4.00",
+  "effective_date": "2026-03-31",
+  "source_url": "https://mano.muitine.lt/lt/knowledge-bank/software-developers/national-transit-control-system-ntks",
+  "source_files": {
+    "CC917C.xsd": "d56cb9a95f9a15bf23089edff44d6a3da21184d683d46572180b0e71832ed041",
+    "ctypes.xsd": "e81c417f2a208cc195a832c14261cbd3b57b186a6d76393e453a70f0985c72cd",
+    "doc.xsd": "696b198d67922599934e733b2bb62c44fd8543004c68763b8b95f7308f6e660c",
+    "stypes.xsd": "3ddace315b4b35cf33679906264ec8b2aad3bc7ef1b3c65a1e9dfd0eaffad597",
+    "tcl.xsd": "8e3fc4fba3ef461db727421f1af313bfa944ff1c11af94a7f2316dbc2ef41421",
+    "htypes.xsd": "9a6efd2562694ae6fbf5d74a2d4351ea79e9a08273bc219e57dc415e515382db"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "CC917C",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "CC917C.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message sender",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageRecipient",
+        "label": "messageRecipient",
+        "path": "CC917C.messageRecipient",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message recipient",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "CC917C.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Preparation date and time",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime",
+          "pattern": [
+            "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "CC917C.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message identification",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageType",
+        "label": "messageType",
+        "path": "CC917C.messageType",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message type",
+        "status": "R",
+        "system": true,
+        "codelist": null,
+        "facets": {
+          "base": "token",
+          "enumeration": [
+            "CC004C",
+            "CC004D",
+            "CC007C",
+            "CC009C",
+            "CC009D",
+            "CC013C",
+            "CC014C",
+            "CC015C",
+            "CC017C",
+            "CC019C",
+            "CC022C",
+            "CC023C",
+            "CC025C",
+            "CC026C",
+            "CC028C",
+            "CC028D",
+            "CC029C",
+            "CC034C",
+            "CC035C",
+            "CC037C",
+            "CC040C",
+            "CC042C",
+            "CC043C",
+            "CC043D",
+            "CC044C",
+            "CC045C",
+            "CC048C",
+            "CC051C",
+            "CC054C",
+            "CC055C",
+            "CC056C",
+            "CC056D",
+            "CC057C",
+            "CC058D",
+            "CC060C",
+            "CC060D",
+            "CC117D",
+            "CC140C",
+            "CC141C",
+            "CC170C",
+            "CC182C",
+            "CC190C",
+            "CC191C",
+            "CC224C",
+            "CC225C",
+            "CC228C",
+            "CC229C",
+            "CC231C",
+            "CC906C",
+            "CC917C",
+            "CC928C",
+            "CC928D",
+            "CCA13D",
+            "CCA15D",
+            "CCA28D",
+            "CCA29D",
+            "CCA64D",
+            "CCA70D",
+            "CCA71D",
+            "CCA91D",
+            "CD001C",
+            "CD002C",
+            "CD003C",
+            "CD004D",
+            "CD006C",
+            "CD009D",
+            "CD010C",
+            "CD014D",
+            "CD018C",
+            "CD024C",
+            "CD027C",
+            "CD038C",
+            "CD049C",
+            "CD050C",
+            "CD056D",
+            "CD059C",
+            "CD060D",
+            "CD063C",
+            "CD070C",
+            "CD071C",
+            "CD078C",
+            "CD094C",
+            "CD095C",
+            "CD114C",
+            "CD115C",
+            "CD117D",
+            "CD118C",
+            "CD119D",
+            "CD142C",
+            "CD143C",
+            "CD144C",
+            "CD145C",
+            "CD150C",
+            "CD151C",
+            "CD152C",
+            "CD160C",
+            "CD164C",
+            "CD165C",
+            "CD168C",
+            "CD180C",
+            "CD181C",
+            "CD200C",
+            "CD201C",
+            "CD203C",
+            "CD204C",
+            "CD205C",
+            "CD209C",
+            "CD411D",
+            "CD903D",
+            "CD906C",
+            "CD906D",
+            "CD917C",
+            "CD917D",
+            "CD927D",
+            "CD928D",
+            "CD971C",
+            "CD974C",
+            "CD975C",
+            "CDA13D",
+            "CDA15D",
+            "CDA52D",
+            "CDA64D",
+            "CDA70D",
+            "CDA71D",
+            "CDA93D"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "correlationIdentifier",
+        "label": "correlationIdentifier",
+        "path": "CC917C.correlationIdentifier",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Correlation identifier",
+        "status": "O",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Header",
+        "label": "Header",
+        "path": "CC917C.Header",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "HEADER",
+        "status": "O",
+        "system": false,
+        "children": [
+          {
+            "tag": "LRN",
+            "label": "LRN",
+            "path": "CC917C.Header.LRN",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "LRN",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "35",
+              "pattern": [
+                ".{1,35}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "MRN",
+            "label": "MRN",
+            "path": "CC917C.Header.MRN",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "MRN",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "token",
+              "pattern": [
+                ".{1,35}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "XMLError",
+        "label": "XMLError",
+        "path": "CC917C.XMLError",
+        "min": 1,
+        "max": 9999,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "XML ERROR",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "errorLineNumber",
+            "label": "errorLineNumber",
+            "path": "CC917C.XMLError.errorLineNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Error line number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "integer",
+              "minInclusive": "0",
+              "maxInclusive": "999999999",
+              "pattern": [
+                "(0|[1-9][0-9]{0,8})"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "errorColumnNumber",
+            "label": "errorColumnNumber",
+            "path": "CC917C.XMLError.errorColumnNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Error column number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "token",
+              "pattern": [
+                "[0-9]{1,9}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "errorPointer",
+            "label": "errorPointer",
+            "path": "CC917C.XMLError.errorPointer",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Error pointer",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "512",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "errorCode",
+            "label": "errorCode",
+            "path": "CC917C.XMLError.errorCode",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Error code",
+            "status": "R",
+            "system": false,
+            "codelist": "CL030",
+            "facets": {
+              "base": "token",
+              "enumeration": [
+                "12",
+                "13",
+                "15",
+                "18",
+                "35",
+                "39",
+                "40",
+                "50",
+                "51",
+                "52",
+                "53",
+                "54",
+                "55",
+                "56",
+                "57"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "errorText",
+            "label": "errorText",
+            "path": "CC917C.XMLError.errorText",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Error text",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "512",
+              "pattern": [
+                ".{1,512}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "originalAttributeValue",
+            "label": "originalAttributeValue",
+            "path": "CC917C.XMLError.originalAttributeValue",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Original attribute value",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "512",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "rules": {},
+  "direction_source": "LT-NTKS-TIS-EN-v4.00 scenarios and external-message list"
+}

@@ -1,0 +1,50 @@
+.customs-dialog.ex-taxes{box-sizing:border-box;width:min(780px,96vw);max-height:94vh;padding:0;display:flex;flex-direction:column;border:1px solid #aaa;border-radius:0;background:#efefef;color:#111;font:13px Arial,sans-serif}
+.ex-taxes>header{padding:8px 10px;margin:0;background:#f5f0f7;border-bottom:1px solid #bbb}
+.ex-taxes>header h3{font:14px Arial,sans-serif;margin:0}
+.ex-taxes-content{padding:10px;overflow:auto;min-height:0}
+.ex-taxes button{border:1px solid #aaa;border-radius:0;background:linear-gradient(#fff,#e3e3e3);color:#111;padding:4px 9px;font:13px Arial,sans-serif}
+.ex-taxes button:disabled{color:#999}
+.ex-taxes-tools,.ex-tax-actions,.ex-tax-bases{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0 10px}
+.ex-taxes-tools{justify-content:space-between}
+.ex-taxes-scroll{height:135px;overflow:auto;border:1px solid #aaa;background:#fff}
+.ex-taxes table{border-collapse:collapse;table-layout:fixed;width:100%}
+.ex-taxes td,.ex-taxes th{border:1px solid #bbb;height:23px;padding:2px 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ex-taxes th{background:linear-gradient(#fff,#d8d8d8);text-align:left;font-weight:normal}
+.ex-taxes th:first-child{width:11%}.ex-taxes th:nth-child(2){width:26%}.ex-taxes th:nth-child(3){width:26%}.ex-taxes th:nth-child(4){width:27%}.ex-taxes th:last-child{width:10%}
+.ex-taxes tr[aria-selected=true]{background:#b7d8ee}.ex-taxes tbody tr{cursor:pointer}
+.ex-tax-header{display:grid;grid-template-columns:1fr 1.2fr 1fr auto;align-items:end;gap:12px;margin:14px 0}
+.ex-taxes label{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ex-taxes input{width:100%;min-width:0;box-sizing:border-box;height:24px;border:1px solid #aaa;box-shadow:inset 1px 1px #ddd;border-radius:0;padding:2px 4px;font:13px Arial,sans-serif;color:#111;background:#fff}
+.ex-taxes input:read-only{background:#eee}
+.ex-tax-code{display:flex;min-width:0}.ex-tax-code input{flex:1}.ex-tax-code>.customs-code-trigger>button{font-size:0;min-width:22px;width:22px;height:24px;padding:0;color:#d77}.ex-tax-code>.customs-code-trigger>button::after{content:'↓';font:18px Arial}
+.ex-taxes fieldset{border:1px solid #aaa;padding:10px;margin:0 0 10px;min-width:0}
+.ex-tax-bases button[aria-pressed=true]{background:#b7d8ee;border-color:#555}
+.ex-tax-base-fields{display:grid;grid-template-columns:1.1fr 1.1fr .8fr .8fr 1.1fr;gap:10px;margin-bottom:10px}
+.ex-tax-actions{justify-content:space-between;font-size:12px}
+.ex-tax-note{font-size:12px;margin:10px 0 0;color:#444}
+.ex-taxes [role=alert]{color:#922;background:#fff5e6;padding:8px;margin:8px 0}
+.ex-taxes>footer{margin:0;border-top:1px solid #bbb;padding:10px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.ex-taxes>footer output{margin-right:auto;align-self:center}
+.ex-native-taxes tr:focus{outline:1px solid #111}.ex-native-taxes tr{cursor:pointer}
+.customs-paper .ex-native-sheet .ex-native-taxes table{width:363px}
+.ex-native-taxes td{box-sizing:border-box;padding:0}
+@media(max-width:650px){.ex-tax-header,.ex-tax-base-fields{grid-template-columns:1fr 1fr}.ex-taxes-scroll{height:115px}}
+/* Inline row editor: Avilda client rectangle 400 x 130 at the blank's scale. */
+dialog.ex-tax-row{position:fixed;inset:auto;margin:0;padding:0;width:400px;height:130px;max-width:none;max-height:none;box-sizing:border-box;border:0;border-radius:0;background:whitesmoke;color:#111;box-shadow:0 2px 7px #0005;transform-origin:top left;font:13px Arial,sans-serif;overflow:visible}
+dialog.ex-tax-row::backdrop{background:transparent}
+.ex-tax-row>input,.ex-tax-row>span,.ex-tax-row>label,.ex-tax-row>output,.ex-tax-row>button{position:absolute;box-sizing:border-box;margin:0}
+.ex-tax-row>input,.ex-row-code>input{border:1px solid #aaa;border-radius:0;box-shadow:inset 1px 1px #ddd;background:#fff;color:#111;min-width:0;padding:1px 3px;font:13px Arial,sans-serif}
+.ex-tax-row>input:read-only{background:#eee}.ex-tax-row>input:disabled{color:#777;background:#eee}
+.ex-tax-row>button{padding:1px 3px;border:1px solid #aaa;border-radius:0;box-shadow:inset 1px 1px #fff;background:linear-gradient(#fff,#e5e5e5);color:#111;font:12px Arial,sans-serif;white-space:nowrap}
+.ex-tax-row>button:disabled{color:#999}
+.ex-row-code{display:flex;min-width:0}.ex-row-code>input{width:100%;flex:1;height:21px;padding:1px}
+.ex-row-code>.customs-code-trigger{flex:none;width:13px}
+.ex-row-code>.customs-code-trigger>button{border:0;padding:0;margin:0;min-width:13px;width:13px;height:21px;font-size:0;color:#d88;background:transparent}
+.ex-row-code>.customs-code-trigger>button::after{content:'↧';font:17px Arial,sans-serif}
+.ex-tax-row .ex-row-manual{display:flex;align-items:center;gap:3px;white-space:nowrap;font:12px Arial,sans-serif}
+.ex-row-manual>input{appearance:auto;width:13px;height:13px;min-width:0;padding:0;margin:0}
+.ex-tax-row>output{text-align:right;font:12px Arial,sans-serif}
+.ex-tax-row .ex-row-formula{font:10px Arial,sans-serif;white-space:nowrap;text-align:right;color:#555}
+.ex-tax-row .ex-row-details{border:0;box-shadow:none;background:transparent;text-decoration:underline;font:11px Arial,sans-serif;padding:0;text-align:left}
+.ex-tax-row .ex-row-error{position:absolute;left:0;top:130px;width:400px;box-sizing:border-box;padding:5px;background:#fff3dc;color:#922;border:1px solid #b98;font:12px Arial,sans-serif}
+dialog.ex-tax-row{color-scheme:light}
+.ex-row-manual>input{background:#fff;border:1px solid #aaa;color:#111}

@@ -1,0 +1,12 @@
+.ex-date-field{display:flex;position:relative;height:100%;width:100%}
+.customs-paper .ex-native-sheet .ex-date-field input{flex:1;width:0;font-size:12px;letter-spacing:-.4px}
+.customs-paper .ex-native-sheet .ex-date-field>button{flex:0 0 12px;width:12px;padding:0;border:0;background:transparent;color:#dc8585;font:19px/17px Arial,sans-serif}
+.customs-paper .ex-native-sheet .ex-date-field>button:disabled{color:#aaa}
+.ex-native-control:has(.ex-date-error){z-index:8}
+.ex-date-error{position:absolute;bottom:100%;right:0;width:270px;border:1px solid #a32626;background:#fff3f0;color:#812020;font:12px/16px Arial,sans-serif;padding:5px;z-index:8}
+.customs-dialog.ex-date-calendar{width:286px;max-width:95vw;padding:8px;border:1px solid #aaa;border-radius:0;background:#efefef;color:#111;font:13px Arial,sans-serif}
+.ex-date-calendar header{margin:0 0 6px;padding:0}.ex-date-calendar header h3{font:bold 13px Arial,sans-serif;margin:0}.ex-date-calendar header button{padding:1px 6px}
+.customs-dialog.ex-date-calendar .ex-date-month{display:flex;gap:3px;align-items:center;margin:4px 0 6px}.customs-dialog.ex-date-calendar .ex-date-month select{flex:1;min-width:0}.customs-dialog.ex-date-calendar .ex-date-month input{width:48px}.customs-dialog.ex-date-calendar .ex-date-month select,.customs-dialog.ex-date-calendar .ex-date-month input{height:25px;box-sizing:border-box;border:1px solid #aaa;border-radius:0;background:white;color:#111;padding:2px;font:13px Arial,sans-serif}
+.customs-dialog.ex-date-calendar button{border:1px solid #bbb;border-radius:0;color:#111;background:linear-gradient(#fff,#e5e5e5);padding:2px 6px;font:13px Arial,sans-serif;cursor:pointer}
+.ex-date-calendar table{width:100%;table-layout:fixed;border-collapse:collapse;background:white}.ex-date-calendar th{font-weight:400;color:#555;height:22px}.customs-dialog.ex-date-calendar td{padding:1px;text-align:center}.customs-dialog.ex-date-calendar td button{width:100%;height:27px;padding:0;background:white;border:1px solid transparent}.customs-dialog.ex-date-calendar td button.ex-date-other-month{color:#888}.customs-dialog.ex-date-calendar td button[aria-current=date]{border-color:#ce7777}.customs-dialog.ex-date-calendar td button[aria-pressed=true]{background:#b6d8f0;border-color:#40789b}.customs-dialog.ex-date-calendar button:focus-visible{outline:2px solid #1d5f88;outline-offset:0}
+.ex-date-calendar footer{display:flex;justify-content:space-between;gap:4px;padding:8px 0 0;margin:0}.ex-date-calendar p[role=alert]{color:#8c2424;font-size:12px}.ex-date-calendar-position{display:none}

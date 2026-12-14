@@ -1,0 +1,732 @@
+{
+  "id": "etd025-4.00",
+  "record_type": "TR",
+  "message": "ETD025",
+  "label": "GOODS RELEASE NOTIFICATION",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "4.00",
+  "effective_date": "2026-03-31",
+  "source_url": "https://mano.muitine.lt/lt/knowledge-bank/software-developers/national-transit-control-system-ntks",
+  "direction_source": "LT-NTKS-TIS-EN-v4.00 ETD scenarios",
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "ETD025",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "ETD025.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message sender",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageRecipient",
+        "label": "messageRecipient",
+        "path": "ETD025.messageRecipient",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message recipient",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "ETD025.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Preparation date and time",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime",
+          "pattern": [
+            "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "ETD025.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message identification",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageType",
+        "label": "messageType",
+        "path": "ETD025.messageType",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message type",
+        "status": "R",
+        "system": true,
+        "codelist": null,
+        "facets": {
+          "base": "token",
+          "enumeration": [
+            "ETD001",
+            "ETD004",
+            "ETD007",
+            "ETD009",
+            "ETD013",
+            "ETD014",
+            "ETD015",
+            "ETD018",
+            "ETD025",
+            "ETD028",
+            "ETD029",
+            "ETD043",
+            "ETD044",
+            "ETD046",
+            "ETD051",
+            "ETD056",
+            "ETD057",
+            "ETD060",
+            "ETD906",
+            "ETD917",
+            "ETD928"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "correlationIdentifier",
+        "label": "correlationIdentifier",
+        "path": "ETD025.correlationIdentifier",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Correlation identifier",
+        "status": "O",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "TransitOperation",
+        "label": "Tranzito operacija",
+        "path": "ETD025.TransitOperation",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "TRANSIT OPERATION",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "MRN",
+            "label": "MRN",
+            "path": "ETD025.TransitOperation.MRN",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "MRN",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "pattern": [
+                "([0-1][0-9]|[2][0-4])[A-Z]{2}[A-Z0-9]{13}[0-9]",
+                "([2][4-9]|[3-9][0-9])[A-Z]{2}[A-Z0-9]{12}[J-M][0-9]"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "releaseDate",
+            "label": "releaseDate",
+            "path": "ETD025.TransitOperation.releaseDate",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Release date",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "date",
+              "pattern": [
+                "\\d{4}-\\d{2}-\\d{2}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "releaseIndicator",
+            "label": "releaseIndicator",
+            "path": "ETD025.TransitOperation.releaseIndicator",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Release indicator",
+            "status": "R",
+            "system": false,
+            "codelist": "CL164",
+            "facets": {
+              "base": "token",
+              "pattern": [
+                "[0-9]{1}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "CustomsOfficeOfDestinationActual",
+        "label": "CustomsOfficeOfDestinationActual",
+        "path": "ETD025.CustomsOfficeOfDestinationActual",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "CUSTOMS OFFICE OF DESTINATION (ACTUAL)",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "referenceNumber",
+            "label": "Nuorodos numeris",
+            "path": "ETD025.CustomsOfficeOfDestinationActual.referenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Reference number",
+            "status": "R",
+            "system": false,
+            "codelist": "CL172",
+            "facets": {
+              "base": "normalizedString",
+              "length": "8",
+              "pattern": [
+                "[A-Z]{2}[A-Z0-9]{6}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "TraderAtDestination",
+        "label": "TraderAtDestination",
+        "path": "ETD025.TraderAtDestination",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "TRADER AT DESTINATION",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "identificationNumber",
+            "label": "Identifikavimo numeris / EORI",
+            "path": "ETD025.TraderAtDestination.identificationNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Identification number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "17",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "Consignment",
+        "label": "Krovinys",
+        "path": "ETD025.Consignment",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "CONSIGNMENT",
+        "status": "D",
+        "system": false,
+        "children": [
+          {
+            "tag": "HouseConsignment",
+            "label": "Atskira siunta",
+            "path": "ETD025.Consignment.HouseConsignment",
+            "min": 1,
+            "max": 1999,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "HOUSE CONSIGNMENT",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "ETD025.Consignment.HouseConsignment.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "minInclusive": "1",
+                  "maxInclusive": "99999",
+                  "pattern": [
+                    "[1-9][0-9]{0,4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "releaseType",
+                "label": "releaseType",
+                "path": "ETD025.Consignment.HouseConsignment.releaseType",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Release type",
+                "status": "R",
+                "system": false,
+                "codelist": "CL163",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    "[0-9]{1}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "ConsignmentItem",
+                "label": "Siuntos prekė",
+                "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem",
+                "min": 0,
+                "max": 999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "CONSIGNMENT ITEM",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "goodsItemNumber",
+                    "label": "Prekės eilės numeris",
+                    "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.goodsItemNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Goods item number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "0",
+                      "maxInclusive": "99999",
+                      "pattern": [
+                        "(0|[1-9][0-9]{0,4})"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "declarationGoodsItemNumber",
+                    "label": "Deklaracijos prekės numeris",
+                    "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.declarationGoodsItemNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Declaration goods item number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "minInclusive": "1",
+                      "maxInclusive": "1999",
+                      "pattern": [
+                        "[1-9][0-9]{0,2}|[1][0-9]{3}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "releaseType",
+                    "label": "releaseType",
+                    "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.releaseType",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Release type",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "CL163",
+                    "facets": {
+                      "base": "token",
+                      "pattern": [
+                        "[0-9]{1}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "Commodity",
+                    "label": "Prekės duomenys",
+                    "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Commodity",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "COMMODITY",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "descriptionOfGoods",
+                        "label": "Prekės aprašymas",
+                        "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Commodity.descriptionOfGoods",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Description of goods",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "normalizedString",
+                          "maxLength": "512",
+                          "pattern": [
+                            "\\P{Z}(.*\\P{Z})?"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "cusCode",
+                        "label": "cusCode",
+                        "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Commodity.cusCode",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "CUS code",
+                        "status": "O",
+                        "system": false,
+                        "codelist": "CL016",
+                        "facets": {
+                          "base": "token",
+                          "pattern": [
+                            ".{9}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "CommodityCode",
+                        "label": "Prekės kodas",
+                        "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Commodity.CommodityCode",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "COMMODITY CODE",
+                        "status": "O",
+                        "system": false,
+                        "children": [
+                          {
+                            "tag": "harmonizedSystemSubHeadingCode",
+                            "label": "HS kodas",
+                            "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Commodity.CommodityCode.harmonizedSystemSubHeadingCode",
+                            "min": 1,
+                            "max": 1,
+                            "rules": [],
+                            "source_page": null,
+                            "de": null,
+                            "description": "Harmonized System sub-heading code",
+                            "status": "R",
+                            "system": false,
+                            "codelist": "CL152",
+                            "facets": {
+                              "base": "token",
+                              "pattern": [
+                                ".{6}"
+                              ]
+                            },
+                            "children": []
+                          },
+                          {
+                            "tag": "combinedNomenclatureCode",
+                            "label": "KN kodas",
+                            "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Commodity.CommodityCode.combinedNomenclatureCode",
+                            "min": 0,
+                            "max": 1,
+                            "rules": [],
+                            "source_page": null,
+                            "de": null,
+                            "description": "Combined nomenclature code",
+                            "status": "O",
+                            "system": false,
+                            "facets": {
+                              "base": "normalizedString",
+                              "length": "2",
+                              "pattern": [
+                                "\\P{Z}(.*\\P{Z})?"
+                              ]
+                            },
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "GoodsMeasure",
+                        "label": "Kiekiai ir svoriai",
+                        "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Commodity.GoodsMeasure",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "GOODS MEASURE",
+                        "status": "R",
+                        "system": false,
+                        "children": [
+                          {
+                            "tag": "grossMass",
+                            "label": "Bruto svoris",
+                            "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Commodity.GoodsMeasure.grossMass",
+                            "min": 1,
+                            "max": 1,
+                            "rules": [],
+                            "source_page": null,
+                            "de": null,
+                            "description": "Gross mass",
+                            "status": "R",
+                            "system": false,
+                            "facets": {
+                              "base": "decimal",
+                              "totalDigits": "16",
+                              "fractionDigits": "6",
+                              "pattern": [
+                                "(0|[1-9]\\d*)(\\.\\d+)?"
+                              ]
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "Packaging",
+                    "label": "Pakuotė",
+                    "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Packaging",
+                    "min": 1,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "PACKAGING",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Packaging.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "minInclusive": "1",
+                          "maxInclusive": "99999",
+                          "pattern": [
+                            "[1-9][0-9]{0,4}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "typeOfPackages",
+                        "label": "Pakuotės rūšis",
+                        "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Packaging.typeOfPackages",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Type of packages",
+                        "status": "R",
+                        "system": false,
+                        "codelist": "CL017",
+                        "facets": {
+                          "base": "token",
+                          "pattern": [
+                            ".{2}"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "numberOfPackages",
+                        "label": "Pakuočių skaičius",
+                        "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Packaging.numberOfPackages",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Number of packages",
+                        "status": "D",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "minInclusive": "0",
+                          "maxInclusive": "99999999",
+                          "pattern": [
+                            "(0|[1-9][0-9]{0,7})"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "shippingMarks",
+                        "label": "Ženklai ir numeriai",
+                        "path": "ETD025.Consignment.HouseConsignment.ConsignmentItem.Packaging.shippingMarks",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "Shipping marks",
+                        "status": "D",
+                        "system": false,
+                        "facets": {
+                          "base": "normalizedString",
+                          "maxLength": "512",
+                          "pattern": [
+                            "\\P{Z}(.*\\P{Z})?"
+                          ]
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "source_files": {
+    "ETD025.xsd": "038c910ea388a86e21dc94c8445cee3a4639429b8b56db81f94da363532f3d9d",
+    "ctypes.xsd": "409d751761ec1b9403d166d9157ff14202a783cba7be500229215b24d307136e",
+    "doc.xsd": "4c3c18600e4c52694acba1a0b40990aa8d0d19ec11067201457ef24e5a6c9723",
+    "stypes.xsd": "b62fb670e73474ee8cb56e6b0844af345ddeac46ca9cf41e52d3f87c5d1ad9d0",
+    "tcl.xsd": "1e820bbb24dcd7a7ff849c8ab7bf034c39c6cf2b3757eeca5f0594b731cdbd2b",
+    "htypes.xsd": "5d627aca289d03c00556e6d60aad37684c5c93f5a84e169b54dd15413ec44673"
+  },
+  "rules": {}
+}

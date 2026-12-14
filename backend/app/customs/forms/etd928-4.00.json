@@ -1,0 +1,407 @@
+{
+  "id": "etd928-4.00",
+  "record_type": "TR",
+  "message": "ETD928",
+  "label": "POSITIVE ACKNOWLEDGE",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "4.00",
+  "effective_date": "2026-03-31",
+  "source_url": "https://mano.muitine.lt/lt/knowledge-bank/software-developers/national-transit-control-system-ntks",
+  "direction_source": "LT-NTKS-TIS-EN-v4.00 ETD scenarios",
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "ETD928",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "ETD928.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message sender",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageRecipient",
+        "label": "messageRecipient",
+        "path": "ETD928.messageRecipient",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message recipient",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "ETD928.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Preparation date and time",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime",
+          "pattern": [
+            "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "ETD928.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message identification",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageType",
+        "label": "messageType",
+        "path": "ETD928.messageType",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message type",
+        "status": "R",
+        "system": true,
+        "codelist": null,
+        "facets": {
+          "base": "token",
+          "enumeration": [
+            "ETD001",
+            "ETD004",
+            "ETD007",
+            "ETD009",
+            "ETD013",
+            "ETD014",
+            "ETD015",
+            "ETD018",
+            "ETD025",
+            "ETD028",
+            "ETD029",
+            "ETD043",
+            "ETD044",
+            "ETD046",
+            "ETD051",
+            "ETD056",
+            "ETD057",
+            "ETD060",
+            "ETD906",
+            "ETD917",
+            "ETD928"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "correlationIdentifier",
+        "label": "correlationIdentifier",
+        "path": "ETD928.correlationIdentifier",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Correlation identifier",
+        "status": "O",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "TransitOperation",
+        "label": "Tranzito operacija",
+        "path": "ETD928.TransitOperation",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "TRANSIT OPERATION",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "LRN",
+            "label": "LRN",
+            "path": "ETD928.TransitOperation.LRN",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "LRN",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "22",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "CustomsOfficeOfDeparture",
+        "label": "Išvykimo muitinės įstaiga",
+        "path": "ETD928.CustomsOfficeOfDeparture",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "CUSTOMS OFFICE OF DEPARTURE",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "referenceNumber",
+            "label": "Nuorodos numeris",
+            "path": "ETD928.CustomsOfficeOfDeparture.referenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Reference number",
+            "status": "R",
+            "system": false,
+            "codelist": "CL171",
+            "facets": {
+              "base": "normalizedString",
+              "length": "8",
+              "pattern": [
+                "[A-Z]{2}[A-Z0-9]{6}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "HolderOfTheTransitProcedure",
+        "label": "Tranzito procedūros vykdytojas",
+        "path": "ETD928.HolderOfTheTransitProcedure",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "HOLDER OF THE TRANSIT PROCEDURE",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "identificationNumber",
+            "label": "Identifikavimo numeris / EORI",
+            "path": "ETD928.HolderOfTheTransitProcedure.identificationNumber",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Identification number",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "17",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "name",
+            "label": "Pavadinimas",
+            "path": "ETD928.HolderOfTheTransitProcedure.name",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Name",
+            "status": "D",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "70",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "Address",
+            "label": "Adresas",
+            "path": "ETD928.HolderOfTheTransitProcedure.Address",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "ADDRESS",
+            "status": "D",
+            "system": false,
+            "children": [
+              {
+                "tag": "streetAndNumber",
+                "label": "Gatvė ir namo numeris",
+                "path": "ETD928.HolderOfTheTransitProcedure.Address.streetAndNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Street and number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "postcode",
+                "label": "Pašto kodas",
+                "path": "ETD928.HolderOfTheTransitProcedure.Address.postcode",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Postcode",
+                "status": "D",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "17",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "city",
+                "label": "Miestas",
+                "path": "ETD928.HolderOfTheTransitProcedure.Address.city",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "City",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "35",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "country",
+                "label": "Šalis",
+                "path": "ETD928.HolderOfTheTransitProcedure.Address.country",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Country",
+                "status": "R",
+                "system": false,
+                "codelist": "CL248",
+                "facets": {
+                  "base": "normalizedString",
+                  "length": "2",
+                  "pattern": [
+                    "[A-Z]{2}"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "source_files": {
+    "ETD928.xsd": "de8a4b358e0d72ac7d9329c06dad587c221d4c4a061dac01010ab859e7d2c93b",
+    "ctypes.xsd": "409d751761ec1b9403d166d9157ff14202a783cba7be500229215b24d307136e",
+    "doc.xsd": "4c3c18600e4c52694acba1a0b40990aa8d0d19ec11067201457ef24e5a6c9723",
+    "stypes.xsd": "b62fb670e73474ee8cb56e6b0844af345ddeac46ca9cf41e52d3f87c5d1ad9d0",
+    "tcl.xsd": "1e820bbb24dcd7a7ff849c8ab7bf034c39c6cf2b3757eeca5f0594b731cdbd2b",
+    "htypes.xsd": "5d627aca289d03c00556e6d60aad37684c5c93f5a84e169b54dd15413ec44673"
+  },
+  "rules": {}
+}

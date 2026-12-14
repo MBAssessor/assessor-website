@@ -1,0 +1,39 @@
+.preparation-evidence button {
+  background: #1d4ed8;
+  color: #fff;
+  border: 1px solid #93c5fd;
+  border-radius: 5px;
+  padding: 6px 10px;
+  margin: 4px;
+  cursor: pointer;
+}
+.preparation-evidence button:disabled {
+  background: #334155;
+  color: #cbd5e1;
+  border-color: #64748b;
+  cursor: default;
+}
+.preparation-evidence button:focus-visible,
+.preparation-evidence input:focus-visible,
+.preparation-evidence select:focus-visible,
+.preparation-evidence textarea:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+.preparation-evidence input:not([type="checkbox"]),
+.preparation-evidence select,
+.preparation-evidence textarea {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  padding: 5px;
+  margin: 4px;
+  max-width: 100%;
+}
+.preparation-evidence table th,
+.preparation-evidence table td {
+  text-align: left;
+  padding: 5px;
+}
+.preparation-evidence fieldset { border: 1px solid #64748b; }

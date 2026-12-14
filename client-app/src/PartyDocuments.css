@@ -1,0 +1,17 @@
+.customs-dialog.registry-documents-dialog{width:min(990px,96vw);max-height:90vh;background:var(--wa-page,#e9ecee);color:var(--wa-ink,#202a30);border:1px solid var(--wa-line,#9aa8b1);padding:10px;font:13px "Segoe UI",Arial,sans-serif}
+.registry-documents-dialog>header{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;gap:12px}
+.registry-documents-dialog>header h3{font-size:14px;margin:0}
+.registry-documents-dialog>header button{padding:0;width:27px;min-width:27px}
+.registry-documents-dialog .registry-documents-toolbar{display:flex;gap:4px;margin-bottom:6px}
+.registry-documents-dialog button{background:var(--wa-button,#f4f4f4);color:var(--wa-ink,#202a30);border:1px solid var(--wa-line,#9aa8b1);padding:4px 10px;min-height:27px}
+.registry-documents-dialog button:disabled{background:#e2e8f0;color:#475569}
+.registry-documents-dialog .registry-documents-grid{max-height:55vh;overflow:auto;background:#fff;border:1px solid var(--wa-line,#9aa8b1)}
+.registry-documents-dialog table{width:100%;min-width:700px;border-collapse:collapse;table-layout:fixed;color:var(--wa-ink,#202a30)}
+.registry-documents-dialog th,.registry-documents-dialog td{border:1px solid var(--wa-line,#9aa8b1);padding:0;text-align:left}
+.registry-documents-dialog th{background:#e9ecee;position:sticky;top:0;padding:5px;font-weight:500}
+.registry-documents-dialog .document-marker{width:22px}.registry-documents-dialog .document-code{width:80px}.registry-documents-dialog .document-date{width:145px}
+.registry-documents-dialog tr[aria-selected=true]{background:#afd5eb}
+.registry-documents-dialog input{width:100%;min-width:0;box-sizing:border-box;border:0;box-shadow:none;border-radius:0;background:#fff;color:#17232d;font:13px "Segoe UI",Arial,sans-serif;height:28px;padding:3px 5px}
+.registry-documents-dialog input:read-only{background:#f4f4f4;color:#17232d}
+.registry-documents-dialog input:focus,.registry-documents-dialog button:focus-visible{outline:2px solid #256a92;outline-offset:-2px}
+.registry-documents-dialog .registry-documents-help{font-size:12px;line-height:1.45;margin:9px 0;color:#52616b}

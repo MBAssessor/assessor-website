@@ -1,0 +1,10 @@
+.assessor-desktop .instruction-startup-notices{background:#edf4fc;color:#172a39;border:1px solid #7894af;padding:10px 14px;max-height:210px;overflow:auto;font-size:14px;}
+.assessor-desktop .instruction-startup-notices .instruction-notice-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.assessor-desktop .instruction-startup-notices article{margin:8px 0;}
+.assessor-desktop .instruction-startup-notices p{margin:4px 0;}
+.assessor-desktop .instruction-startup-notices button{background:#f4f4f4;color:#172a39;border:1px solid #7b8994;padding:5px 12px;cursor:pointer;}
+.assessor-desktop .instruction-startup-notices button:hover{background:#dceafa;}
+.assessor-desktop .instruction-startup-notices button:focus-visible,.assessor-desktop .instruction-startup-notices a:focus-visible{outline:2px solid #175fad;outline-offset:2px;}
+.assessor-desktop .instruction-startup-notices button:disabled{background:#e4e8eb;color:#52616d;cursor:default;}
+.assessor-desktop .instruction-startup-notices a{color:#064e86;text-decoration:underline;}
+@media print{.assessor-desktop .instruction-startup-notices{display:none;}}

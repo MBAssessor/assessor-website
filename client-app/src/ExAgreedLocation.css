@@ -1,0 +1,3 @@
+.ex-native-sheet .ex-agreed-location{display:inline-flex;align-items:center;gap:4px;height:12px;width:max-content;max-width:100%;font:11px Arial,sans-serif;line-height:12px;color:#008348;background:transparent;white-space:nowrap;pointer-events:auto}
+.customs-paper .ex-native-sheet .ex-agreed-location input{width:12px;height:12px;flex:0 0 12px;appearance:auto;accent-color:#777;margin:0;padding:0;vertical-align:middle}
+.ex-native-sheet .ex-agreed-location-slot{pointer-events:none;background:transparent}

@@ -1,0 +1,1095 @@
+{
+  "id": "cc007c-4.00",
+  "record_type": "TR",
+  "message": "CC007C",
+  "label": "ARRIVAL NOTIFICATION",
+  "description": "NTKS kliento sąsajos pranešimas. Žr. veiksmų seką oficialioje specifikacijoje.",
+  "mode": "related_message",
+  "direction": "outgoing",
+  "version": "4.00",
+  "effective_date": "2026-03-31",
+  "source_url": "https://mano.muitine.lt/lt/knowledge-bank/software-developers/national-transit-control-system-ntks",
+  "source_files": {
+    "CC007C.xsd": "24a3892327d0ffdceb1dd023261bd3789e8a8ea5a063baaf4a17a43c8d4d234b",
+    "ctypes.xsd": "e81c417f2a208cc195a832c14261cbd3b57b186a6d76393e453a70f0985c72cd",
+    "doc.xsd": "696b198d67922599934e733b2bb62c44fd8543004c68763b8b95f7308f6e660c",
+    "stypes.xsd": "3ddace315b4b35cf33679906264ec8b2aad3bc7ef1b3c65a1e9dfd0eaffad597",
+    "tcl.xsd": "8e3fc4fba3ef461db727421f1af313bfa944ff1c11af94a7f2316dbc2ef41421",
+    "htypes.xsd": "9a6efd2562694ae6fbf5d74a2d4351ea79e9a08273bc219e57dc415e515382db"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "CC007C",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "CC007C.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message sender",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageRecipient",
+        "label": "messageRecipient",
+        "path": "CC007C.messageRecipient",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message recipient",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "CC007C.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Preparation date and time",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime",
+          "pattern": [
+            "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "CC007C.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message identification",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageType",
+        "label": "messageType",
+        "path": "CC007C.messageType",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message type",
+        "status": "R",
+        "system": true,
+        "codelist": null,
+        "facets": {
+          "base": "token",
+          "enumeration": [
+            "CC004C",
+            "CC004D",
+            "CC007C",
+            "CC009C",
+            "CC009D",
+            "CC013C",
+            "CC014C",
+            "CC015C",
+            "CC017C",
+            "CC019C",
+            "CC022C",
+            "CC023C",
+            "CC025C",
+            "CC026C",
+            "CC028C",
+            "CC028D",
+            "CC029C",
+            "CC034C",
+            "CC035C",
+            "CC037C",
+            "CC040C",
+            "CC042C",
+            "CC043C",
+            "CC043D",
+            "CC044C",
+            "CC045C",
+            "CC048C",
+            "CC051C",
+            "CC054C",
+            "CC055C",
+            "CC056C",
+            "CC056D",
+            "CC057C",
+            "CC058D",
+            "CC060C",
+            "CC060D",
+            "CC117D",
+            "CC140C",
+            "CC141C",
+            "CC170C",
+            "CC182C",
+            "CC190C",
+            "CC191C",
+            "CC224C",
+            "CC225C",
+            "CC228C",
+            "CC229C",
+            "CC231C",
+            "CC906C",
+            "CC917C",
+            "CC928C",
+            "CC928D",
+            "CCA13D",
+            "CCA15D",
+            "CCA28D",
+            "CCA29D",
+            "CCA64D",
+            "CCA70D",
+            "CCA71D",
+            "CCA91D",
+            "CD001C",
+            "CD002C",
+            "CD003C",
+            "CD004D",
+            "CD006C",
+            "CD009D",
+            "CD010C",
+            "CD014D",
+            "CD018C",
+            "CD024C",
+            "CD027C",
+            "CD038C",
+            "CD049C",
+            "CD050C",
+            "CD056D",
+            "CD059C",
+            "CD060D",
+            "CD063C",
+            "CD070C",
+            "CD071C",
+            "CD078C",
+            "CD094C",
+            "CD095C",
+            "CD114C",
+            "CD115C",
+            "CD117D",
+            "CD118C",
+            "CD119D",
+            "CD142C",
+            "CD143C",
+            "CD144C",
+            "CD145C",
+            "CD150C",
+            "CD151C",
+            "CD152C",
+            "CD160C",
+            "CD164C",
+            "CD165C",
+            "CD168C",
+            "CD180C",
+            "CD181C",
+            "CD200C",
+            "CD201C",
+            "CD203C",
+            "CD204C",
+            "CD205C",
+            "CD209C",
+            "CD411D",
+            "CD903D",
+            "CD906C",
+            "CD906D",
+            "CD917C",
+            "CD917D",
+            "CD927D",
+            "CD928D",
+            "CD971C",
+            "CD974C",
+            "CD975C",
+            "CDA13D",
+            "CDA15D",
+            "CDA52D",
+            "CDA64D",
+            "CDA70D",
+            "CDA71D",
+            "CDA93D"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "correlationIdentifier",
+        "label": "correlationIdentifier",
+        "path": "CC007C.correlationIdentifier",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Correlation identifier",
+        "status": "O",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "TransitOperation",
+        "label": "Tranzito operacija",
+        "path": "CC007C.TransitOperation",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "TRANSIT OPERATION",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "MRN",
+            "label": "MRN",
+            "path": "CC007C.TransitOperation.MRN",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "MRN",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "pattern": [
+                "([0-1][0-9]|[2][0-4])[A-Z]{2}[A-Z0-9]{13}[0-9]",
+                "([2][4-9]|[3-9][0-9])[A-Z]{2}[A-Z0-9]{12}[J-M][0-9]"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "arrivalNotificationDateAndTime",
+            "label": "arrivalNotificationDateAndTime",
+            "path": "CC007C.TransitOperation.arrivalNotificationDateAndTime",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Arrival notification date and time",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "dateTime",
+              "pattern": [
+                "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "simplifiedProcedure",
+            "label": "simplifiedProcedure",
+            "path": "CC007C.TransitOperation.simplifiedProcedure",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Simplified procedure",
+            "status": "R",
+            "system": false,
+            "codelist": "CL027",
+            "facets": {
+              "base": "token",
+              "enumeration": [
+                "0",
+                "1"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "TIRDischargeType",
+            "label": "TIRDischargeType",
+            "path": "CC007C.TransitOperation.TIRDischargeType",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "TIR discharge type",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "token",
+              "pattern": [
+                "[1-2]{1}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "TIRVoletPageNumber",
+            "label": "TIRVoletPageNumber",
+            "path": "CC007C.TransitOperation.TIRVoletPageNumber",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "TIR volet page number",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "token",
+              "pattern": [
+                "[0-9]{1,2}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "Authorisation",
+        "label": "Leidimas",
+        "path": "CC007C.Authorisation",
+        "min": 0,
+        "max": 9,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "AUTHORISATION",
+        "status": "D",
+        "system": false,
+        "children": [
+          {
+            "tag": "sequenceNumber",
+            "label": "Eilės numeris",
+            "path": "CC007C.Authorisation.sequenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Sequence number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "integer",
+              "minInclusive": "1",
+              "maxInclusive": "99999",
+              "pattern": [
+                "[1-9][0-9]{0,4}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "type",
+            "label": "Rūšies kodas",
+            "path": "CC007C.Authorisation.type",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Type",
+            "status": "R",
+            "system": false,
+            "codelist": "CL236",
+            "facets": {
+              "base": "token",
+              "pattern": [
+                ".{1,4}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "referenceNumber",
+            "label": "Nuorodos numeris",
+            "path": "CC007C.Authorisation.referenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Reference number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "35",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "CustomsOfficeOfDestinationActual",
+        "label": "CustomsOfficeOfDestinationActual",
+        "path": "CC007C.CustomsOfficeOfDestinationActual",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "CUSTOMS OFFICE OF DESTINATION (ACTUAL)",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "referenceNumber",
+            "label": "Nuorodos numeris",
+            "path": "CC007C.CustomsOfficeOfDestinationActual.referenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Reference number",
+            "status": "R",
+            "system": false,
+            "codelist": "CL172",
+            "facets": {
+              "base": "normalizedString",
+              "length": "8",
+              "pattern": [
+                "[A-Z]{2}[A-Z0-9]{6}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "TraderAtDestination",
+        "label": "TraderAtDestination",
+        "path": "CC007C.TraderAtDestination",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "TRADER AT DESTINATION",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "identificationNumber",
+            "label": "Identifikavimo numeris / EORI",
+            "path": "CC007C.TraderAtDestination.identificationNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Identification number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "17",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "communicationLanguageAtDestination",
+            "label": "communicationLanguageAtDestination",
+            "path": "CC007C.TraderAtDestination.communicationLanguageAtDestination",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Communication language at destination",
+            "status": "O",
+            "system": false,
+            "codelist": "CL192",
+            "facets": {
+              "base": "normalizedString",
+              "length": "2",
+              "pattern": [
+                "[A-Za-z]{2}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "Consignment",
+        "label": "Krovinys",
+        "path": "CC007C.Consignment",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "CONSIGNMENT",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "LocationOfGoods",
+            "label": "Prekių buvimo vieta",
+            "path": "CC007C.Consignment.LocationOfGoods",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "LOCATION OF GOODS",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "typeOfLocation",
+                "label": "typeOfLocation",
+                "path": "CC007C.Consignment.LocationOfGoods.typeOfLocation",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Type of location",
+                "status": "R",
+                "system": false,
+                "codelist": "CL347",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    "[A-Za-z]{1}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "qualifierOfIdentification",
+                "label": "qualifierOfIdentification",
+                "path": "CC007C.Consignment.LocationOfGoods.qualifierOfIdentification",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Qualifier of identification",
+                "status": "R",
+                "system": false,
+                "codelist": "CL326",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    "[A-Za-z]{1}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "authorisationNumber",
+                "label": "authorisationNumber",
+                "path": "CC007C.Consignment.LocationOfGoods.authorisationNumber",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Authorisation number",
+                "status": "D",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "35",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "additionalIdentifier",
+                "label": "additionalIdentifier",
+                "path": "CC007C.Consignment.LocationOfGoods.additionalIdentifier",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Additional identifier",
+                "status": "D",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "4",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "UNLocode",
+                "label": "UNLocode",
+                "path": "CC007C.Consignment.LocationOfGoods.UNLocode",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "UN LOCODE",
+                "status": "D",
+                "system": false,
+                "codelist": "CL244",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    ".{1,17}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "CustomsOffice",
+                "label": "CustomsOffice",
+                "path": "CC007C.Consignment.LocationOfGoods.CustomsOffice",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "CUSTOMS OFFICE",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "CC007C.Consignment.LocationOfGoods.CustomsOffice.referenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Reference number",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "CL172",
+                    "facets": {
+                      "base": "normalizedString",
+                      "length": "8",
+                      "pattern": [
+                        "[A-Z]{2}[A-Z0-9]{6}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "GNSS",
+                "label": "GNSS",
+                "path": "CC007C.Consignment.LocationOfGoods.GNSS",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "GNSS",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "latitude",
+                    "label": "latitude",
+                    "path": "CC007C.Consignment.LocationOfGoods.GNSS.latitude",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Latitude",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "pattern": [
+                        "[+-]?([0-8]?[0-9]\\.[0-9]{5,7}|90.000000?0?)"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "longitude",
+                    "label": "longitude",
+                    "path": "CC007C.Consignment.LocationOfGoods.GNSS.longitude",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Longitude",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "pattern": [
+                        "[+-]?((0?[0-9]?|1[0-7])[0-9]\\.[0-9]{5,7}|180.000000?0?)"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "EconomicOperator",
+                "label": "EconomicOperator",
+                "path": "CC007C.Consignment.LocationOfGoods.EconomicOperator",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "ECONOMIC OPERATOR",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "identificationNumber",
+                    "label": "Identifikavimo numeris / EORI",
+                    "path": "CC007C.Consignment.LocationOfGoods.EconomicOperator.identificationNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Identification number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "CC007C.Consignment.LocationOfGoods.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "ADDRESS",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "CC007C.Consignment.LocationOfGoods.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Street and number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "CC007C.Consignment.LocationOfGoods.Address.postcode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Postcode",
+                    "status": "D",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "CC007C.Consignment.LocationOfGoods.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "City",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "CC007C.Consignment.LocationOfGoods.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Country",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "CL009",
+                    "facets": {
+                      "base": "normalizedString",
+                      "length": "2",
+                      "pattern": [
+                        "[A-Z]{2}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "PostcodeAddress",
+                "label": "PostcodeAddress",
+                "path": "CC007C.Consignment.LocationOfGoods.PostcodeAddress",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "POSTCODE ADDRESS",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "houseNumber",
+                    "label": "houseNumber",
+                    "path": "CC007C.Consignment.LocationOfGoods.PostcodeAddress.houseNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "House number",
+                    "status": "D",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "CC007C.Consignment.LocationOfGoods.PostcodeAddress.postcode",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Postcode",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "CC007C.Consignment.LocationOfGoods.PostcodeAddress.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Country",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "CL190",
+                    "facets": {
+                      "base": "normalizedString",
+                      "length": "2",
+                      "pattern": [
+                        "[A-Z]{2}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "ContactPerson",
+                "label": "Kontaktinis asmuo",
+                "path": "CC007C.Consignment.LocationOfGoods.ContactPerson",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "CONTACT PERSON",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "name",
+                    "label": "Pavadinimas",
+                    "path": "CC007C.Consignment.LocationOfGoods.ContactPerson.name",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Name",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "phoneNumber",
+                    "label": "Telefono numeris",
+                    "path": "CC007C.Consignment.LocationOfGoods.ContactPerson.phoneNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Phone number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "eMailAddress",
+                    "label": "El. paštas",
+                    "path": "CC007C.Consignment.LocationOfGoods.ContactPerson.eMailAddress",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "E-mail address",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "pattern": [
+                        "\\p{IsBasicLatin}+",
+                        "\\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}"
+                      ],
+                      "maxLength": "256"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "rules": {},
+  "direction_source": "LT-NTKS-TIS-EN-v4.00 scenarios and external-message list"
+}

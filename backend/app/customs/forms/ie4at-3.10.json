@@ -1,0 +1,561 @@
+{
+  "id": "ie4at-3.10",
+  "record_type": "IM",
+  "message": "IE4AT",
+  "label": "ATTACHMENT TO THE IMPORT DECLARATION",
+  "description": "The message allows to send additional binary attachment(s) e.g., pdf files or scans of documents related to the\ndeclaration. It can be sent before or after MRN allocation. It is sent by Declarant or Representative to Customs Office\nof Import.",
+  "mode": "related_message",
+  "direction": "outgoing",
+  "version": "3.10",
+  "volume": "IV",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IE4AT.xsd": "6b73374aece90b6b03a47fbc9362d1c05350ac2f13825c88a4b39cbc2291b6fb",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IE4AT",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "IE4AT.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "255",
+          "enumeration": [
+            "/IE4AT/Declaration/Declarant/identificationNumber",
+            "/IE4AT/Declaration/Representative/identificationNumber"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IE4AT.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IE4AT.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IE4AT.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 322,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "lrn",
+            "label": "lrn",
+            "path": "IE4AT.Declaration.lrn",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R591LT",
+              "R1203LT"
+            ],
+            "source_page": 322,
+            "de": "12 09 000 000",
+            "description": "LRN                                                                                                                                R660LT",
+            "status": "O",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "22",
+              "pattern": [
+                "[0-9A-Za-z_:/\\-\\.\\\\]{1,}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IE4AT.Declaration.mrn",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 322,
+            "de": null,
+            "description": "MRN                                                                                                                                R660LT",
+            "status": "O",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ],
+              "length": "18"
+            },
+            "children": []
+          },
+          {
+            "tag": "Declarant",
+            "label": "Deklarantas",
+            "path": "IE4AT.Declaration.Declarant",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 322,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IE4AT.Declaration.Declarant.name",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R645LT"
+                ],
+                "source_page": 322,
+                "de": "13 05 016 000",
+                "description": "Name                                                                                                                               R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE4AT.Declaration.Declarant.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 323,
+                "de": "13 05 017 000",
+                "description": "Identification number                                                                                                        R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IE4AT.Declaration.Declarant.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "IE4AT.Declaration.Declarant.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 323,
+                    "de": "13 05 018 019",
+                    "description": "Street and number                                                                                                            R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IE4AT.Declaration.Declarant.Address.postcode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R1058LT"
+                    ],
+                    "source_page": 323,
+                    "de": "13 05 018 021",
+                    "description": "Postcode                                                                                                                     R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IE4AT.Declaration.Declarant.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 323,
+                    "de": "13 05 018 022",
+                    "description": "City                                                                                                                         R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IE4AT.Declaration.Declarant.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 323,
+                    "de": "13 05 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "620COM",
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Representative",
+            "label": "Atstovas",
+            "path": "IE4AT.Declaration.Representative",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": 323,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE4AT.Declaration.Representative.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R675LT",
+                  "R700LT"
+                ],
+                "source_page": 323,
+                "de": "13 06 017 000",
+                "description": "Identification number                                                                                                        R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "status",
+                "label": "Statuso kodas",
+                "path": "IE4AT.Declaration.Representative.status",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R1138LT"
+                ],
+                "source_page": 323,
+                "de": "13 06 030 000",
+                "description": "Status",
+                "status": "R",
+                "system": false,
+                "codelist": "596COM",
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfImport",
+            "label": "Importo muitinės įstaiga",
+            "path": "IE4AT.Declaration.CustomsOfficeOfImport",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE4AT.Declaration.CustomsOfficeOfImport.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R700LT"
+                ],
+                "source_page": 323,
+                "de": null,
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Attachment",
+        "label": "Attachment",
+        "path": "IE4AT.Attachment",
+        "min": 1,
+        "max": 9,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "children": [
+          {
+            "tag": "sequenceNumber",
+            "label": "Eilės numeris",
+            "path": "IE4AT.Attachment.sequenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 324,
+            "de": null,
+            "description": "Sequence number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "integer",
+              "totalDigits": "5"
+            },
+            "children": []
+          },
+          {
+            "tag": "content",
+            "label": "content",
+            "path": "IE4AT.Attachment.content",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R688LT"
+            ],
+            "source_page": 324,
+            "de": null,
+            "description": "Content                                                                                                                              R689LT",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "base64Binary"
+            },
+            "children": []
+          },
+          {
+            "tag": "mimeType",
+            "label": "mimeType",
+            "path": "IE4AT.Attachment.mimeType",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 324,
+            "de": null,
+            "description": "MIME type",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "maxLength": "255"
+            },
+            "children": []
+          },
+          {
+            "tag": "name",
+            "label": "Pavadinimas",
+            "path": "IE4AT.Attachment.name",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 324,
+            "de": null,
+            "description": "Name                                                                                                                                 R596LT",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "maxLength": "255",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "description",
+            "label": "description",
+            "path": "IE4AT.Attachment.description",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 324,
+            "de": null,
+            "description": "Description of attachment                                                                                                            R596LT",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "maxLength": "1024",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IE4AT.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R1058LT": "IF Address.country does not exist in code list 574COM (countries without zip code) THEN\nAddress.postcode is required\nPost code of the address can be skipped only for countries put into code list 574COM (countries without zip code).",
+    "R1138LT": "IF Declaration.CustomsOfficeOfPresentation.referenceNumber exists AND its 1..2 characters <> \"LT\" (CCI) THEN\nonly value \"2\" of Representative.status is valid\nELSE\nonly values \"2\", \"3\" of Representative.status are valid\nIn case of centralised clearance only direct representation (2) is allowed.\nAllowed values of representation status are: direct representation (2) and indirect representation (3).",
+    "R1203LT": "IF Declaration.CustomsOfficeOfPresentation.referenceNumber exists AND its 1..2 characters <> \"LT\" (CCI) THEN\nDeclaration.lrn may contain only the following characters: '0-9', 'A-Z', 'a-z'\nIn case of Centralise Clearance the LRN may contain only the following characters: '0-9', 'A-Z', 'a-z'.",
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R591LT": "Declaration.lrn cannot be empty and may contain only the following characters:\n'0-9', 'A-Z', 'a-z', '-', '_', '.', ':', '/', '\\'\nLRN cannot be empty and may contain only the following characters:\n'0-9', 'A-Z', 'a-z', '-', '_', '.', ':', '/', '\\'.",
+    "R645LT": "IF identificationNumber = 'LT999999999999999' THEN\nname and Address are required\nELSE\nname and Address cannot be used\nIn case when declaration is made on behalf of natural person  (EORI code \"LT999999999999999\" is indicated)\nthe name and address are required.\nIn case EORI code of trader is indicated, the name and address cannot be used.",
+    "R675LT": "Representative.identificationNumber cannot be the same as Declarant.identificationNumber\nRemarks\n- This rule is not applied for IEH* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\n\"C08\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\nAND GoodsItem.preference = \"500\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure \"C01\", \"C08\"\nAND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists on this GoodsItem or GoodsShipment\nAdditionalReference.type = \"Y128\"\nAND Representative.status = \"3\"\nRepresentative shall not be equal to Declarant.",
+    "R688LT": "Content of attachment has to be aligned with mimeType\nMime type and content of attachment must be in line.",
+    "R700LT": "Declaration.mrn / Declaration.lrn (together with message sender identifier see messageSender\ndata item) of IExxAT message must point to existing, not rejected/cancelled/invalidated declaration.\nDeclaration cannot wait for acceptance/rejection of amendment or invalidation request, if any\nIExxAT message cannot be sent to the declaration under control.\nWhen declaration is finalized reception of IExxAT is possible only during post-clearance.\nThe following message data must be exactly the same as in pointed declaration:\n- messageSender\n- Declaration.Declarant.identificationNumber\n- Declaration.Representative.identificationNumber\n- Declaration.CustomsOfficeOfExport.referenceNumber\n- Declaration.CustomsOfficeOfExit.referenceNumber\n- Declaration.CustomsOfficeOfImport.referenceNumber\nMRN/LRN of the message with attachment to declaration must point to existing, not rejected/\ncancelled/invalidated declaration.\nAttachment cannot be sent to declaration when amendment still waits for acceptance/rejection.\nAttachment cannot be sent to declaration when invalidation request still waits for acceptance/rejection.\nAttachment to the declaration with using IExxAT message cannot be sent to declaration under control. Use\nmessage IExx46/IExxRD (REQUESTED DOCUMENTS ANSWER) for attachments requested by customs during\ncontrol.\nWhen declaration is finalized, reception of attachment is possible only during post                    -clearance process.\nThe following message data must be exactly the same as in pointed declaration:\n- message sender,\n- identification number of declarant,\n- identification number of representative,\n- reference number of export customs office,\n- reference number of exit customs office,\n- reference number of import customs office."
+  },
+  "deferred_rules": [],
+  "deferred_until": null,
+  "direction_source": "iMDAS volume message introduction"
+}

@@ -1,0 +1,778 @@
+"""Bounded manual BAP TEST intents. No startup jobs or production transport.
+
+Confirmed tickets exist only in the caller's memory. The opt-in is deliberately
+separate from login: BAP_TEST_LOGIN_ENABLED alone never enables a send.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import time
+import uuid
+from copy import deepcopy
+from datetime import datetime, timezone
+from typing import Annotated, Literal
+
+from fastapi import HTTPException
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, StringConstraints, field_validator
+from sqlalchemy import select, update, text
+from sqlalchemy.exc import IntegrityError
+
+from app.domain.bap import test_login
+from app.domain.submissions import order_submission_messages_repo as messages
+from app.domain.submissions.state_machine import MANUAL_TEST_KEY as KEY, validate_transition
+from app.db import order_submissions_repo as repo
+from app.integrations.customs.em_vartai_response_parser import (
+    _one_xml_tree, _one_xml_text, decode_one_xml_content,
+    parse_one_xml_soap, parse_one_xml_diagnostic,
+    one_xml_metadata_refs,
+)
+from app.models.bap_user_cert_request import BapUserCertRequest
+from app.models.order import Order
+from app.models.order_submission import OrderSubmission
+from app.services.audit import log_event
+
+PURPOSES = {'one_xml_submit', 'one_xml_read'}
+SHA = Annotated[StrictStr, StringConstraints(pattern=r'^[0-9a-f]{64}$')]
+Positive = Annotated[StrictInt, Field(gt=0)]
+WireText = Annotated[StrictStr, StringConstraints(min_length=1, max_length=35)]
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def canonical(value) -> str:
+    return digest(json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf8'))
+
+
+def enabled() -> None:
+    if os.getenv('BAP_ONE_XML_TEST_ENABLED', '0') != '1':
+        raise HTTPException(503, 'BAP_ONE_XML_TEST_DISABLED')
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+
+
+class Party(StrictModel):
+    identifier: WireText
+    domain: WireText
+
+    @field_validator('identifier', 'domain')
+    @classmethod
+    def exact(cls, value):
+        if value != value.strip():
+            raise ValueError('routing must be exact, without surrounding whitespace')
+        return value
+
+
+class Routing(StrictModel):
+    sender: Party
+    recipient: Party
+    agreement_ref: Annotated[StrictStr, StringConstraints(min_length=1, max_length=255)]
+    agreement_sha256: SHA
+
+    @field_validator('agreement_ref')
+    @classmethod
+    def provenance(cls, value):
+        if not value.strip() or value != value.strip():
+            raise ValueError('exact nonblank provenance reference required')
+        return value
+
+
+class SubmitIntent(StrictModel):
+    order_id: Positive
+    idempotency_key: StrictStr
+    expected_xml_sha256: SHA
+    routing: Routing
+    acknowledge_one_send: Literal[True]
+    acknowledge_routing_source: Literal[True]
+    restart_expired_challenge: bool = False
+
+    @field_validator('acknowledge_one_send', 'acknowledge_routing_source', mode='before')
+    @classmethod
+    def true_only(cls, value):
+        if value is not True:
+            raise ValueError('explicit JSON true required')
+        return value
+
+    @field_validator('idempotency_key')
+    @classmethod
+    def uuid_text(cls, value):
+        if str(uuid.UUID(value)) != value:
+            raise ValueError('canonical UUID required')
+        return value
+
+
+class ReadIntent(StrictModel):
+    submission_id: Positive
+    idempotency_key: StrictStr
+    expected_submission_binding_sha256: SHA
+    acknowledge_read_only: Literal[True]
+
+    @field_validator('idempotency_key')
+    @classmethod
+    def uuid_text(cls, value):
+        return SubmitIntent.uuid_text(value)
+
+    @field_validator('acknowledge_read_only', mode='before')
+    @classmethod
+    def true_only(cls, value):
+        return SubmitIntent.true_only(value)
+
+
+def exact_form(request, expected):
+    # File/Form dependencies parse this once. Do not silently accept duplicate
+    # fields, an additional file, or a client-supplied identity/purpose override.
+    form = getattr(request, '_form', None)
+    if form is None:
+        raise HTTPException(422, 'BAP_ONE_XML_MULTIPART_REQUIRED')
+    keys = [k for k, _ in form.multi_items()]
+    if len(keys) != len(set(keys)) or set(keys) != expected:
+        raise HTTPException(422, 'BAP_ONE_XML_MULTIPART_FIELDS_INVALID')
+
+
+def parse_intent(purpose: str, raw: str):
+    def unique(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError('duplicate JSON key')
+            out[k] = v
+        return out
+    try:
+        if purpose not in PURPOSES:
+            raise ValueError('purpose')
+        if not isinstance(raw, str) or len(raw) > 16_384:
+            raise ValueError('intent size')
+        value = json.loads(raw, object_pairs_hook=unique)
+        return (SubmitIntent if purpose == 'one_xml_submit' else ReadIntent).model_validate(value)
+    except (ValueError, TypeError):
+        raise HTTPException(422, 'BAP_ONE_XML_INTENT_INVALID') from None
+
+
+def block_legacy(row) -> None:
+    c = (row.generation_meta_json or {}).get('test_login_challenge') or {}
+    if c.get('purpose') in PURPOSES and c.get('expires_at', 0) > time.time() and c.get('phase') not in {'COMPLETE', 'FAILED'}:
+        raise HTTPException(409, 'BAP_ONE_XML_PURPOSE_MISMATCH')
+
+
+def fresh_submission(db, sid):
+    return db.execute(select(OrderSubmission).where(OrderSubmission.id == sid)
+                      .execution_options(populate_existing=True).with_for_update()).scalar_one_or_none()
+
+
+class RecordingFailure(RuntimeError):
+    pass
+
+
+class ManualIntent:
+    """The reviewed checkpoint adapter: real ORM/CAS/audit, no generic retry."""
+    def __init__(self, db, request, user, bap_id: int):
+        self.db, self.request = db, request
+        self.uid, self.cid, self.bap_id = int(user.id), user.client_id, bap_id
+        self.sid = None
+        self.owned = []
+        self.commit_attempted = False
+        self.recording = 'COMMITTED'
+        self.may_have_sent = False
+        self.memory = {}
+        self.identity_snapshot = None
+        self.purpose = None
+        self.challenge_id = None
+        self.purpose_hash = None
+        self.operation_counts = {}
+        self.observed = {}
+        self._session_ticket = None
+
+    def bap(self):
+        row = self.db.execute(select(BapUserCertRequest).where(
+            BapUserCertRequest.id == self.bap_id, BapUserCertRequest.client_id == self.cid,
+            BapUserCertRequest.archived_at.is_(None)).execution_options(populate_existing=True)
+            .with_for_update()).scalar_one_or_none()
+        if row is None:
+            raise HTTPException(404, 'BAP_REQUEST_NOT_FOUND')
+        meta = row.generation_meta_json or {}
+        thumb = (row.crt_parse_meta_json or {}).get('thumbprint_sha1', '')
+        if meta.get('environment') != 'test' or not meta.get('rin') or not meta.get('represented_eori') or len(thumb) != 40:
+            raise HTTPException(409, 'BAP_TEST_IDENTITY_REQUIRED')
+        snapshot = {'rin_sha256': digest(meta['rin'].encode()), 'eori': meta['represented_eori'], 'thumbprint': thumb}
+        if self.identity_snapshot is not None and snapshot != self.identity_snapshot:
+            raise HTTPException(409, 'BAP_TEST_IDENTITY_CHANGED')
+        self.identity_snapshot = snapshot
+        return row
+
+    def locked(self):
+        bap = self.bap()
+        # A single lock order for submit and reads: BAP, Order, Submission.
+        preview = self.db.execute(select(OrderSubmission.order_id).where(OrderSubmission.id == self.sid)).scalar_one_or_none()
+        if preview is None:
+            raise HTTPException(404, 'SUBMISSION_NOT_FOUND')
+        order = self.db.execute(select(Order).where(Order.id == preview, Order.client_id == self.cid).with_for_update()).scalar_one_or_none()
+        row = fresh_submission(self.db, self.sid)
+        if order is None or row is None or row.order_id != order.id:
+            raise HTTPException(404, 'SUBMISSION_NOT_FOUND')
+        state = deepcopy((row.last_result_json or {}).get(KEY))
+        if not isinstance(state, dict) or state.get('mode') != 'manual_test':
+            raise HTTPException(409, 'BAP_ONE_XML_STATE_INVALID')
+        binding = state.get('binding') or {}
+        if canonical(binding) != state.get('binding_sha256') or binding.get('actor_user_id') != self.uid or binding.get('client_id') != self.cid or binding.get('bap_request_id') != self.bap_id or binding.get('identity') != self.identity_snapshot:
+            raise HTTPException(409, 'BAP_ONE_XML_BINDING_MISMATCH')
+        return bap, row, state
+
+    def put(self, row, state):
+        state = deepcopy(state)
+        state['revision'] = int(state.get('revision', 0)) + 1
+        row.last_result_json = {**(row.last_result_json or {}), KEY: state}
+        row.updated_at = datetime.now(timezone.utc)
+        self.db.add(row)
+        self.memory = deepcopy(state)
+
+    def transition(self, row, status):
+        old = row.status
+        validate_transition(old, status)
+        row.status = status
+        repo.append_submission_event(self.db, submission_id=row.id, event_type='bap_one_xml_state',
+            event_status=status, provider='direct_emvartai', details={'from': old, 'to': status})
+
+    def commit(self, kind, extra=None):
+        safe = {'bap_request_id': self.bap_id, 'submission_id': self.sid}
+        for k, v in (extra or {}).items():
+            if k in {'attempt_ref', 'xml_sha256', 'binding_sha256', 'http_status', 'result_code', 'doc_id', 'response_doc_id', 'kind', 'error_count', 'state'}:
+                safe[k] = v
+        self.commit_attempted = True
+        try:
+            log_event(db=self.db, request=self.request, user_id=self.uid, client_id=self.cid,
+                      event_type='bap_one_xml.' + kind, meta_dict=safe)
+        except Exception as exc:
+            self.db.rollback()
+            self.recording = 'COMMIT_UNKNOWN'
+            # Never delete a file that might now have a committed reference.
+            raise RecordingFailure('BAP_ONE_XML_COMMIT_UNKNOWN') from exc
+        self.commit_attempted = False
+        self.owned.clear()
+
+    def abort_before_commit(self):
+        self.db.rollback()
+        if not self.commit_attempted:
+            messages.discard_uncommitted_owned(self.owned)
+            self.owned.clear()
+
+    def finish_confirmation(self, summary):
+        if self.recording != 'COMMITTED':
+            return
+        bap, row, state = self.locked()
+        c = deepcopy(bap.generation_meta_json.get('test_login_challenge') or {})
+        if c.get('id') != self.challenge_id or c.get('binding_sha256') != self.purpose_hash:
+            raise HTTPException(409, 'BAP_ONE_XML_CONFIRMATION_OWNER_CHANGED')
+        c['phase'] = 'COMPLETE' if summary is not None else 'FAILED'
+        meta = {**bap.generation_meta_json, 'test_login_challenge': c}
+        if summary is not None:
+            # Explicit legacy summary allowlist: never the internal consumer
+            # result or confirmed ticket, even if a future caller adds fields.
+            allowed = {'environment', 'eori', 'rin', 'company', 'business_profiles', 'profiles', 'imdas_profiles',
+                       'ntks_profiles', 'checked_at_utc', 'login_verified',
+                       'representation_verified', 'business_messages_tested'}
+            meta.update(test_login_result={k: v for k, v in summary.items() if k in allowed},
+                        test_login_error=None, remote_login_verified=True)
+        else:
+            meta['test_login_error'] = 'AUTH_FAILED_PRE_SUBMIT'
+        bap.generation_meta_json = meta
+        self.put(row, state)
+        self.commit('confirmation_finished' if summary is not None else 'authentication_failed')
+
+    def _new_challenge(self, bap, state, purpose_hash, owner):
+        cid = uuid.uuid4().hex[:24]
+        c = {'id': cid, 'purpose': self.purpose, 'submission_id': self.sid,
+             'outbound_message_id': state['binding']['outbound_message_id'],
+             'binding_sha256': purpose_hash, 'submission_binding_sha256': state['binding_sha256'],
+             'user_id': self.uid, 'client_id': self.cid, 'bap_request_id': self.bap_id,
+             'thumbprint': self.identity_snapshot['thumbprint'], 'ticket_hash': None,
+             'created_at': time.time(), 'expires_at': time.time() + 600,
+             'used': False, 'phase': 'INITIATING', 'start_owner_ref': owner}
+        bap.generation_meta_json = {**bap.generation_meta_json, 'test_login_challenge': c}
+        self.challenge_id, self.purpose_hash = cid, purpose_hash
+        return c
+
+    def prepare_submit(self, intent: SubmitIntent, data: bytes):
+        enabled()
+        from app.services.exporter_gate import reject_unbound_export
+        reject_unbound_export()
+        self.purpose = 'one_xml_submit'
+        try:
+            data.decode('utf8')
+            tree = _one_xml_tree(data)
+            if tree.tag != '{http://lrmuitine.lt/mdas/IE515.xsd}IE515' or any(x.tag.rsplit('}', 1)[-1] == 'Attachment' for x in tree.iter()):
+                raise ValueError('minimal EX only')
+            mid = _one_xml_text(tree, 'messageIdentification', True)
+            lrn = _one_xml_text(tree, 'Declaration/lrn', True)
+            if digest(data) != intent.expected_xml_sha256:
+                raise ValueError('SHA mismatch')
+        except (ValueError, UnicodeError, test_login.ET.ParseError):
+            raise HTTPException(422, 'BAP_ONE_XML_INVALID_DOCUMENT_OR_SHA') from None
+        bap = self.bap()
+        order = self.db.execute(select(Order).where(Order.id == intent.order_id, Order.client_id == self.cid).with_for_update()).scalar_one_or_none()
+        if order is None:
+            raise HTTPException(404, 'ORDER_NOT_FOUND')
+        row = self.db.execute(select(OrderSubmission).where(OrderSubmission.order_id == order.id,
+            OrderSubmission.idempotency_key == intent.idempotency_key).execution_options(populate_existing=True).with_for_update()).scalar_one_or_none()
+        created = row is None
+        if created:
+            # sqlite3 legacy transaction control does not BEGIN for SELECT.
+            # A SAVEPOINT without an outer driver transaction would commit the
+            # draft on RELEASE, defeating a later audit/file rollback. Keep
+            # this explicit BEGIN local to this new purpose, not global config.
+            connection = self.db.connection()
+            if (connection.dialect.name == 'sqlite' and
+                    not connection.connection.driver_connection.in_transaction):
+                connection.exec_driver_sql('BEGIN')
+            try:
+                with self.db.begin_nested():
+                    row = OrderSubmission(order_id=order.id, transport='direct_emvartai', status='draft',
+                        sha256=digest(data), lrn=lrn, idempotency_key=intent.idempotency_key)
+                    self.db.add(row)
+                    self.db.flush()
+            except IntegrityError:
+                row = self.db.execute(select(OrderSubmission).where(OrderSubmission.order_id == order.id,
+                    OrderSubmission.idempotency_key == intent.idempotency_key).with_for_update()).scalar_one_or_none()
+                if row is None:
+                    raise HTTPException(409, 'BAP_ONE_XML_LRN_OR_INTENT_CONFLICT') from None
+                created = False
+        self.sid = row.id
+        if created:
+            outbound_id = messages.record_submission_message(self.db, order_submission_id=row.id,
+                direction='outbound', system='em_vartai', message_type='IE515', lrn=lrn, mrn=None,
+                remote_message_id=None, payload_bytes=data, summary={'scope': KEY, 'state': 'PREPARED_NOT_SENT'},
+                _owned_files=self.owned)
+        else:
+            old = (row.last_result_json or {}).get(KEY)
+            if not isinstance(old, dict):
+                raise HTTPException(409, 'BAP_ONE_XML_IDEMPOTENCY_CONFLICT')
+            outbound_id = old.get('binding', {}).get('outbound_message_id')
+        binding = {'version': 1, 'purpose': self.purpose, 'bap_request_id': self.bap_id,
+                   'actor_user_id': self.uid, 'client_id': self.cid, 'order_id': order.id,
+                   'submission_id': row.id, 'outbound_message_id': outbound_id,
+                   'xml_sha256': digest(data), 'xml_size': len(data), 'message_identification': mid,
+                   'lrn': lrn, 'identity': self.identity_snapshot, 'routing': intent.routing.model_dump(),
+                   'idempotency_key': intent.idempotency_key, 'environment': 'test',
+                   'endpoint': test_login.ENDPOINT, 'acknowledge_one_send': True}
+        h = canonical(binding)
+        if created:
+            state = {'schema_version': 1, 'mode': 'manual_test', 'revision': 0, 'binding': binding,
+                     'binding_sha256': h, 'submit_consumed': False, 'phase': 'PREPARED',
+                     'delivery': 'NOT_SENT', 'recording': 'COMMITTED', 'document_outcome': 'PENDING',
+                     'doc_id': None, 'response_doc_id': None, 'attempt_ref': None}
+        else:
+            state = deepcopy(row.last_result_json[KEY])
+            if state.get('binding_sha256') != h or state.get('binding') != binding:
+                raise HTTPException(409, 'BAP_ONE_XML_IDEMPOTENCY_CONFLICT')
+            c = (bap.generation_meta_json or {}).get('test_login_challenge') or {}
+            if state.get('submit_consumed') or row.status != 'draft':
+                raise HTTPException(409, 'BAP_ONE_XML_ALREADY_CONSUMED')
+            if not intent.restart_expired_challenge or c.get('expires_at', 0) > time.time():
+                raise HTTPException(409, 'BAP_ONE_XML_CHALLENGE_ACTIVE')
+        block_legacy(bap)
+        self._new_challenge(bap, state, h, uuid.uuid4().hex)
+        self.put(row, state)
+        self.commit('prepared', {'binding_sha256': h, 'xml_sha256': digest(data)})
+        return self._initiate()
+
+    def prepare_read(self, intent: ReadIntent):
+        enabled()
+        self.purpose, self.sid = 'one_xml_read', intent.submission_id
+        bap, row, state = self.locked()
+        if not state.get('submit_consumed') or state['binding_sha256'] != intent.expected_submission_binding_sha256:
+            raise HTTPException(409, 'BAP_ONE_XML_READ_BINDING_REQUIRED')
+        block_legacy(bap)
+        history = state.get('read_intent_refs', [])
+        if not isinstance(history, list) or len(history) >= 128:
+            raise HTTPException(409, 'BAP_ONE_XML_READ_HISTORY_REVIEW_REQUIRED')
+        if intent.idempotency_key in history or state.get('last_read_intent_ref') == intent.idempotency_key:
+            raise HTTPException(409, 'BAP_ONE_XML_READ_ALREADY_USED')
+        h = canonical({'purpose': self.purpose, 'submission_binding_sha256': state['binding_sha256'],
+                       'actor_user_id': self.uid, 'client_id': self.cid, 'bap_request_id': self.bap_id,
+                       'read_intent': intent.idempotency_key, 'identity': self.identity_snapshot,
+                       'actions': ['GetMessageList', 'GetMessage']})
+        c = self._new_challenge(bap, state, h, uuid.uuid4().hex)
+        c['read_intent_ref'] = intent.idempotency_key
+        bap.generation_meta_json = {**bap.generation_meta_json, 'test_login_challenge': c}
+        state['read_intent_refs'] = [*history, intent.idempotency_key]
+        self.put(row, state)
+        self.commit('read_prepared', {'binding_sha256': h})
+        return self._initiate()
+
+    def _initiate(self):
+        # No DB row lock held across the network.
+        try:
+            ticket = test_login.initiate()
+        except test_login.LoginError:
+            raise HTTPException(502, 'BAP_ONE_XML_LOGIN_INITIATION_FAILED') from None
+        bap, row, state = self.locked()
+        c = deepcopy(bap.generation_meta_json.get('test_login_challenge') or {})
+        if c.get('id') != self.challenge_id or c.get('binding_sha256') != self.purpose_hash or c.get('expires_at', 0) <= time.time():
+            raise HTTPException(409, 'BAP_ONE_XML_START_OWNER_CHANGED')
+        c.update(ticket_hash=digest(ticket.encode()), phase='SIGNING')
+        bap.generation_meta_json = {**bap.generation_meta_json, 'test_login_challenge': c}
+        self.put(row, state)
+        self.commit('challenge_started', {'binding_sha256': self.purpose_hash})
+        return test_login.package(ticket, c['thumbprint'], self.bap_id, c['id']), {
+            'Cache-Control': 'no-store', 'X-BAP-Purpose': self.purpose,
+            'X-BAP-Challenge-ID': c['id'], 'X-BAP-Binding-SHA256': c['binding_sha256'],
+            'X-BAP-Submission-ID': str(row.id), 'X-BAP-Submission-Binding-SHA256': state['binding_sha256']}
+
+    def claim_confirmation(self, data: bytes, challenge_id: str, binding_hash: str):
+        enabled()
+        bap = self.bap()
+        c = deepcopy(bap.generation_meta_json.get('test_login_challenge') or {})
+        self.sid, self.purpose = c.get('submission_id'), c.get('purpose')
+        if self.purpose not in PURPOSES:
+            raise HTTPException(409, 'BAP_ONE_XML_PURPOSE_MISMATCH')
+        if self.purpose == 'one_xml_submit':
+            from app.services.exporter_gate import reject_unbound_export
+            reject_unbound_export()
+        bap, row, state = self.locked()
+        if (c.get('id') != challenge_id or c.get('binding_sha256') != binding_hash or
+                c.get('submission_binding_sha256') != state['binding_sha256'] or
+                c.get('user_id') != self.uid or c.get('client_id') != self.cid or
+                c.get('thumbprint') != self.identity_snapshot['thumbprint'] or
+                c.get('expires_at', 0) <= time.time() or c.get('used') or c.get('phase') != 'SIGNING'):
+            raise HTTPException(409, 'BAP_ONE_XML_CONFIRMATION_CONFLICT')
+        if self.purpose == 'one_xml_submit' and (state.get('submit_consumed') or row.status != 'draft'):
+            raise HTTPException(409, 'BAP_ONE_XML_ALREADY_CONSUMED')
+        try:
+            test_login.validate_signed(data, c)
+        except test_login.LoginError:
+            raise HTTPException(422, 'BAP_ONE_XML_SIGNATURE_STRUCTURE_INVALID') from None
+        c.update(used=True, used_at_utc=now(), phase='CONFIRMING')
+        bap.generation_meta_json = {**bap.generation_meta_json, 'test_login_challenge': c}
+        if self.purpose == 'one_xml_read':
+            state['last_read_intent_ref'] = c['read_intent_ref']
+        self.challenge_id, self.purpose_hash = c['id'], c['binding_sha256']
+        self.put(row, state)
+        self.commit('confirmation_claimed', {'binding_sha256': binding_hash})
+
+    def xml(self, state):
+        mid = state['binding']['outbound_message_id']
+        message = messages.get_submission_message(self.db, message_id=mid)
+        if message is None or message.order_submission_id != self.sid or message.direction != 'outbound':
+            raise HTTPException(409, 'BAP_ONE_XML_SNAPSHOT_MISSING')
+        root = messages._messages_base_dir().resolve()
+        path = payload_path(message.payload_path)
+        messages._safe_directory(path.parent)
+        if not path.resolve().is_relative_to(root) or path.is_symlink():
+            raise HTTPException(409, 'BAP_ONE_XML_SNAPSHOT_PATH_INVALID')
+        with path.open('rb') as source:
+            data = source.read(1_048_577)
+        if len(data) > 1_048_576 or len(data) != state['binding']['xml_size']:
+            raise HTTPException(409, 'BAP_ONE_XML_SNAPSHOT_CHANGED')
+        if digest(data) != state['binding']['xml_sha256'] or message.payload_sha256 != digest(data):
+            raise HTTPException(409, 'BAP_ONE_XML_SNAPSHOT_CHANGED')
+        return data
+
+    def consume(self, ticket, tin):
+        bap, row, state = self.locked()
+        if tin != state['binding']['identity']['eori']:
+            raise HTTPException(409, 'BAP_ONE_XML_SESSION_CONTEXT_MISMATCH')
+        self._session_ticket = ticket
+        try:
+            return self._consume(ticket, tin, row, state)
+        finally:
+            self._session_ticket = None
+
+    def _consume(self, ticket, tin, row, state):
+        if self.purpose == 'one_xml_read':
+            return self.read_only(ticket, tin)
+        if self.purpose != 'one_xml_submit':
+            raise HTTPException(409, 'BAP_ONE_XML_PURPOSE_MISMATCH')
+        from app.services.exporter_gate import reject_unbound_export
+        reject_unbound_export()
+        binding = state['binding']
+        scope = {'attempt_ref': str(uuid.uuid4()), 'approval_ref': f'bap-one-xml:{row.id}:{state["binding_sha256"]}',
+                 'submission_id': row.id, 'xml_sha256': binding['xml_sha256'], 'tin': tin,
+                 'message_identification': binding['message_identification'], 'lrn': binding['lrn']}
+        routing = {f'{name}_{field}': binding['routing'][name][field]
+                   for name in ('sender', 'recipient') for field in ('identifier', 'domain')}
+        routing['source_ref'] = binding['routing']['agreement_ref'] + '#sha256:' + binding['routing']['agreement_sha256']
+        data = self.xml(state)
+        return test_login.one_xml_exchange(ticket, tin, scope, data, routing, self.checkpoint)
+
+    def _attempt(self, row, state, facts, code):
+        # Exactly one immutable transport result. Read/recovery never invents a
+        # second outbound attempt, and an original uncertain attempt stays true.
+        exists = self.db.execute(text('SELECT id FROM order_submission_attempts WHERE order_submission_id=:sid AND attempt_no=1'), {'sid': row.id}).first()
+        if exists:
+            return
+        self.db.execute(text('INSERT INTO order_submission_attempts (order_submission_id,attempt_no,mode,provider,provider_ok,provider_error_code,provider_response_raw,created_at) VALUES (:sid,1,:mode,:provider,:ok,:code,NULL,:at) ON CONFLICT(order_submission_id,attempt_no) DO NOTHING'),
+            {'sid': row.id, 'mode': 'real', 'provider': 'direct_emvartai',
+             'ok': facts.get('result_code') == '1' and 200 <= facts.get('http_status', 0) < 300,
+             'code': code, 'at': datetime.now(timezone.utc)})
+        row.last_attempt_no = 1
+        row.last_attempt_at = datetime.now(timezone.utc)
+        row.last_provider_ok = facts.get('result_code') == '1' and bool(facts.get('doc_id'))
+        row.last_error_code = code
+
+    def checkpoint(self, kind, facts, payload=None):
+        # A post-HTTP persistence failure must not be reported as COMMITTED.
+        # Keep any observed DocID in memory separately from durable facts.
+        if kind == 'submit_result':
+            self.observed = deepcopy(facts)
+        try:
+            if payload is not None and kind != 'reserve_before_submit':
+                import base64
+                ticket = self._session_ticket
+                if ticket and (ticket.encode() in payload or base64.b64encode(ticket.encode()) in payload):
+                    raise ValueError('REMOTE_SESSION_ECHO_NOT_STORED')
+            return self._checkpoint(kind, facts, payload)
+        except RecordingFailure:
+            raise
+        except Exception:
+            self.recording = 'FAILED'
+            self.abort_before_commit()
+            raise
+
+    def _checkpoint(self, kind, facts, payload=None):
+        if kind == 'reserve_before_submit':
+            from app.services.exporter_gate import reject_unbound_export
+            reject_unbound_export()
+        bap, row, state = self.locked()
+        c = bap.generation_meta_json.get('test_login_challenge') or {}
+        if kind == 'reserve_before_submit':
+            if (self.purpose != 'one_xml_submit' or c.get('id') != self.challenge_id or
+                    c.get('binding_sha256') != self.purpose_hash or not c.get('used') or
+                    c.get('phase') != 'CONFIRMING' or state.get('submit_consumed') or
+                    row.status != 'draft' or digest(payload) != state['binding']['xml_sha256']):
+                raise HTTPException(409, 'BAP_ONE_XML_RESERVATION_CONFLICT')
+            rev = state['revision']
+            state.update(submit_consumed=True, attempt_ref=facts['attempt_ref'], reserved_attempt_no=1,
+                         phase='RESERVED', delivery='UNKNOWN', reserved_at_utc=now(), revision=rev + 1)
+            full = {**row.last_result_json, KEY: state}
+            count = self.db.execute(update(OrderSubmission).where(OrderSubmission.id == row.id,
+                OrderSubmission.status == 'draft', OrderSubmission.last_result_json[KEY]['revision'].as_integer() == rev,
+                OrderSubmission.last_result_json[KEY]['submit_consumed'].as_boolean() == False,
+                OrderSubmission.last_result_json[KEY]['binding_sha256'].as_string() == state['binding_sha256'])
+                .values(last_result_json=full).execution_options(synchronize_session=False)).rowcount
+            if count != 1:
+                self.db.rollback()
+                raise HTTPException(409, 'BAP_ONE_XML_RESERVATION_CONFLICT')
+            self.db.refresh(row)
+            self.transition(row, 'queued')
+            self.transition(row, 'sending')
+            self.memory = deepcopy(state)
+            self.commit('reserved', facts)
+            self.may_have_sent = True
+            return
+        if not state.get('submit_consumed'):
+            raise HTTPException(409, 'BAP_ONE_XML_NOT_RESERVED')
+        if (c.get('id') != self.challenge_id or c.get('binding_sha256') != self.purpose_hash
+                or c.get('phase') != 'CONFIRMING' or not c.get('used')):
+            raise HTTPException(409, 'BAP_ONE_XML_CONFIRMATION_OWNER_CHANGED')
+        if kind.startswith('before_response_'):
+            action = 'GetMessageList' if kind.endswith('list') else 'GetMessage'
+            self.operation_counts[action] = self.operation_counts.get(action, 0) + 1
+            if self.operation_counts[action] > 1:
+                raise HTTPException(409, 'BAP_ONE_XML_READ_BUDGET_EXCEEDED')
+        if kind in {'submit_unknown', 'submit_unreadable'}:
+            if not state.get('doc_id') and row.status not in {'failed', 'rejected', 'accepted'}:
+                state.update(phase='UNKNOWN_DELIVERY', delivery='UNKNOWN')
+            self._attempt(row, state, facts, 'UNKNOWN_DELIVERY')
+        elif kind == 'submit_result':
+            self.memory.update(facts)
+            ok = facts.get('kind') == 'RESULT' and facts.get('result_code') == '1' and 200 <= facts.get('http_status', 0) < 300
+            self._attempt(row, state, facts, None if ok else 'GATEWAY_REJECTED')
+            state['gateway_information'] = deepcopy(facts.get('information', []))
+            if ok and facts.get('doc_id'):
+                if state.get('doc_id') not in (None, facts['doc_id']):
+                    raise HTTPException(409, 'BAP_ONE_XML_DOCID_CONFLICT')
+                state['doc_id'] = facts['doc_id']
+                if row.status not in {'failed', 'rejected', 'accepted'}:
+                    state.update(delivery='REPOSITORY_ACKNOWLEDGED', phase='AWAITING_RESPONSE')
+                if row.status == 'sending':
+                    self.transition(row, 'submitted')
+                    self.transition(row, 'awaiting_response')
+            elif not ok:
+                if not state.get('doc_id') and row.status not in {'failed', 'rejected', 'accepted'}:
+                    state['phase'] = 'GATEWAY_REJECTED'
+                if row.status == 'sending':
+                    self.transition(row, 'failed')
+            else:
+                if not state.get('doc_id') and row.status not in {'failed', 'rejected', 'accepted'}:
+                    state['phase'] = 'ACK_WITHOUT_DOCID_REVIEW_REQUIRED'
+        elif kind == 'document_diagnostic':
+            parsed = parse_one_xml_diagnostic(payload, state['binding']['message_identification'])
+            rid = facts.get('response_doc_id')
+            if not parsed.get('matched'):
+                raise ValueError('DOCUMENT_CORRELATION_REQUIRED')
+            expected_outcome = 'TECHNICAL_REJECTION' if parsed['kind'] == 'NACK' else 'BUSINESS_REJECTION'
+            if row.status in {'failed', 'rejected', 'accepted'} and state.get('document_outcome') != expected_outcome:
+                raise HTTPException(409, 'BAP_ONE_XML_TERMINAL_OUTCOME_CONFLICT')
+            if state.get('response_doc_id') not in (None, rid):
+                raise HTTPException(409, 'BAP_ONE_XML_RESPONSE_DOCID_CONFLICT')
+            self.store_inbound(row, state, payload, rid, parsed['kind'])
+            if row.status not in {'failed', 'rejected', 'accepted'}:
+                if parsed['kind'] == 'NACK':
+                    self.transition(row, 'failed')
+                else:
+                    if row.status == 'sending':
+                        self.transition(row, 'submitted')
+                    self.transition(row, 'rejected')
+            state.update(phase='DOCUMENT_TECHNICAL_REJECTION' if parsed['kind'] == 'NACK' else 'DOCUMENT_BUSINESS_REJECTION',
+                         delivery='RESPONSE_RECEIVED', document_outcome='TECHNICAL_REJECTION' if parsed['kind'] == 'NACK' else 'BUSINESS_REJECTION',
+                         response_doc_id=rid, diagnostic=parsed)
+        elif kind == 'other_technical_content':
+            self.store_inbound(row, state, payload, None, 'UNCLASSIFIED')
+        self.put(row, state)
+        self.commit(kind, facts)
+
+    def store_inbound(self, row, state, payload, rid, kind):
+        found = self.db.execute(text('SELECT id,payload_sha256 FROM order_submission_messages WHERE order_submission_id=:sid AND direction=:direction AND remote_message_id=:rid'),
+            {'sid': row.id, 'direction': 'inbound', 'rid': rid}).all() if rid else []
+        if found:
+            if any(x.payload_sha256 != digest(payload) for x in found):
+                raise HTTPException(409, 'BAP_ONE_XML_RESPONSE_CONTENT_CONFLICT')
+            return
+        messages.record_submission_message(self.db, order_submission_id=row.id, direction='inbound',
+            system='em_vartai', message_type=kind, lrn=state['binding']['lrn'], mrn=None,
+            remote_message_id=rid, payload_bytes=payload, summary={'scope': KEY, 'binding_sha256': state['binding_sha256']},
+            _owned_files=self.owned)
+
+    def read_only(self, ticket, tin):
+        import xml.etree.ElementTree as ET
+        bap, row, state = self.locked()
+        q = lambda name: '{%s}%s' % (test_login.NS, name)
+        def call(action, node):
+            if action not in {'GetMessageList', 'GetMessage'}:
+                raise HTTPException(409, 'BAP_ONE_XML_READ_ONLY')
+            self.checkpoint('before_response_list' if action == 'GetMessageList' else 'before_response_get', {})
+            status, envelope = test_login._one_xml_call(action, node)
+            parsed = parse_one_xml_soap(envelope, action)
+            self.checkpoint('response_list_result' if action == 'GetMessageList' else 'response_get_result', {'http_status': status, 'result_code': parsed.get('result_code')})
+            if status != 200 or parsed.get('result_code') != '1':
+                raise test_login.LoginError('READ_REJECTED')
+            return parsed['response_element']
+        def request(action):
+            n = test_login.element(action)
+            n.append(test_login.element('Header', {'ticket': ticket, 'tin': tin, 'typeOfIdentifier': 'EORI'}))
+            return n
+        try:
+            binding = state['binding']
+            listing = request('GetMessageList')
+            criteria = {'includeRelated': 'true'}
+            if state.get('doc_id'):
+                criteria['docID'] = state['doc_id']
+            else:
+                criteria.update(messageReference=binding['message_identification'], localReference=binding['lrn'])
+            ET.SubElement(listing, q('SearchCriteria'), criteria)
+            response = call('GetMessageList', listing)
+            matches = []
+            for meta in response.findall(q('MetaData')):
+                other = one_xml_metadata_refs(meta)
+                rid = _one_xml_text(meta, q('DocID'))
+                if state.get('doc_id'):
+                    match = other.get('responseTo') == state['doc_id'] and rid != state['doc_id']
+                else:
+                    match = _one_xml_text(meta, q('Name')) == 'IE515' and other.get('messageReference') == binding['message_identification'] and other.get('localReference') == binding['lrn']
+                if match and rid:
+                    matches.append(rid)
+            if len(matches) != 1:
+                return {'state': 'AWAITING_RESPONSE' if not matches else 'AMBIGUOUS_RESPONSE_NO_GUESS'}
+            get = request('GetMessage')
+            ET.SubElement(get, q('Message'), {'docID': matches[0]})
+            fetched = call('GetMessage', get)
+            nodes = fetched.findall(q('Message'))
+            metas = nodes[0].findall(q('MetaData')) if len(nodes) == 1 else []
+            if len(metas) != 1 or _one_xml_text(metas[0], q('DocID'), True) != matches[0]:
+                return {'state': 'RESPONSE_DOCID_MISMATCH'}
+            data = decode_one_xml_content(_one_xml_text(nodes[0], q('Content'), True))
+            if not state.get('doc_id'):
+                if digest(data) != binding['xml_sha256']:
+                    return {'state': 'RESPONSE_DOCID_MISMATCH'}
+                # Exact outgoing bytes prove the repository receipt. No second
+                # GetMessage is hidden in this read; next read is explicit.
+                bap, row, current = self.locked()
+                if current.get('doc_id') not in (None, matches[0]):
+                    return {'state': 'RESPONSE_DOCID_MISMATCH'}
+                if row.status in {'failed', 'rejected', 'accepted'}:
+                    # Reconciliation is evidence, never permission to reopen
+                    # a terminal transport/business decision automatically.
+                    return {'state': 'AMBIGUOUS_RESPONSE_NO_GUESS'}
+                current['doc_id'] = matches[0]
+                if row.status not in {'failed', 'rejected', 'accepted'}:
+                    current.update(phase='AWAITING_RESPONSE', delivery='REPOSITORY_ACKNOWLEDGED')
+                if row.status == 'sending':
+                    self.transition(row, 'submitted')
+                    self.transition(row, 'awaiting_response')
+                self.put(row, current)
+                self.commit('read_reconciled_docid', {'doc_id': matches[0]})
+                return {'state': 'AWAITING_RESPONSE'}
+            parsed = parse_one_xml_diagnostic(data, binding['message_identification'])
+            if not parsed['matched']:
+                return {'state': 'OTHER_CORRELATED_CONTENT_NOT_CLASSIFIED'}
+            self.checkpoint('document_diagnostic', {'response_doc_id': matches[0]}, data)
+            return {'state': 'DOCUMENT_REJECTED'}
+        except RecordingFailure:
+            return {'state': 'POST_SEND_AUDIT_FAILURE'}
+        except (ValueError, test_login.ET.ParseError):
+            return {'state': 'RESPONSE_CONTENT_UNLINKED_OR_INVALID'}
+        except test_login.LoginError:
+            return {'state': 'RESPONSE_READ_FAILED_NO_RESEND'}
+        except Exception:
+            self.recording = 'FAILED'
+            self.abort_before_commit()
+            return {'state': 'POST_SEND_AUDIT_FAILURE'}
+
+    def public_result(self, internal):
+        state = deepcopy(self.memory)
+        if self.recording == 'COMMITTED':
+            try:
+                _, _, state = self.locked()
+            except Exception:
+                self.recording = 'COMMIT_UNKNOWN'
+        label = internal.get('state', 'POST_SEND_AUDIT_FAILURE')
+        translate = {'POST_SEND_AUDIT_FAILURE': 'RECORDING_FAILED', 'TRANSPORT_OR_GATEWAY_REJECTED': 'GATEWAY_REJECTED',
+                     'AMBIGUOUS_RESPONSE_NO_GUESS': 'CONFLICT_REVIEW_REQUIRED', 'RESPONSE_DOCID_MISMATCH': 'CONFLICT_REVIEW_REQUIRED',
+                     'REPOSITORY_ID_MISSING_NO_RESEND': 'ACK_WITHOUT_DOCID_REVIEW_REQUIRED'}
+        if label == 'DOCUMENT_REJECTED':
+            label = state.get('phase', 'UNLINKED_OR_UNCLASSIFIED_RESPONSE')
+        elif label.startswith('RESPONSE_') and ('FAILED' in label):
+            label = 'READ_FAILED'
+        elif 'UNLINKED' in label or 'NOT_CLASSIFIED' in label:
+            label = 'UNLINKED_OR_UNCLASSIFIED_RESPONSE'
+        label = translate.get(label, label)
+        allowed = {'AWAITING_RESPONSE', 'UNKNOWN_DELIVERY', 'GATEWAY_REJECTED',
+                   'DOCUMENT_TECHNICAL_REJECTION', 'DOCUMENT_BUSINESS_REJECTION',
+                   'UNLINKED_OR_UNCLASSIFIED_RESPONSE', 'READ_FAILED', 'RECORDING_FAILED',
+                   'COMMIT_UNKNOWN', 'ACK_WITHOUT_DOCID_REVIEW_REQUIRED', 'CONFLICT_REVIEW_REQUIRED'}
+        if label not in allowed:
+            label = 'UNLINKED_OR_UNCLASSIFIED_RESPONSE'
+        if self.recording != 'COMMITTED':
+            label = 'COMMIT_UNKNOWN' if self.recording == 'COMMIT_UNKNOWN' else 'RECORDING_FAILED'
+        result = {'submission_id': self.sid, 'attempt_ref': state.get('attempt_ref'),
+                  'binding_sha256': self.purpose_hash, 'submission_binding_sha256': state.get('binding_sha256'),
+                  'purpose': self.purpose, 'state': label, 'delivery': state.get('delivery', 'UNKNOWN' if self.may_have_sent else 'NOT_SENT'),
+                  'recording': self.recording, 'document_outcome': state.get('document_outcome', 'PENDING'),
+                  'doc_id': state.get('doc_id') or internal.get('doc_id') or self.observed.get('doc_id'),
+                  'response_doc_id': state.get('response_doc_id'),
+                  'xml_sha256': state.get('binding', {}).get('xml_sha256'), 'retryable': False}
+        if state.get('diagnostic'):
+            result['document_diagnostic'] = state['diagnostic']
+        if state.get('gateway_information'):
+            result['gateway_information'] = state['gateway_information']
+        if (self.observed.get('result_code') == '1' and self.observed.get('doc_id')
+                and 200 <= self.observed.get('http_status', 0) < 300
+                and result['delivery'] in {'NOT_SENT', 'UNKNOWN'}):
+            result['delivery'] = 'REPOSITORY_ACKNOWLEDGED'
+        return result
+
+
+def payload_path(relative):
+    from pathlib import Path
+    if not relative:
+        raise HTTPException(409, 'BAP_ONE_XML_SNAPSHOT_MISSING')
+    p = Path(relative)
+    return p if p.is_absolute() else messages._backend_root() / p

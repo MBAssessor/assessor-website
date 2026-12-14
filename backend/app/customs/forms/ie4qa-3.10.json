@@ -1,0 +1,554 @@
+{
+  "id": "ie4qa-3.10",
+  "record_type": "IM",
+  "message": "IE4QA",
+  "label": "QUOTA ALLOCATION",
+  "description": "The Import Customs Office informs the Declarant/Representative (who sent initial declaration) via this message\nabout quota allocations according to declared in declaration quota order numbers. This message is sent immediately\nafter acceptance (non-tariff quotas) or after release (tariff quatas).",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "3.10",
+  "volume": "IV",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IE4QA.xsd": "6c58012d813d3437ec726cf4ba93f72cab685edd8785df61f82b1762c799ac59",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IE4QA",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IE4QA.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IE4QA.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IE4QA.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 326,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IE4QA.Declaration.mrn",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 326,
+            "de": null,
+            "description": "MRN",
+            "status": "R",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "Declarant",
+            "label": "Deklarantas",
+            "path": "IE4QA.Declaration.Declarant",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 326,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IE4QA.Declaration.Declarant.name",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R645LT"
+                ],
+                "source_page": 326,
+                "de": "13 05 016 000",
+                "description": "Name                                                                                                                           R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE4QA.Declaration.Declarant.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 326,
+                "de": "13 05 017 000",
+                "description": "Identification number                                                                                                          R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IE4QA.Declaration.Declarant.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "IE4QA.Declaration.Declarant.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 326,
+                    "de": "13 05 018 019",
+                    "description": "Street and number                                                                                                              R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IE4QA.Declaration.Declarant.Address.postcode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R1058LT"
+                    ],
+                    "source_page": 327,
+                    "de": "13 05 018 021",
+                    "description": "Postcode                                                                                                                   R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IE4QA.Declaration.Declarant.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 327,
+                    "de": "13 05 018 022",
+                    "description": "City                                                                                                                       R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IE4QA.Declaration.Declarant.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 327,
+                    "de": "13 05 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "620COM",
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Representative",
+            "label": "Atstovas",
+            "path": "IE4QA.Declaration.Representative",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE4QA.Declaration.Representative.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R675LT"
+                ],
+                "source_page": 327,
+                "de": "13 06 017 000",
+                "description": "Identification number                                                                                                      R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "status",
+                "label": "Statuso kodas",
+                "path": "IE4QA.Declaration.Representative.status",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 327,
+                "de": "13 06 030 000",
+                "description": "Status",
+                "status": "R",
+                "system": false,
+                "codelist": "596COM",
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfImport",
+            "label": "Importo muitinės įstaiga",
+            "path": "IE4QA.Declaration.CustomsOfficeOfImport",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE4QA.Declaration.CustomsOfficeOfImport.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 327,
+                "de": null,
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "GoodsShipment",
+            "label": "Prekių siunta",
+            "path": "IE4QA.Declaration.GoodsShipment",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "GoodsItem",
+                "label": "Prekė",
+                "path": "IE4QA.Declaration.GoodsShipment.GoodsItem",
+                "min": 1,
+                "max": 999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "R",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "goodsItemNumber",
+                    "label": "Prekės eilės numeris",
+                    "path": "IE4QA.Declaration.GoodsShipment.GoodsItem.goodsItemNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 327,
+                    "de": "11 03 000 000",
+                    "description": "Goods item number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "quotaOrderNumber",
+                    "label": "quotaOrderNumber",
+                    "path": "IE4QA.Declaration.GoodsShipment.GoodsItem.quotaOrderNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 328,
+                    "de": "99 01 000 000",
+                    "description": "Quota order number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "6",
+                      "pattern": [
+                        "[a-zA-Z0-9]{6}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "kindOfQuota",
+                    "label": "kindOfQuota",
+                    "path": "IE4QA.Declaration.GoodsShipment.GoodsItem.kindOfQuota",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 328,
+                    "de": null,
+                    "description": "Kind of quota",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "allocationDateOfQuota",
+                    "label": "allocationDateOfQuota",
+                    "path": "IE4QA.Declaration.GoodsShipment.GoodsItem.allocationDateOfQuota",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 328,
+                    "de": null,
+                    "description": "Allocation date of quota",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "date"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "allocatedPercentageOfQuota",
+                    "label": "allocatedPercentageOfQuota",
+                    "path": "IE4QA.Declaration.GoodsShipment.GoodsItem.allocatedPercentageOfQuota",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R582LT"
+                    ],
+                    "source_page": 328,
+                    "de": null,
+                    "description": "Allocated percentage of quota",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "8",
+                      "fractionDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "allocatedAmountOfQuota",
+                    "label": "allocatedAmountOfQuota",
+                    "path": "IE4QA.Declaration.GoodsShipment.GoodsItem.allocatedAmountOfQuota",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R582LT"
+                    ],
+                    "source_page": 328,
+                    "de": null,
+                    "description": "Allocated amount of quota",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "6"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "allocatedAmountOfQuotaUnit",
+                    "label": "allocatedAmountOfQuotaUnit",
+                    "path": "IE4QA.Declaration.GoodsShipment.GoodsItem.allocatedAmountOfQuotaUnit",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 328,
+                    "de": null,
+                    "description": "Measurement unit and qualifier of allocated amount of",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "610COM",
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "4"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IE4QA.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R1058LT": "IF Address.country does not exist in code list 574COM (countries without zip code) THEN\nAddress.postcode is required\nPost code of the address can be skipped only for countries put into code list 574COM (countries without zip code).",
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R582LT": "Value of this data item must be greater than or equal to zero.\nValue of this data item must be greater than or equal to zero.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R645LT": "IF identificationNumber = 'LT999999999999999' THEN\nname and Address are required\nELSE\nname and Address cannot be used\nIn case when declaration is made on behalf of natural person  (EORI code \"LT999999999999999\" is indicated)\nthe name and address are required.\nIn case EORI code of trader is indicated, the name and address cannot be used.",
+    "R675LT": "Representative.identificationNumber cannot be the same as Declarant.identificationNumber\nRemarks\n- This rule is not applied for IEH* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\n\"C08\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\nAND GoodsItem.preference = \"500\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure \"C01\", \"C08\"\nAND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists on this GoodsItem or GoodsShipment\nAdditionalReference.type = \"Y128\"\nAND Representative.status = \"3\"\nRepresentative shall not be equal to Declarant."
+  },
+  "deferred_rules": [],
+  "deferred_until": null,
+  "direction_source": "iMDAS volume message introduction"
+}

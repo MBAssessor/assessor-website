@@ -1,0 +1,357 @@
+{
+  "format": "assessor-ex-return-code-catalog-v1",
+  "source": {
+    "application": "Avilda",
+    "table": "mdokum",
+    "list_identifier": "MEG",
+    "path": "C:\\Muitine\\BAZES\\classif.db",
+    "database_sha256": "a876816682181c65cf77690a3e292efc9493e0bdf1d4ec296eb3f0376096da55",
+    "versions": [
+      106
+    ],
+    "row_count": 67,
+    "captured_utc": "2026-09-27T08:22:51.421885+00:00"
+  },
+  "validity": {
+    "from": null,
+    "to": null,
+    "date_applicability_verified": false
+  },
+  "codes": [
+    {
+      "code": "IS1002",
+      "label": "Ryžių mišinyje skaldytų ryžių yra ..... %.",
+      "version": 106
+    },
+    {
+      "code": "IS1003",
+      "label": "Lukštenti grūdai/perlinės kruopos atitinka Reglamento (EB) N",
+      "version": 106
+    },
+    {
+      "code": "IS1004",
+      "label": "Bulvių krakmolo sausosios medžiagos kiekis yra ... proc.",
+      "version": 106
+    },
+    {
+      "code": "IS1005",
+      "label": "Krakmolo, išskyrus bulvių krakmolą, sausosios medžiagos kiek",
+      "version": 106
+    },
+    {
+      "code": "IS1006",
+      "label": "Produktai, kurių sudėtyje esantis sausosios medžiagos kiekis",
+      "version": 106
+    },
+    {
+      "code": "IS1007",
+      "label": "Produktai, kurių sudėtyje esančios sausosios medžiagos kieki",
+      "version": 106
+    },
+    {
+      "code": "IS1008",
+      "label": "Produktas neturi gelifikuoto krakmolo, atsiradusio dėl termi",
+      "version": 106
+    },
+    {
+      "code": "IS1009",
+      "label": "Pretenduoju į patikslintą eksporto grąžinamąją išmoką už dek",
+      "version": 106
+    },
+    {
+      "code": "IS1010",
+      "label": "Bulvių krakmolas neimportuotas iš trečiųjų šalių ir nevirškv",
+      "version": 106
+    },
+    {
+      "code": "IS1011",
+      "label": "Grūdiniai kombinuotieji pašarai, kurių sudėtyje esantis krak",
+      "version": 106
+    },
+    {
+      "code": "IS1012",
+      "label": "Deklaruojant grūdinius kombinuotuosius pašarus turi būti nur",
+      "version": 106
+    },
+    {
+      "code": "IS1013",
+      "label": "Konservai pagaminti iš Bendrijos kilmės galvijienos, sudaryt",
+      "version": 106
+    },
+    {
+      "code": "IS1014",
+      "label": "Atitinka reglamentų Nr. 852/2004, Nr. 853/2004 ir Nr. 854/20",
+      "version": 106
+    },
+    {
+      "code": "IS1015",
+      "label": "Gyvūnai identifikuoti ir registruoti pagal Komisijos reglame",
+      "version": 106
+    },
+    {
+      "code": "IS1016",
+      "label": "Produkto pavadinimas patvirtintas valstybės narės gamintojos",
+      "version": 106
+    },
+    {
+      "code": "IS1017",
+      "label": "Dešrų, pateiktų konteineriuose su apsauginiu skysčiu, neto m",
+      "version": 106
+    },
+    {
+      "code": "IS1018",
+      "label": "Dešrų, mėsos ir subproduktų, įskaitant bet kurios rūšies ir",
+      "version": 106
+    },
+    {
+      "code": "IS1019",
+      "label": "Produktų su kaulais neto svoris, atėmus kaulų svorį, yra ...",
+      "version": 106
+    },
+    {
+      "code": "IS1020",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1021",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1022",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1023",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1024",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1025",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1026",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1027",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1028",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1029",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1030",
+      "label": "Reglamentą (EB) Nr. 903/2008 atitinkanti prekė, kurios KN ko",
+      "version": 106
+    },
+    {
+      "code": "IS1031",
+      "label": "Produktai nebuvo užšaldyti.",
+      "version": 106
+    },
+    {
+      "code": "IS1032",
+      "label": "Atskirai pateiktos pažandės, apatinės žandų dalys arba apati",
+      "version": 106
+    },
+    {
+      "code": "IS1033",
+      "label": "Atskirai pateiktos kaklinės be kaulų.",
+      "version": 106
+    },
+    {
+      "code": "IS1034",
+      "label": "Produktai atitinka Europos Parlamento ir Tarybos reglamentų",
+      "version": 106
+    },
+    {
+      "code": "IS1035",
+      "label": "Produktai atitinka Europos Parlamento ir Tarybos reglamentų",
+      "version": 106
+    },
+    {
+      "code": "IS1036",
+      "label": "100 kg produkto sudėtyje pieno filtrato (permeato) yra ... p",
+      "version": 106
+    },
+    {
+      "code": "IS1037",
+      "label": "Produkto sudėtyje nėra pieno filtrato (permeato).",
+      "version": 106
+    },
+    {
+      "code": "IS1038",
+      "label": "100 kg produkto sudėtyje ne pieno kilmės medžiagų yra ... pr",
+      "version": 106
+    },
+    {
+      "code": "IS1039",
+      "label": "Produkto sudėtyje nėra ne pieno kilmės medžiagų.",
+      "version": 106
+    },
+    {
+      "code": "IS1040",
+      "label": "100 kg produkto sudėtyje išrūgų ir (arba) produktų, gautų iš",
+      "version": 106
+    },
+    {
+      "code": "IS1041",
+      "label": "Produkto sudėtyje nėra išrūgų ir (arba) produktų, gautų iš i",
+      "version": 106
+    },
+    {
+      "code": "IS1042",
+      "label": "100 kg produkto sudėtyje sacharozės kiekis yra ... proc.",
+      "version": 106
+    },
+    {
+      "code": "IS1043",
+      "label": "100 kg produkto sudėtyje išrūgų laktozės kiekis yra ... proc",
+      "version": 106
+    },
+    {
+      "code": "IS1044",
+      "label": "100 kg produkto sudėtyje kazeino ir (arba) kazeinatų, ir (ar",
+      "version": 106
+    },
+    {
+      "code": "IS1045",
+      "label": "Produkto sudėtyje yra kazeino ir (arba) kazeinatų, pridėtų p",
+      "version": 106
+    },
+    {
+      "code": "IS1046",
+      "label": "Produkto sudėtyje nėra kazeino ir (arba) kazeinatų, pridėtų",
+      "version": 106
+    },
+    {
+      "code": "IS1047",
+      "label": "Sūrių, tiesiogiai išfasuotų į pakuotes, deklaruojama neto ma",
+      "version": 106
+    },
+    {
+      "code": "IS1048",
+      "label": "Sūrių, tiesiogiai išfasuotų į pakuotes, deklaruojama neto ma",
+      "version": 106
+    },
+    {
+      "code": "IS1049",
+      "label": "Sūriai supakuoti į plastikinę plėvelę, kurios masė neįskaiči",
+      "version": 106
+    },
+    {
+      "code": "IS1050",
+      "label": "Sūriai laikomi parafino arba pelenų apvalkale, kurio masė ne",
+      "version": 106
+    },
+    {
+      "code": "IS1051",
+      "label": "Sūriai laikomi vaško apvalkale, kurio masė neįskaičiuota į p",
+      "version": 106
+    },
+    {
+      "code": "IS1052",
+      "label": "Minimalus produktų pieno baltymų kiekis sausosiose pieno ner",
+      "version": 106
+    },
+    {
+      "code": "IS1053",
+      "label": "Minimalus produktų pieno baltymų kiekis sausosiose pieno ner",
+      "version": 106
+    },
+    {
+      "code": "IS1054",
+      "label": "Produktas yra miltelių pavidalo ir maksimalus vandens kiekis",
+      "version": 106
+    },
+    {
+      "code": "IS1055",
+      "label": "Produktas yra miltelių pavidalo ir maksimalus vandens kiekis",
+      "version": 106
+    },
+    {
+      "code": "IS1056",
+      "label": "Ne miltelių pavidalo produktai.",
+      "version": 106
+    },
+    {
+      "code": "IS1057",
+      "label": "Produkto sudėtyje yra ne pieno kilmės sudedamųjų dalių, išsk",
+      "version": 106
+    },
+    {
+      "code": "IS1058",
+      "label": "Produkto sudėtyje yra prieskoninių augalų arba prieskonių, t",
+      "version": 106
+    },
+    {
+      "code": "IS1059",
+      "label": "Sacharozės proc (Baltąjį cukrų, klasifikuojamą KN kodu 1701",
+      "version": 106
+    },
+    {
+      "code": "IS1060",
+      "label": "Sausosios medžiagos proc.",
+      "version": 106
+    },
+    {
+      "code": "IS1061",
+      "label": "Grynumo proc.",
+      "version": 106
+    },
+    {
+      "code": "IS1062",
+      "label": "Grąžinamosios išmokos sertifikato pateikti nereikalaujama pa",
+      "version": 106
+    },
+    {
+      "code": "IS10A1",
+      "label": "Kiekis skaldytų ryžių yra nuo 0 iki 5 %.",
+      "version": 106
+    },
+    {
+      "code": "IS10B1",
+      "label": "Kiekis skaldytų ryžių yra nuo 5 iki 10 %.",
+      "version": 106
+    },
+    {
+      "code": "IS10C1",
+      "label": "Kiekis skaldytų ryžių yra nuo 10 iki 15 %.",
+      "version": 106
+    },
+    {
+      "code": "IS10D1",
+      "label": "Kiekis skaldytų ryžių yra nuo 15 iki 20 %.",
+      "version": 106
+    },
+    {
+      "code": "IS10E1",
+      "label": "Kiekis skaldytų ryžių yra nuo 20 iki 30 %.",
+      "version": 106
+    },
+    {
+      "code": "IS10F1",
+      "label": "Kiekis skaldytų ryžių yra nuo 30 iki 40 %.",
+      "version": 106
+    }
+  ]
+}

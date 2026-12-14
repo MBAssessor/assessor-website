@@ -1,0 +1,1753 @@
+<?xml version="1.0"?>
+<xs:schema xmlns="http://lrmuitine.lt/mdas/cdmSTypes.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://lrmuitine.lt/mdas/cdmSTypes.xsd" elementFormDefault="unqualified" attributeFormDefault="unqualified" version="3">
+	<xs:simpleType name="AllocatedAmountOfQuotaST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="6"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AllocatedPercentageOfQuotaST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="8"/>
+			<xs:fractionDigits value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AllocationDateOfQuotaST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="AlternativeEvidenceTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">466COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AmendmentDecisionDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="AmendmentJustificationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AmendmentRequestDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="AmendmentStateST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="REQUESTED"/>
+			<xs:enumeration value="ACCEPTED"/>
+			<xs:enumeration value="REJECTED"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AttachmentContentST">
+		<xs:restriction base="xs:base64Binary"/>
+	</xs:simpleType>
+	<xs:simpleType name="AttachmentDescriptionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AttachmentDocumentTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">236NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AttachmentMIMETypeST">
+		<xs:annotation>
+			<xs:documentation source="list">89LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="255"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AttachmentNameST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="255"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AttachmentThumbprintST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="255"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AuthorisationControlDataPeriodOfDischargeSpecialProcedureST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AuthorisationControlDataTimeLimitBeforeGoodsDeemedReleasedST">
+		<xs:restriction base="xs:integer"/>
+	</xs:simpleType>
+	<xs:simpleType name="AuthorisationControlDataTimeLimitForSubmissionSupplementaryDeclarationST">
+		<xs:restriction base="xs:integer"/>
+	</xs:simpleType>
+	<xs:simpleType name="BalanceStateST">
+		<xs:annotation>
+			<xs:documentation source="list">59LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CancellationReasonST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CcQualifierST">
+		<xs:annotation>
+			<xs:documentation source="list">617COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CERTEXGoodsDisposedST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CERTEXPDFTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="CERTEXResponseST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="RESERVED"/>
+			<xs:enumeration value="RESERVATION_ERROR"/>
+			<xs:enumeration value="RESERVATION_OBJECTIONS"/>
+			<xs:enumeration value="RESERVATION_TIMEOUT"/>
+			<xs:enumeration value="WRITTEN_OFF"/>
+			<xs:enumeration value="RESERVATION_INVALIDATED"/>
+			<xs:enumeration value="CLEARANCE_INFO_ERROR"/>
+			<xs:enumeration value="CLEARANCE_INFO_TIMEOUT"/>
+			<xs:enumeration value="WRITTEN_OFF_BY_INTERVENTION"/>
+			<xs:enumeration value="AMENDED_BY_INTERVENTION"/>
+			<xs:enumeration value="DELETED_BY_INTERVENTION"/>
+			<xs:enumeration value="INTERVENTION_ERROR"/>
+			<xs:enumeration value="INTERVENTION_TIMEOUT"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtPCOControlNotificationAcknowledgmentDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtPCOControlNotificationDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtPCODecisionCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">442COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtPCODecisionTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtSCIReleaseRejectionDateST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtSCOControlDecisionDeadlineDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtSCOControlDecisionReminderDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtSCOControlNotificationDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtSCOControlNotificationDecisionReasonST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtSCODocumentsProvidedST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtSCOReleaseRejectionDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtSCOReleaseRejectionReasonST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceAtSCOSCOdecisionOrRecommendationST">
+		<xs:annotation>
+			<xs:documentation source="list">455COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceControlChannelST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="green"/>
+			<xs:enumeration value="yellow"/>
+			<xs:enumeration value="red"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceControlControlProposalReasonCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">62NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceControlControlProposalReasonDescriptionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceControlDiscrepanciesFoundST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceControlNotifyTraderST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceControlRiskAssessmentIdST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ClearanceControlVerificationActNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlDetailsAttributePointerST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlDetailsCCCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">487COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlDetailsCCDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="ControlDetailsCCTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlDetailsCCTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">309COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlDetailsCorrectedValueST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlDetailsRemarksST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlDetailsTypeOfDiscrepanciesST">
+		<xs:annotation>
+			<xs:documentation source="list">601COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlNotificationAnticipatedControlDateST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="ControlNotificationControlNotificationDateST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="ControlNotificationNotificationTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">219NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlNotificationTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlResultCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">47</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlResultControlledByST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlResultDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="ControlResultPendingSamplingResultsST">
+		<xs:annotation>
+			<xs:documentation source="list">625COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlResultsControlResultCodeST">
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlResultStatusST">
+		<xs:annotation>
+			<xs:documentation source="list">418COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlResultSupportingDocumentsProvidedST">
+		<xs:annotation>
+			<xs:documentation source="list">652COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlResultTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlTypeRemarksST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ControlTypeTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">572COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficeOfDeclarationReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficeOfImportReferenceNumberST">
+		<xs:annotation>
+			<xs:documentation source="list">COL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficeOfLodgementReferenceNumberST">
+		<xs:annotation>
+			<xs:documentation source="list">COL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficeOfRequestST">
+		<xs:annotation>
+			<xs:documentation source="list">COL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficerIdentifierST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficerNameST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsOfficerPositionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsRegistrationNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="[0-9]{2}[A-Z]{2}[A-Z0-9]{13}[0-9]"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CustomsValueST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationAcceptanceDateST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationAmendmentAcceptanceDateST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationAmendmentDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationAmendmentDateLimitST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationAmendmentRequiredST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationAmountToBeCoveredByGuaranteesST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationArrivalNotificationDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationCCFlagST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationCertifyExitTimeLimitST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationCommunicationLanguageST">
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+			<xs:enumeration value="en"/>
+			<xs:enumeration value="lt"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationControlRequiredST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationCreationTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationCustomsDebtDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationDeliveryMethodST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="40"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationDeliveryProviderST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="40"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationDischargeSpecialProcedureTimeLimitST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationExitReleaseDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationExitTimeLimitST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationGoodsPresentationTimeLimitST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationGoodsReleaseTimeLimitST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationInvalidationDateLimitST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationIsDigitallySignedST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationIsFallbackST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationKindOfDeclarationST">
+		<xs:annotation>
+			<xs:documentation source="list">244NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationMaximumCustomsDebtST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationMaximumDutyST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationMaximumExciseST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationMaximumVATST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationMessageSenderST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="255"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationPresentationNotificationRegistrationDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationPriorityST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationReceiveExitResultsTimeLimitST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationRegistrationTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationReleaseForExitTimeLimitST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationSenderIdST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationSignedByST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationSourceMessageNameST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationStateST">
+		<xs:annotation>
+			<xs:documentation source="list">229NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="NEW"/>
+			<xs:enumeration value="DRAFT"/>
+			<xs:enumeration value="INCORRECT"/>
+			<xs:enumeration value="WAITING"/>
+			<xs:enumeration value="ACCEPTED"/>
+			<xs:enumeration value="CONTROL"/>
+			<xs:enumeration value="READY_TO_RELEASE"/>
+			<xs:enumeration value="RELEASED"/>
+			<xs:enumeration value="NOT_RELEASED"/>
+			<xs:enumeration value="REJECTED"/>
+			<xs:enumeration value="CANCELLED"/>
+			<xs:enumeration value="INVALIDATED"/>
+			<xs:enumeration value="AMENDMENT"/>
+			<xs:enumeration value="POSTCLEARANCE"/>
+			<xs:enumeration value="EXPORTED"/>
+			<xs:enumeration value="EXPORT_STOPPED"/>
+			<xs:enumeration value="AER_CREATED"/>
+			<xs:enumeration value="GOODS_PRESENTED"/>
+			<xs:enumeration value="WAITING_FOR_EXIT"/>
+			<xs:enumeration value="EXITED"/>
+			<xs:enumeration value="NOT_ALLOWED_TO_EXIT"/>
+			<xs:enumeration value="ARRIVED_ELSEWHERE"/>
+			<xs:enumeration value="AER_REQUESTED"/>
+			<xs:enumeration value="DIVERSION_REJECTED"/>
+			<xs:enumeration value="HANDLED_ELSEWHERE"/>
+			<xs:enumeration value="FINALISED"/>
+			<xs:enumeration value="ASSUMED_EXITED"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationStoringFlagST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationSubmissionDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationTemporaryStorageTimeLimitST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationTransitST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationULRNST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeclarationValidationDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="DeliveryTermsTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DirectiveCodeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DirectiveFreeTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DirectiveOfficeST">
+		<xs:annotation>
+			<xs:documentation source="list">COL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DirectiveStateST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+			<xs:enumeration value="ISSUED"/>
+			<xs:enumeration value="EXECUTED"/>
+			<xs:enumeration value="CLOSED"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DirectiveTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="DiscrepancyPointerST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DiscrepancySourceST">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="MANUAL_ENTRY"/>
+			<xs:enumeration value="FREE_ENTRY"/>
+			<xs:enumeration value="RIKS"/>
+			<xs:enumeration value="SCI"/>
+			<xs:enumeration value="PCI"/>
+			<xs:enumeration value="SCO"/>
+			<xs:enumeration value="PCO"/>
+			<xs:enumeration value="EXT"/>
+			<xs:enumeration value="NCTS"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DiscrepancyValueST">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="DiversionRejectionReasonCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">429COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DiversionRejectionTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="EnquiryProcedureAlternativeEvidenceStateExplanationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="EnquiryProcedureAlternativeEvidenceStateST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="RECEIVED"/>
+			<xs:enumeration value="ACCEPTED"/>
+			<xs:enumeration value="REJECTED"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="EnquiryProcedureEnquiryInformationCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">430COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="EnquiryProcedureExitDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="EnquiryProcedureLimitForResponseDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="EnquiryProcedureRequestOnNonExitedExportDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="ErrorCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">45LT_49</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ErrorDescriptionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ErrorOriginalAttributeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ErrorPointerST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ErrorReasonST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="10"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ErrorSourceST">
+		<xs:annotation>
+			<xs:documentation source="list">99LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementAdministrativeReferenceCodeST">
+		<xs:restriction base="xs:string">
+			<xs:length value="21"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementBodyEadAlcoholicStrengthST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="5"/>
+			<xs:fractionDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementBodyEadBodyRecordUniqueReferenceST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementBodyEadCNCodeST">
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementBodyEadDensityST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="5"/>
+			<xs:fractionDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementIrregularityIndicatorOfShortageOrExcessCodeST">
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementIrregularityObservedShortageOrExcessST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="15"/>
+			<xs:fractionDigits value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementIrregularityRefusedQuantityST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="15"/>
+			<xs:fractionDigits value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementIrregularityUnsatisfactoryReasonComplementaryInformationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="350"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementIrregularityUnsatisfactoryReasonUnsatisfactoryReasonCodeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExciseControlMovementIsFinalizedST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExitControlResultCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">417COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExitControlResultExitDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="ExitControlResultExitStoppedDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="ExitControlResultStateOfSealsST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExitControlResultTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExitStatusInfoExitStatusST">
+		<xs:annotation>
+			<xs:documentation source="list">424COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExitStatusInfoRequestStateST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="SENT"/>
+			<xs:enumeration value="ANSWERED"/>
+			<xs:enumeration value="TIMEOUT"/>
+			<xs:enumeration value="REJECTED"/>
+			<xs:enumeration value="INCORRECT_RESPONSE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExitStatusInfoRequestTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="ExitStatusInfoResponseTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="ExportQueryExportQueryReasonCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">431COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExportQueryExportStatusST">
+		<xs:annotation>
+			<xs:documentation source="list">424COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExportQueryRequestRejectionReasonCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">440COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExportQueryRequestStateST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="SENT"/>
+			<xs:enumeration value="ANSWERED"/>
+			<xs:enumeration value="TIMEOUT"/>
+			<xs:enumeration value="REJECTED"/>
+			<xs:enumeration value="INCORRECT_RESPONSE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExportQueryRequestTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="ExportQueryResponseTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="FallbackComparisonDecisionCT">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+			<xs:enumeration value="BASED_ON_HASH"/>
+			<xs:enumeration value="MANUAL"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FallbackHashValueST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FinalizationDateST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="FootnoteFootnoteIdentifierST">
+		<xs:annotation>
+			<xs:documentation source="list">9LIT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="8"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GuaranteeReferenceAmountCoveredST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GuaranteeReferenceGuaranteeAmountST">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="16"/>
+			<xs:fractionDigits value="2"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GuaranteeReferenceSourceST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="CLEARANCE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GunCalibreST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GunCategoryST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GunDescriptionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GunModelST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GunSerialNumberNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GunTypeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvalidationDecisionDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="InvalidationDecisionST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvalidationInitiatedByCustomsST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvalidationJustificationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvalidationReasonST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvalidationRequestDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="InvalidationStateST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="REQUESTED"/>
+			<xs:enumeration value="ACCEPTED"/>
+			<xs:enumeration value="REJECTED"/>
+			<xs:enumeration value="DONE_BY_CUSTOMS"/>
+			<xs:enumeration value="DONE_BY_TIMER"/>
+			<xs:enumeration value="DONE_BY_SCI"/>
+			<xs:enumeration value="DONE_BY_SCO"/>
+			<xs:enumeration value="DONE_BY_EXP"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvalidGuaranteeReasonCodeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvalidGuaranteeReasonTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="KindOfQuotaST">
+		<xs:annotation>
+			<xs:documentation source="list">261NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LanguageCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">585COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ManifestItemNumberST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MasterReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MeasureHiddenST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MeasureSeriesST">
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MeasureTypeST">
+		<xs:restriction base="xs:string">
+			<xs:length value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessageCorrelationIdentifierST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="40"/>
+			<xs:pattern value="[0-9A-Za-z\-]{1,}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessageMessageIdentificationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="40"/>
+			<xs:pattern value="[0-9A-Za-z\-]{1,}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessageMessageRecipientST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="255"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessageMessageSenderST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="255"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessageMessageTypeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="40"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessagePreparationDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="MessagePreviousMessageIdST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="40"/>
+			<xs:pattern value="[0-9A-Za-z\-]{1,}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessageRepositoryIdST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MRXST">
+		<xs:restriction base="xs:string">
+			<xs:length value="18"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="OperationAnnotationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="OperationChangePointerST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="OperationChangeValueST">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="OperationCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">?</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="OperationDetailsST">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="OperationFinishTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="OperationFormalTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="OperationGUIDST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="OperationOfficeST">
+		<xs:annotation>
+			<xs:documentation source="list">COL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="OperationPerformerST">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="OperationStartTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="OtherThingsToReportInfoST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PaymentControlControlTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="PaymentControlDeclarationVersionST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PaymentControlNumberOfTriesST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PaymentControlResultCodeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="10"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PaymentControlResultDescriptionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PersonAdHocEORIST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PersonAEOStatusST">
+		<xs:annotation>
+			<xs:documentation source="list">49LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PersonCustomsBrokerST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PersonVATNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceApplicationReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceApplicationTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">133NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceCancellationReasonST">
+		<xs:annotation>
+			<xs:documentation source="list">53LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceDecisionAnnexContentST">
+		<xs:restriction base="xs:base64Binary"/>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceDecisionAnnexReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceDecisionAnnexTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">36LT_13I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceDecisionDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceDecisionIssuingOfficeST">
+		<xs:annotation>
+			<xs:documentation source="list">COL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceDecisionReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceDecisionTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">36LT_13I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceDraftIsLockedST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceFinalizationTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceStartTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="PostClearanceStateST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="STARTED"/>
+			<xs:enumeration value="DONE"/>
+			<xs:enumeration value="DELETED"/>
+			<xs:enumeration value="RESIGNED"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PrecisionOfValueST">
+		<xs:restriction base="xs:integer">
+			<xs:minInclusive value="0"/>
+			<xs:totalDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ProposedTypeOfControlTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ProposedTypeOfControlTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">21NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RecoveryCommunicationDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="RejectionBusinessRejectionTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">11CMP</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RejectionCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">10CMP</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RejectionDateAndTimeST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="RejectionReasonST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ReleaseDateST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="RequestedDocumentDescriptionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RequestedDocumentExpirationDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="RequestedDocumentNoDeliveryReasonST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RequestedDocumentReferenceNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="70"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RequestedDocumentReminderDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="RequestedDocumentRequestDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="RequestedDocumentTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">36LT_13I</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ResultsOfControlControlDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="ResultsOfControlControlTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">572COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ResultsOfControlRemarksST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ResultsOfControlRiskAreaCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">598COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="7"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RiskAnalysisCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">452COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RiskAnalysisIdentificationCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">452COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RiskAnalysisIdentificationKindOfDeclarationST">
+		<xs:annotation>
+			<xs:documentation source="list">224NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RiskAnalysisResultAnalysisGuidelinesST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RiskAnalysisResultCodeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RiskAnalysisResultControlTypeRecommendedST">
+		<xs:annotation>
+			<xs:documentation source="list">309COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RiskAnalysisResultFRCNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="17"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RiskAnalysisResultRiskAreaCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">453COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="7"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RiskAnalysisResultTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SequenceNumberST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="StateAtControlST">
+		<xs:annotation>
+			<xs:documentation source="list">13LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="StateAtExitST">
+		<xs:annotation>
+			<xs:documentation source="list">13LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupplementaryDeclarationControlDateOfSupplementaryDataST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="SupplementaryDeclarationControlLodgementExpiryDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="SupplementaryDeclarationControlLodgementStartDateST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="SupplementaryDeclarationControlMRNST">
+		<xs:restriction base="xs:string">
+			<xs:length value="18"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupplementaryDeclarationControlTimerExpiryInformationST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentDateOfIssueST">
+		<xs:restriction base="xs:date"/>
+	</xs:simpleType>
+	<xs:simpleType name="SupportingDocumentSourceST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:enumeration value="POSTCLEARANCE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransitDeclarationTypeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransitProcedureCategoryST">
+		<xs:annotation>
+			<xs:documentation source="list">462COM</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TypeOfControlTextST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TypeOfControlTypeST">
+		<xs:annotation>
+			<xs:documentation source="list">220NOV</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValidationResultCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">45LT_49</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValidationResultDescriptionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValidationResultIsPublicST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValidationResultIsSeriousST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValidationResultOriginalAttributeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValidationResultPointerST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValidationResultReasonST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="10"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValidationResultSourceST">
+		<xs:annotation>
+			<xs:documentation source="list">99LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValidationResultTypeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+			<xs:enumeration value="ERROR"/>
+			<xs:enumeration value="WARNING"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ValidationResultValidatedOnST">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="VehicleBrandST">
+		<xs:annotation>
+			<xs:documentation source="list">3LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VehicleCapacityOfEngineST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VehicleColourST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VehicleDescriptionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VehicleEngineNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VehicleModelST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VehiclePowerOfEngineST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VehicleTypeOfFuelST">
+		<xs:annotation>
+			<xs:documentation source="list">11LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VehicleVINNumberST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="35"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VehicleYearOfProductionST">
+		<xs:restriction base="xs:integer">
+			<xs:totalDigits value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ViolationST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WarningCodeST">
+		<xs:annotation>
+			<xs:documentation source="list">45LT_49</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WarningDescriptionST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WarningOriginalAttributeST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WarningPointerST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WarningReasonST">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="10"/>
+			<xs:pattern value="\S(.|\r|\n)*\S|\S"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WarningSeriousST">
+		<xs:restriction base="xs:boolean">
+			<xs:pattern value="0|1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WarningSourceST">
+		<xs:annotation>
+			<xs:documentation source="list">99LT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

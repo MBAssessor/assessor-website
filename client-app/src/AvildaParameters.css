@@ -1,0 +1,10 @@
+.avilda-parameters{width:min(654px,calc(100vw - 28px));height:min(929px,calc(100dvh - 28px));padding:0;border:1px solid #888;background:#efefef;color:#171717;font:13px 'Segoe UI',Arial,sans-serif;border-radius:5px 5px 0 0;overflow:hidden}
+.avilda-parameters[open]{display:flex;flex-direction:column}.avilda-parameters::backdrop{background:#0003}
+.avilda-parameters header{padding:6px 10px;background:#f4eded;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #aaa}
+.avilda-parameters header button{border:0;background:transparent;font-size:21px}
+.avilda-parameters-body{padding:8px 10px;overflow:auto;flex:1;min-height:0}
+.avilda-parameters fieldset{border:0;border-top:1px solid #aaa;margin:10px 0 20px;padding:12px 8px;display:flex;flex-direction:column;gap:10px}
+.avilda-parameters legend{font-weight:600;padding-right:8px}.avilda-parameters label{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.avilda-parameters label>input:not([type=checkbox]),.avilda-parameters select{margin-left:auto;width:70%;min-height:24px;border:1px solid #aaa;background:#fff;color:#555;padding:2px 5px}
+.avilda-parameters small,.avilda-parameter-note{font-size:11px;color:#555}.avilda-parameters footer{display:flex;justify-content:center;gap:9px;padding:8px;border-top:1px solid #aaa}
+.avilda-parameters footer button,.avilda-parameters fieldset>button{min-width:100px;padding:5px 12px;border:1px solid #999;border-top-color:#fff;background:linear-gradient(#fafafa,#ddd);color:#222}.avilda-parameters button:disabled{color:#888}

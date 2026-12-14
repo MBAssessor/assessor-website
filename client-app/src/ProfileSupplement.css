@@ -1,0 +1,18 @@
+.customs-paper .customs-dialog.profile-supplement-general {width:866px;min-height:230px;}
+.customs-paper .customs-dialog.profile-supplement-transit {width:1218px;min-height:579px;}
+.customs-paper .customs-dialog.profile-supplement-item {width:1052px;min-height:254px;}
+.profile-supplement-body {padding:16px 18px;max-height:calc(100vh - 145px);overflow:auto;}
+.profile-supplement-row {display:grid;grid-template-columns:280px minmax(0,1fr);gap:12px;align-items:center;min-height:32px;font:13px Arial,sans-serif;}
+.profile-supplement-transit .profile-supplement-row {grid-template-columns:390px minmax(0,1fr);}
+.profile-supplement-value {display:flex;gap:4px;align-items:center;min-width:0;max-width:490px;}
+.profile-supplement-value>.sad-field {flex:1;}
+.profile-supplement-value>input,.customs-paper .profile-supplement .sad-field>input {box-sizing:border-box;width:100%;height:25px;border:1px solid #aaa;border-radius:0;padding:2px 4px;background:#fff;font:14px Arial,sans-serif;}
+.profile-supplement .width-code .profile-supplement-value {max-width:75px;}
+.profile-supplement .width-short .profile-supplement-value {max-width:190px;}
+.profile-supplement .width-medium .profile-supplement-value {max-width:340px;}
+.customs-paper .profile-supplement .sad-field>input:disabled {background:#e7e7e7;}
+.profile-supplement .customs-code-trigger {position:absolute;right:0;top:0;margin:0;}
+.customs-paper .profile-supplement .customs-code-trigger>button {width:22px;height:25px;font-size:0;padding:0;border:0;background:transparent;}
+.profile-supplement .customs-code-trigger>button::after {content:'↓';font:22px Arial,sans-serif;color:#d88484;}
+.profile-supplement .sad-field:has(.customs-code-trigger)>input {padding-right:24px;}
+@media(max-width:700px){.profile-supplement-row,.profile-supplement-transit .profile-supplement-row{grid-template-columns:1fr;gap:2px;margin-bottom:7px;}}

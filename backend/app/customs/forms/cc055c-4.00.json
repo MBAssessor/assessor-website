@@ -1,0 +1,669 @@
+{
+  "id": "cc055c-4.00",
+  "record_type": "TR",
+  "message": "CC055C",
+  "label": "GUARANTEE NOT VALID",
+  "description": "NTKS kliento sąsajos pranešimas. Žr. veiksmų seką oficialioje specifikacijoje.",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "4.00",
+  "effective_date": "2026-03-31",
+  "source_url": "https://mano.muitine.lt/lt/knowledge-bank/software-developers/national-transit-control-system-ntks",
+  "source_files": {
+    "CC055C.xsd": "6e269d440f41665f128b092f9d4f38cbb9a55cc12d6e23c83a2a12748adecae9",
+    "ctypes.xsd": "e81c417f2a208cc195a832c14261cbd3b57b186a6d76393e453a70f0985c72cd",
+    "doc.xsd": "696b198d67922599934e733b2bb62c44fd8543004c68763b8b95f7308f6e660c",
+    "stypes.xsd": "3ddace315b4b35cf33679906264ec8b2aad3bc7ef1b3c65a1e9dfd0eaffad597",
+    "tcl.xsd": "8e3fc4fba3ef461db727421f1af313bfa944ff1c11af94a7f2316dbc2ef41421",
+    "htypes.xsd": "9a6efd2562694ae6fbf5d74a2d4351ea79e9a08273bc219e57dc415e515382db"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "CC055C",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "CC055C.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message sender",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageRecipient",
+        "label": "messageRecipient",
+        "path": "CC055C.messageRecipient",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message recipient",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "CC055C.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Preparation date and time",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime",
+          "pattern": [
+            "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "CC055C.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message identification",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageType",
+        "label": "messageType",
+        "path": "CC055C.messageType",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message type",
+        "status": "R",
+        "system": true,
+        "codelist": null,
+        "facets": {
+          "base": "token",
+          "enumeration": [
+            "CC004C",
+            "CC004D",
+            "CC007C",
+            "CC009C",
+            "CC009D",
+            "CC013C",
+            "CC014C",
+            "CC015C",
+            "CC017C",
+            "CC019C",
+            "CC022C",
+            "CC023C",
+            "CC025C",
+            "CC026C",
+            "CC028C",
+            "CC028D",
+            "CC029C",
+            "CC034C",
+            "CC035C",
+            "CC037C",
+            "CC040C",
+            "CC042C",
+            "CC043C",
+            "CC043D",
+            "CC044C",
+            "CC045C",
+            "CC048C",
+            "CC051C",
+            "CC054C",
+            "CC055C",
+            "CC056C",
+            "CC056D",
+            "CC057C",
+            "CC058D",
+            "CC060C",
+            "CC060D",
+            "CC117D",
+            "CC140C",
+            "CC141C",
+            "CC170C",
+            "CC182C",
+            "CC190C",
+            "CC191C",
+            "CC224C",
+            "CC225C",
+            "CC228C",
+            "CC229C",
+            "CC231C",
+            "CC906C",
+            "CC917C",
+            "CC928C",
+            "CC928D",
+            "CCA13D",
+            "CCA15D",
+            "CCA28D",
+            "CCA29D",
+            "CCA64D",
+            "CCA70D",
+            "CCA71D",
+            "CCA91D",
+            "CD001C",
+            "CD002C",
+            "CD003C",
+            "CD004D",
+            "CD006C",
+            "CD009D",
+            "CD010C",
+            "CD014D",
+            "CD018C",
+            "CD024C",
+            "CD027C",
+            "CD038C",
+            "CD049C",
+            "CD050C",
+            "CD056D",
+            "CD059C",
+            "CD060D",
+            "CD063C",
+            "CD070C",
+            "CD071C",
+            "CD078C",
+            "CD094C",
+            "CD095C",
+            "CD114C",
+            "CD115C",
+            "CD117D",
+            "CD118C",
+            "CD119D",
+            "CD142C",
+            "CD143C",
+            "CD144C",
+            "CD145C",
+            "CD150C",
+            "CD151C",
+            "CD152C",
+            "CD160C",
+            "CD164C",
+            "CD165C",
+            "CD168C",
+            "CD180C",
+            "CD181C",
+            "CD200C",
+            "CD201C",
+            "CD203C",
+            "CD204C",
+            "CD205C",
+            "CD209C",
+            "CD411D",
+            "CD903D",
+            "CD906C",
+            "CD906D",
+            "CD917C",
+            "CD917D",
+            "CD927D",
+            "CD928D",
+            "CD971C",
+            "CD974C",
+            "CD975C",
+            "CDA13D",
+            "CDA15D",
+            "CDA52D",
+            "CDA64D",
+            "CDA70D",
+            "CDA71D",
+            "CDA93D"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "correlationIdentifier",
+        "label": "correlationIdentifier",
+        "path": "CC055C.correlationIdentifier",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Correlation identifier",
+        "status": "O",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "TransitOperation",
+        "label": "Tranzito operacija",
+        "path": "CC055C.TransitOperation",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "TRANSIT OPERATION",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "MRN",
+            "label": "MRN",
+            "path": "CC055C.TransitOperation.MRN",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "MRN",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "pattern": [
+                "([0-1][0-9]|[2][0-4])[A-Z]{2}[A-Z0-9]{13}[0-9]",
+                "([2][4-9]|[3-9][0-9])[A-Z]{2}[A-Z0-9]{12}[J-M][0-9]"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "declarationAcceptanceDate",
+            "label": "declarationAcceptanceDate",
+            "path": "CC055C.TransitOperation.declarationAcceptanceDate",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Declaration acceptance date",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "date",
+              "pattern": [
+                "\\d{4}-\\d{2}-\\d{2}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "CustomsOfficeOfDeparture",
+        "label": "Išvykimo muitinės įstaiga",
+        "path": "CC055C.CustomsOfficeOfDeparture",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "CUSTOMS OFFICE OF DEPARTURE",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "referenceNumber",
+            "label": "Nuorodos numeris",
+            "path": "CC055C.CustomsOfficeOfDeparture.referenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Reference number",
+            "status": "R",
+            "system": false,
+            "codelist": "CL171",
+            "facets": {
+              "base": "normalizedString",
+              "length": "8",
+              "pattern": [
+                "[A-Z]{2}[A-Z0-9]{6}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "HolderOfTheTransitProcedure",
+        "label": "Tranzito procedūros vykdytojas",
+        "path": "CC055C.HolderOfTheTransitProcedure",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "HOLDER OF THE TRANSIT PROCEDURE",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "identificationNumber",
+            "label": "Identifikavimo numeris / EORI",
+            "path": "CC055C.HolderOfTheTransitProcedure.identificationNumber",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Identification number",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "17",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "name",
+            "label": "Pavadinimas",
+            "path": "CC055C.HolderOfTheTransitProcedure.name",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Name",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "70",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "Address",
+            "label": "Adresas",
+            "path": "CC055C.HolderOfTheTransitProcedure.Address",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "ADDRESS",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "streetAndNumber",
+                "label": "Gatvė ir namo numeris",
+                "path": "CC055C.HolderOfTheTransitProcedure.Address.streetAndNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Street and number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "postcode",
+                "label": "Pašto kodas",
+                "path": "CC055C.HolderOfTheTransitProcedure.Address.postcode",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Postcode",
+                "status": "D",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "17",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "city",
+                "label": "Miestas",
+                "path": "CC055C.HolderOfTheTransitProcedure.Address.city",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "City",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "35",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "country",
+                "label": "Šalis",
+                "path": "CC055C.HolderOfTheTransitProcedure.Address.country",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Country",
+                "status": "R",
+                "system": false,
+                "codelist": "CL248",
+                "facets": {
+                  "base": "normalizedString",
+                  "length": "2",
+                  "pattern": [
+                    "[A-Z]{2}"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "GuaranteeReference",
+        "label": "Garantijos nuoroda",
+        "path": "CC055C.GuaranteeReference",
+        "min": 1,
+        "max": 99,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "GUARANTEE REFERENCE",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "sequenceNumber",
+            "label": "Eilės numeris",
+            "path": "CC055C.GuaranteeReference.sequenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Sequence number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "integer",
+              "minInclusive": "1",
+              "maxInclusive": "99999",
+              "pattern": [
+                "[1-9][0-9]{0,4}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "GRN",
+            "label": "Garantijos registracijos numeris",
+            "path": "CC055C.GuaranteeReference.GRN",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "GRN",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "pattern": [
+                "[A-Z0-9]*",
+                "[0-9]{2}[A-Z]{2}[A-Z0-9]{12}[0-9]([A-Z][0-9]{6})?"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "InvalidGuaranteeReason",
+            "label": "InvalidGuaranteeReason",
+            "path": "CC055C.GuaranteeReference.InvalidGuaranteeReason",
+            "min": 1,
+            "max": 9,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "INVALID GUARANTEE REASON",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "CC055C.GuaranteeReference.InvalidGuaranteeReason.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "minInclusive": "1",
+                  "maxInclusive": "99999",
+                  "pattern": [
+                    "[1-9][0-9]{0,4}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "code",
+                "label": "Kodas",
+                "path": "CC055C.GuaranteeReference.InvalidGuaranteeReason.code",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Code",
+                "status": "R",
+                "system": false,
+                "codelist": "CL252",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    ".{1,3}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "text",
+                "label": "Paaiškinimas",
+                "path": "CC055C.GuaranteeReference.InvalidGuaranteeReason.text",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Text",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "512",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "rules": {},
+  "direction_source": "LT-NTKS-TIS-EN-v4.00 scenarios and external-message list"
+}

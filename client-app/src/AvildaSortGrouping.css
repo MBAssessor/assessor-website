@@ -1,0 +1,35 @@
+.avp-sort-grouping{padding:2px 1px;color:#171717;font:13px 'Segoe UI',Arial,sans-serif}
+.avsg-section{border:0;border-top:1px solid #aaa;padding:14px 6px 0;margin:0 0 29px;min-width:0}
+.avsg-section legend{font-weight:600;padding:0 10px 0 0}
+.avsg-section legend small{font-size:11px;font-weight:400;margin-left:10px;color:#666}
+.avsg-rule-row{display:grid;grid-template-columns:minmax(160px,1fr) minmax(150px,1.1fr) 133px 27px;gap:7px;align-items:start}
+.em-workspace .em-journal .avp-dialog .avsg-rule{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:40px;background:linear-gradient(#ffa5aa,#ff4e5c 50%,#d90012);border:1px solid #830000;border-radius:5px;box-shadow:inset 1px 1px #fff8,1px 1px #333;color:#111;padding:3px 5px;box-sizing:border-box;line-height:15px}
+.avsg-rule strong{font-weight:600}
+.em-workspace .em-journal .avp-dialog .avsg-rule button{padding:0;border:0;box-shadow:none;background:transparent;font-size:22px;color:#8b0000;min-width:22px;flex:none}
+.em-workspace .em-journal .avp-dialog .avsg-rule button:disabled{color:#89565a}
+.avsg-field{position:relative;min-width:0}
+.em-workspace .em-journal .avp-dialog .avsg-field-button{height:27px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;width:100%;border:1px solid #aaa;background:#fff;color:#555;border-radius:0;box-shadow:inset 1px 1px #ddd;padding:2px 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400}
+.em-workspace .em-journal .avp-dialog .avsg-rule-row>select{height:27px;width:100%;min-height:27px;padding:1px 5px;border-radius:0;font-size:13px;background:#fff}
+.em-workspace .em-journal .avp-dialog .avsg-check{height:27px;min-height:27px;min-width:26px;padding:0;background:transparent;border:0;box-shadow:none;color:#159e00;font-size:20px}
+.em-workspace .em-journal .avp-dialog .avsg-check:disabled{color:#9ca495;opacity:1}
+.avsg-note{font-size:11px;color:#666;line-height:1.45;margin:10px 0 0}
+.avsg-field-popup{position:absolute;top:31px;left:0;z-index:5;min-width:290px;width:max(100%,290px);max-width:calc(100vw - 55px);padding:5px;background:#fafafa;border:1px solid #777;box-shadow:2px 3px 7px #0004;box-sizing:border-box}
+.em-workspace .em-journal .avp-dialog .avsg-field-popup>label{display:block;font-size:11px;margin:0 0 3px}
+.em-workspace .em-journal .avp-dialog .avsg-field-popup>input{box-sizing:border-box;width:100%;max-width:none;margin:0 0 4px;padding:2px 4px;height:26px}
+.avsg-field-popup [role=listbox]{max-height:240px;overflow:auto;border:1px solid #bbb;background:#fff}
+.em-workspace .em-journal .avp-dialog .avsg-field-popup [role=option]{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:0;box-shadow:none;background:#fff;min-height:25px;padding:3px 5px;font-size:12px}
+.em-workspace .em-journal .avp-dialog .avsg-field-popup [role=option]:hover:not(:disabled),.em-workspace .em-journal .avp-dialog .avsg-field-popup [role=option]:focus-visible{background:#087ac8;color:#fff}
+.avsg-field-popup small{font-size:10px;color:#888;white-space:nowrap}
+.avsg-field-popup p{font-size:12px;margin:8px}
+.avsg-empty-rule{padding:5px;color:#777;font-size:12px;min-height:27px}
+.em-workspace .em-journal .avp-dialog .avsg-totals{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;margin:27px 0 18px;font-weight:400}
+.avsg-totals small{font-size:11px;color:#777}
+.avsg-headers{width:min(100%,520px)}
+.avsg-headers>strong{font-size:13px}
+.avsg-header-tools{display:flex;gap:3px;padding:5px 2px 3px;margin-top:7px;background:linear-gradient(#fff,#eee);border:1px solid #ccc;border-bottom:0}
+.em-workspace .em-journal .avp-dialog .avsg-header-tools button{border:0;background:transparent;box-shadow:none;padding:0 3px;min-width:23px;height:23px;color:#888;font-size:20px}
+.avsg-headers table{border-collapse:collapse;width:100%;font:12px 'Segoe UI',Arial,sans-serif;background:#fff;border:1px solid #999}
+.avsg-headers th{font-weight:400;text-align:left;background:linear-gradient(#fff,#ccc);padding:5px 8px;border-bottom:1px solid #aaa}
+.avsg-headers td{padding:7px 8px;color:#777}
+@media(max-width:1050px){.avsg-rule-row{grid-template-columns:minmax(130px,1fr) minmax(125px,1fr) 105px 25px;gap:4px}}
+@media(max-width:700px){.avsg-rule-row{grid-template-columns:minmax(100px,1fr) 100px 27px}.avsg-rule,.avsg-empty-rule{grid-column:1/-1}.avsg-section{margin-bottom:22px}}

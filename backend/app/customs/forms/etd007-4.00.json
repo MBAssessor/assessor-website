@@ -1,0 +1,856 @@
+{
+  "id": "etd007-4.00",
+  "record_type": "TR",
+  "message": "ETD007",
+  "label": "ARRIVAL NOTIFICATION",
+  "mode": "related_message",
+  "direction": "outgoing",
+  "version": "4.00",
+  "effective_date": "2026-03-31",
+  "source_url": "https://mano.muitine.lt/lt/knowledge-bank/software-developers/national-transit-control-system-ntks",
+  "direction_source": "LT-NTKS-TIS-EN-v4.00 ETD scenarios",
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "ETD007",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "ETD007.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message sender",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageRecipient",
+        "label": "messageRecipient",
+        "path": "ETD007.messageRecipient",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message recipient",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "ETD007.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Preparation date and time",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime",
+          "pattern": [
+            "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "ETD007.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message identification",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageType",
+        "label": "messageType",
+        "path": "ETD007.messageType",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message type",
+        "status": "R",
+        "system": true,
+        "codelist": null,
+        "facets": {
+          "base": "token",
+          "enumeration": [
+            "ETD001",
+            "ETD004",
+            "ETD007",
+            "ETD009",
+            "ETD013",
+            "ETD014",
+            "ETD015",
+            "ETD018",
+            "ETD025",
+            "ETD028",
+            "ETD029",
+            "ETD043",
+            "ETD044",
+            "ETD046",
+            "ETD051",
+            "ETD056",
+            "ETD057",
+            "ETD060",
+            "ETD906",
+            "ETD917",
+            "ETD928"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "correlationIdentifier",
+        "label": "correlationIdentifier",
+        "path": "ETD007.correlationIdentifier",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Correlation identifier",
+        "status": "O",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "TransitOperation",
+        "label": "Tranzito operacija",
+        "path": "ETD007.TransitOperation",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "TRANSIT OPERATION",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "MRN",
+            "label": "MRN",
+            "path": "ETD007.TransitOperation.MRN",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "MRN",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "pattern": [
+                "([0-1][0-9]|[2][0-4])[A-Z]{2}[A-Z0-9]{13}[0-9]",
+                "([2][4-9]|[3-9][0-9])[A-Z]{2}[A-Z0-9]{12}[J-M][0-9]"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "arrivalNotificationDateAndTime",
+            "label": "arrivalNotificationDateAndTime",
+            "path": "ETD007.TransitOperation.arrivalNotificationDateAndTime",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Arrival notification date and time",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "dateTime",
+              "pattern": [
+                "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "simplifiedProcedure",
+            "label": "simplifiedProcedure",
+            "path": "ETD007.TransitOperation.simplifiedProcedure",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Simplified procedure",
+            "status": "R",
+            "system": false,
+            "codelist": "CL027",
+            "facets": {
+              "base": "token",
+              "enumeration": [
+                "0",
+                "1"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "TIRDischargeType",
+            "label": "TIRDischargeType",
+            "path": "ETD007.TransitOperation.TIRDischargeType",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "TIR discharge type",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "token",
+              "pattern": [
+                "[1-2]{1}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "TIRVoletPageNumber",
+            "label": "TIRVoletPageNumber",
+            "path": "ETD007.TransitOperation.TIRVoletPageNumber",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "TIR volet page number",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "token",
+              "pattern": [
+                "[0-9]{1,2}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "Authorisation",
+        "label": "Leidimas",
+        "path": "ETD007.Authorisation",
+        "min": 0,
+        "max": 9,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "AUTHORISATION",
+        "status": "D",
+        "system": false,
+        "children": [
+          {
+            "tag": "sequenceNumber",
+            "label": "Eilės numeris",
+            "path": "ETD007.Authorisation.sequenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Sequence number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "integer",
+              "minInclusive": "1",
+              "maxInclusive": "99999",
+              "pattern": [
+                "[1-9][0-9]{0,4}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "type",
+            "label": "Rūšies kodas",
+            "path": "ETD007.Authorisation.type",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Type",
+            "status": "R",
+            "system": false,
+            "codelist": "CL236",
+            "facets": {
+              "base": "token",
+              "pattern": [
+                ".{1,4}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "referenceNumber",
+            "label": "Nuorodos numeris",
+            "path": "ETD007.Authorisation.referenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Reference number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "35",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "CustomsOfficeOfDestinationActual",
+        "label": "CustomsOfficeOfDestinationActual",
+        "path": "ETD007.CustomsOfficeOfDestinationActual",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "CUSTOMS OFFICE OF DESTINATION (ACTUAL)",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "referenceNumber",
+            "label": "Nuorodos numeris",
+            "path": "ETD007.CustomsOfficeOfDestinationActual.referenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Reference number",
+            "status": "R",
+            "system": false,
+            "codelist": "CL172",
+            "facets": {
+              "base": "normalizedString",
+              "length": "8",
+              "pattern": [
+                "[A-Z]{2}[A-Z0-9]{6}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "TraderAtDestination",
+        "label": "TraderAtDestination",
+        "path": "ETD007.TraderAtDestination",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "TRADER AT DESTINATION",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "identificationNumber",
+            "label": "Identifikavimo numeris / EORI",
+            "path": "ETD007.TraderAtDestination.identificationNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Identification number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "17",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "communicationLanguageAtDestination",
+            "label": "communicationLanguageAtDestination",
+            "path": "ETD007.TraderAtDestination.communicationLanguageAtDestination",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Communication language at destination",
+            "status": "O",
+            "system": false,
+            "codelist": "CL192",
+            "facets": {
+              "base": "normalizedString",
+              "length": "2",
+              "pattern": [
+                "[A-Za-z]{2}"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "Consignment",
+        "label": "Krovinys",
+        "path": "ETD007.Consignment",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "CONSIGNMENT",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "LocationOfGoods",
+            "label": "Prekių buvimo vieta",
+            "path": "ETD007.Consignment.LocationOfGoods",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "LOCATION OF GOODS",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "typeOfLocation",
+                "label": "typeOfLocation",
+                "path": "ETD007.Consignment.LocationOfGoods.typeOfLocation",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Type of location",
+                "status": "R",
+                "system": false,
+                "codelist": "CL347",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    "[A-Za-z]{1}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "qualifierOfIdentification",
+                "label": "qualifierOfIdentification",
+                "path": "ETD007.Consignment.LocationOfGoods.qualifierOfIdentification",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Qualifier of identification",
+                "status": "R",
+                "system": false,
+                "codelist": "CL326",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    "[A-Za-z]{1}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "authorisationNumber",
+                "label": "authorisationNumber",
+                "path": "ETD007.Consignment.LocationOfGoods.authorisationNumber",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Authorisation number",
+                "status": "D",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "35",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "additionalIdentifier",
+                "label": "additionalIdentifier",
+                "path": "ETD007.Consignment.LocationOfGoods.additionalIdentifier",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "Additional identifier",
+                "status": "D",
+                "system": false,
+                "facets": {
+                  "base": "normalizedString",
+                  "maxLength": "4",
+                  "pattern": [
+                    "\\P{Z}(.*\\P{Z})?"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "UNLocode",
+                "label": "UNLocode",
+                "path": "ETD007.Consignment.LocationOfGoods.UNLocode",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "UN LOCODE",
+                "status": "D",
+                "system": false,
+                "codelist": "CL244",
+                "facets": {
+                  "base": "token",
+                  "pattern": [
+                    ".{1,17}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "CustomsOffice",
+                "label": "CustomsOffice",
+                "path": "ETD007.Consignment.LocationOfGoods.CustomsOffice",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "CUSTOMS OFFICE",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "ETD007.Consignment.LocationOfGoods.CustomsOffice.referenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Reference number",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "CL172",
+                    "facets": {
+                      "base": "normalizedString",
+                      "length": "8",
+                      "pattern": [
+                        "[A-Z]{2}[A-Z0-9]{6}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "EconomicOperator",
+                "label": "EconomicOperator",
+                "path": "ETD007.Consignment.LocationOfGoods.EconomicOperator",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "ECONOMIC OPERATOR",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "identificationNumber",
+                    "label": "Identifikavimo numeris / EORI",
+                    "path": "ETD007.Consignment.LocationOfGoods.EconomicOperator.identificationNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Identification number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "ETD007.Consignment.LocationOfGoods.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "ADDRESS",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "ETD007.Consignment.LocationOfGoods.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Street and number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "ETD007.Consignment.LocationOfGoods.Address.postcode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Postcode",
+                    "status": "D",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "ETD007.Consignment.LocationOfGoods.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "City",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "ETD007.Consignment.LocationOfGoods.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Country",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "CL009",
+                    "facets": {
+                      "base": "normalizedString",
+                      "length": "2",
+                      "pattern": [
+                        "[A-Z]{2}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "ContactPerson",
+                "label": "Kontaktinis asmuo",
+                "path": "ETD007.Consignment.LocationOfGoods.ContactPerson",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "CONTACT PERSON",
+                "status": "D",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "name",
+                    "label": "Pavadinimas",
+                    "path": "ETD007.Consignment.LocationOfGoods.ContactPerson.name",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Name",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "phoneNumber",
+                    "label": "Telefono numeris",
+                    "path": "ETD007.Consignment.LocationOfGoods.ContactPerson.phoneNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "Phone number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\P{Z}(.*\\P{Z})?"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "eMailAddress",
+                    "label": "El. paštas",
+                    "path": "ETD007.Consignment.LocationOfGoods.ContactPerson.eMailAddress",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "E-mail address",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "normalizedString",
+                      "pattern": [
+                        "\\p{IsBasicLatin}+",
+                        "\\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}"
+                      ],
+                      "maxLength": "256"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "source_files": {
+    "ETD007.xsd": "eb3487c22f668963b03f90ca51ae0e36eb969bf60707c53ee767d593b47c5df6",
+    "ctypes.xsd": "409d751761ec1b9403d166d9157ff14202a783cba7be500229215b24d307136e",
+    "doc.xsd": "4c3c18600e4c52694acba1a0b40990aa8d0d19ec11067201457ef24e5a6c9723",
+    "stypes.xsd": "b62fb670e73474ee8cb56e6b0844af345ddeac46ca9cf41e52d3f87c5d1ad9d0",
+    "tcl.xsd": "1e820bbb24dcd7a7ff849c8ab7bf034c39c6cf2b3757eeca5f0594b731cdbd2b",
+    "htypes.xsd": "5d627aca289d03c00556e6d60aad37684c5c93f5a84e169b54dd15413ec44673"
+  },
+  "rules": {}
+}
