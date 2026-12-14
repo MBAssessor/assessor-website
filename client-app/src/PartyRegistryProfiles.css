@@ -1,0 +1,99 @@
+.customs-dialog.party-registry-profiles {
+ width:min(1100px,96vw);max-width:96vw;max-height:94vh;margin:auto;padding:0;
+ color:#111;background:#eee;border:1px solid #999;border-radius:7px;
+ box-shadow:0 8px 25px #0004;font:13px Arial,sans-serif;overflow:hidden;
+}
+.customs-dialog.party-registry-profiles[open] {display:flex;flex-direction:column;}
+.customs-dialog.party-registry-profiles * {box-sizing:border-box;}
+.customs-dialog.party-registry-profiles>header {
+ display:flex;align-items:center;justify-content:space-between;flex:none;
+ min-height:37px;padding:5px 10px;background:#f5eff7;border-bottom:1px solid #ccc;
+}
+.customs-dialog.party-registry-profiles>header h3 {margin:0;font:14px Arial,sans-serif;color:#111;}
+.customs-dialog.party-registry-profiles button {
+ min-height:26px;margin:0;padding:3px 9px;color:#111;background:linear-gradient(#fff,#e6e6e6);
+ border:1px solid #999;border-radius:0;box-shadow:inset 1px 1px #fff,inset -1px -1px #ccc;
+ font:inherit;text-transform:none;letter-spacing:normal;cursor:pointer;
+}
+.customs-dialog.party-registry-profiles button:hover:not(:disabled) {background:#e5f1fa;color:#111;}
+.customs-dialog.party-registry-profiles button:active:not(:disabled) {background:#cee4f5;box-shadow:inset 1px 1px #888;}
+.customs-dialog.party-registry-profiles button:disabled {
+ color:#777;background:#eee;border-color:#bbb;box-shadow:none;cursor:default;
+}
+.customs-dialog.party-registry-profiles :focus-visible {outline:2px solid #27628b;outline-offset:1px;}
+.customs-dialog.party-registry-profiles input,.customs-dialog.party-registry-profiles select {
+ width:100%;min-width:0;min-height:25px;margin:0;padding:2px 5px;font:inherit;
+ color:#111;background:#fff;border:1px solid #aaa;border-radius:0;box-shadow:inset 1px 1px #ddd;
+}
+.customs-dialog.party-registry-profiles input:disabled,.customs-dialog.party-registry-profiles select:disabled {background:#eee;color:#777;}
+.customs-dialog.party-registry-profiles input[type=checkbox] {appearance:auto;width:14px;height:14px;min-height:0;padding:0;box-shadow:none;vertical-align:middle;accent-color:#366d96;}
+.customs-dialog.party-registry-profiles .prp-scope-note {flex:none;margin:8px 10px;color:#444;font-size:12px;}
+.customs-dialog.party-registry-profiles .prp-warning {flex:none;margin:0 10px 7px;padding:5px 7px;color:#614b00;background:#fff4cf;border:1px solid #dccb8b;}
+.customs-dialog.party-registry-profiles .prp-error {flex:none;max-height:74px;overflow:auto;margin:0 10px 7px;padding:6px 8px;color:#8c1515;background:#fff4f2;border:1px solid #d6a4a4;}
+.customs-dialog.party-registry-profiles .prp-workspace {display:flex;flex:1;min-height:0;min-width:0;gap:8px;padding:0 9px 9px;margin:0;border:0;overflow:auto;}
+.customs-dialog.party-registry-profiles .prp-sidebar {display:flex;flex-direction:column;flex:0 0 252px;min-height:350px;background:#fff;border:1px solid #999;}
+.customs-dialog.party-registry-profiles .prp-side-heading {flex:none;padding:6px 8px;border-bottom:1px solid #999;background:linear-gradient(#fff,#ccc);}
+.customs-dialog.party-registry-profiles .prp-profile-list {min-height:100px;max-height:290px;overflow:auto;flex:1;}
+.customs-dialog.party-registry-profiles .prp-profile-list button {display:block;text-align:left;width:100%;min-height:26px;overflow-wrap:anywhere;box-shadow:none;border:0;border-bottom:1px solid #ddd;background:#fff;}
+.customs-dialog.party-registry-profiles .prp-profile-list button.selected {color:#111;background:#b6d9f0;box-shadow:inset 0 0 0 1px #326387;}
+.customs-dialog.party-registry-profiles .prp-profile-actions {flex:none;border-top:1px solid #aaa;padding:8px;background:#eee;}
+.customs-dialog.party-registry-profiles .prp-profile-actions label {display:block;margin-bottom:4px;}
+.customs-dialog.party-registry-profiles .prp-profile-actions>div {display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.customs-dialog.party-registry-profiles .prp-profile-actions p {margin:8px 0 4px;font-size:12px;color:#555;line-height:1.35;}
+.customs-dialog.party-registry-profiles .prp-editor {display:flex;flex-direction:column;flex:1;min-width:0;min-height:350px;}
+.customs-dialog.party-registry-profiles .prp-name {display:flex;align-items:center;gap:8px;flex:none;margin:0 0 7px;}
+.customs-dialog.party-registry-profiles .prp-name>span {white-space:nowrap;}
+.customs-dialog.party-registry-profiles .prp-tabs {display:flex;flex-wrap:wrap;gap:1px;flex:none;margin-bottom:-1px;z-index:1;}
+.customs-dialog.party-registry-profiles .prp-tabs button {min-height:28px;padding:4px 9px;box-shadow:none;}
+.customs-dialog.party-registry-profiles .prp-tabs button[aria-selected=true] {background:#f5f5f5;border-bottom-color:#f5f5f5;}
+.customs-dialog.party-registry-profiles .prp-tab-panel {flex:1;min-height:0;padding:8px;background:#f5f5f5;border:1px solid #999;overflow:auto;}
+.customs-dialog.party-registry-profiles .prp-column-toolbar {display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:7px;}
+.customs-dialog.party-registry-profiles .prp-column-toolbar select {width:170px;max-width:100%;}
+.customs-dialog.party-registry-profiles .prp-column-table-wrap {max-height:410px;overflow:auto;border:1px solid #999;}
+.customs-dialog.party-registry-profiles table {width:100%;table-layout:fixed;border-collapse:collapse;font:inherit;color:#111;background:#fff;}
+.customs-dialog.party-registry-profiles th {padding:5px 6px;text-align:left;font-weight:normal;background:linear-gradient(#fff,#d0d0d0);border:1px solid #bbb;}
+.customs-dialog.party-registry-profiles td {height:28px;padding:2px 4px;border:1px solid #ddd;vertical-align:middle;}
+.customs-dialog.party-registry-profiles .prp-columns thead {position:sticky;top:0;z-index:1;}
+.customs-dialog.party-registry-profiles .prp-columns th:first-child {width:44%;}
+.customs-dialog.party-registry-profiles .prp-columns th:nth-child(2) {width:21%;}
+.customs-dialog.party-registry-profiles .prp-columns th:nth-child(3) {width:15%;}
+.customs-dialog.party-registry-profiles .prp-columns th:nth-child(4) {width:20%;}
+.customs-dialog.party-registry-profiles .prp-columns td:not(:first-child) {text-align:center;}
+.customs-dialog.party-registry-profiles .prp-columns tr.selected td {background:#b6d9f0;border-top-color:#326387;border-bottom-color:#326387;}
+.customs-dialog.party-registry-profiles button.prp-column-select {display:block;width:100%;min-height:21px;padding:0 3px;text-align:left;box-shadow:none;border:0;background:transparent;}
+.customs-dialog.party-registry-profiles .prp-columns .prp-width {min-height:22px;height:22px;max-width:70px;text-align:right;}
+.customs-dialog.party-registry-profiles .prp-auto,.customs-dialog.party-registry-profiles .prp-no-value {font-size:12px;color:#555;}
+.customs-dialog.party-registry-profiles .prp-help {margin:8px 0 1px;font-size:12px;line-height:1.4;color:#444;}
+.customs-dialog.party-registry-profiles .prp-filters {margin:8px 0;}
+.customs-dialog.party-registry-profiles .prp-filters th:first-child {width:28%;}
+.customs-dialog.party-registry-profiles .prp-filters th:nth-child(2) {width:25%;}
+.customs-dialog.party-registry-profiles .prp-filters th:last-child {width:38px;}
+.customs-dialog.party-registry-profiles .prp-filters td:last-child {text-align:center;}
+.customs-dialog.party-registry-profiles .prp-filters td:last-child button {min-height:23px;padding:1px 7px;}
+.customs-dialog.party-registry-profiles .prp-empty {margin:12px 3px;color:#666;}
+.customs-dialog.party-registry-profiles .prp-limit {margin-left:8px;color:#666;font-size:12px;}
+.customs-dialog.party-registry-profiles .prp-order-group {margin:4px 0 12px;padding:8px;border:1px solid #aaa;min-width:0;}
+.customs-dialog.party-registry-profiles .prp-order-group legend {padding:0 5px;font-weight:bold;}
+.customs-dialog.party-registry-profiles .prp-order-group table {margin-bottom:8px;}
+.customs-dialog.party-registry-profiles .prp-order-group th:last-child {width:100px;}
+.customs-dialog.party-registry-profiles .prp-row-actions {white-space:nowrap;}
+.customs-dialog.party-registry-profiles .prp-row-actions button {min-height:23px;margin-right:3px;padding:1px 6px;}
+.customs-dialog.party-registry-profiles>footer {display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none;margin:0;padding:8px 10px;border-top:1px solid #aaa;background:#eee;}
+.customs-dialog.party-registry-profiles>footer button {min-width:90px;}
+.customs-dialog.party-registry-profiles .prp-save-state {flex:1;color:#28522c;font-size:12px;}
+.customs-dialog.party-registry-profiles .prp-sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+@media(max-width:800px) {
+ .customs-dialog.party-registry-profiles .prp-sidebar {flex-basis:200px;}
+ .customs-dialog.party-registry-profiles .prp-tabs button {padding:4px 5px;}
+ .customs-dialog.party-registry-profiles .prp-column-toolbar select {width:145px;}
+}
+@media(max-width:610px) {
+ .customs-dialog.party-registry-profiles .prp-workspace {flex-direction:column;}
+ .customs-dialog.party-registry-profiles .prp-sidebar {flex-basis:auto;min-height:0;}
+ .customs-dialog.party-registry-profiles .prp-profile-list {min-height:55px;max-height:85px;}
+ .customs-dialog.party-registry-profiles .prp-profile-actions p {display:none;}
+ .customs-dialog.party-registry-profiles .prp-editor {min-height:340px;flex:none;}
+ .customs-dialog.party-registry-profiles .prp-column-table-wrap {max-height:300px;}
+ .customs-dialog.party-registry-profiles>footer {flex-wrap:wrap;gap:5px;}
+ .customs-dialog.party-registry-profiles .prp-save-state {flex-basis:100%;}
+}

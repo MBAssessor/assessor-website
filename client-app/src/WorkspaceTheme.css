@@ -1,0 +1,63 @@
+/* Shared light desktop palette. See docs/architecture/UI_DESIGN_STANDARD.md.
+   Native declaration geometry, semantic status badges and print layouts keep
+   their own structure; ordinary application controls use this one palette. */
+:root{
+ --wa-page:#e9ecee;--wa-surface:#fff;--wa-ink:#202a30;--wa-muted:#52616b;
+ --wa-line:#9aa8b1;--wa-button:#f4f4f4;--wa-selected:#afd5eb;--wa-focus:#256a92;
+}
+.assessor-desktop{--declaration-panel:var(--wa-surface);--declaration-text:var(--wa-ink);--declaration-muted:var(--wa-muted);color:var(--wa-ink);color-scheme:light;font-family:'Segoe UI',Arial,sans-serif;}
+.assessor-desktop .desktop-page{background:var(--wa-page);color:var(--wa-ink);}
+.assessor-desktop .desktop-title{color:#4b4b4b;}
+.assessor-desktop .desktop-chrome button:disabled{color:var(--wa-muted);}
+.assessor-desktop .desktop-work-panel :is(h1,h2,h3,h4){color:inherit;line-height:1.25;}
+.assessor-desktop .desktop-work-panel h1{font-size:22px;}
+.assessor-desktop .desktop-work-panel h2{font-size:19px;}
+.assessor-desktop .desktop-work-panel h3{font-size:16px;}
+.assessor-desktop .desktop-work-panel h4{font-size:14px;}
+.assessor-desktop .desktop-work-panel a{color:#153c55;}
+.assessor-desktop .desktop-work-panel a:hover{text-decoration:underline;}
+.assessor-desktop .desktop-work-panel button:not(:where(.customs-paper *,.em-workspace *,.archive-desktop *,.party-registry-view *,.declaration-workspace *)){
+ background:var(--wa-button);color:#192b36;border:1px solid var(--wa-line);
+ border-radius:2px;padding:5px 10px;font:13px 'Segoe UI',Arial,sans-serif;min-height:28px;
+}
+.assessor-desktop .desktop-work-panel button:not(:where(.customs-paper *,.em-workspace *)):hover:not(:disabled){background:#dfebf5;border-color:#658da3;}
+.assessor-desktop .desktop-work-panel button:not(:where(.customs-paper *,.em-workspace *)):is([aria-pressed=true],[aria-expanded=true]){background:#c5e0ee;border-color:#658da3;}
+.assessor-desktop .desktop-work-panel button:not(:where(.customs-paper *,.em-workspace *)):disabled{
+ background:#e2e8f0!important;color:#475569!important;border-color:#94a3b8!important;opacity:1!important;cursor:default;
+}
+.assessor-desktop .desktop-work-panel :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([type=hidden]),select,textarea):not(:where(.customs-paper *)){
+ background:var(--wa-surface);color:#17232d;border:1px solid #9eacb4;border-radius:0;
+ font-family:'Segoe UI',Arial,sans-serif;box-sizing:border-box;color-scheme:light;
+}
+.assessor-desktop .desktop-work-panel :is(input,select,textarea):not(:where(.customs-paper *)):disabled{
+ background:#edf1f3!important;color:#475569!important;opacity:1;
+}
+.assessor-desktop .desktop-work-panel :is(input,textarea)::placeholder{color:#52616b;opacity:1;}
+.assessor-desktop .desktop-work-panel :is(input[type=checkbox],input[type=radio]){accent-color:#315c82;}
+.assessor-desktop .desktop-work-panel :focus-visible{outline:2px solid var(--wa-focus);outline-offset:2px;}
+.assessor-desktop .desktop-work-panel :is(table,pre):not(:where(.customs-paper *,.em-workspace *,.declaration-workspace *)){
+ background:var(--wa-surface);color:var(--wa-ink);
+}
+.assessor-desktop .desktop-work-panel th:not(:where(.customs-paper *,.em-workspace *,.declaration-workspace *)),
+.assessor-desktop .desktop-work-panel .archive-grid th{
+ background:linear-gradient(#f5f7f8,#dce2e6);color:#26343c;border-color:#adb8bf;
+}
+.assessor-desktop .desktop-work-panel [role=alert]{color:#991b1b;}
+.assessor-desktop .desktop-work-panel [role=status]{color:#285c3a;}
+/* Preparation initially used a dark-page link palette. */
+.assessor-desktop .wa-document-preparation>div:first-child a{color:#153c55;}
+.assessor-desktop nav[aria-label="Dokumentų archyvai"] button{background:var(--wa-button)!important;color:#192b36!important;border-color:var(--wa-line)!important;border-radius:2px!important;}
+.assessor-desktop nav[aria-label="Dokumentų archyvai"] button[aria-pressed=true]{background:#c5e0ee!important;border-color:#658da3!important;}
+.login-screen.login-screen,.login-loading.login-loading{background:var(--wa-page);color:var(--wa-ink);color-scheme:light;font-family:'Segoe UI',Arial,sans-serif;}
+.login-screen .login-card{background:var(--wa-surface);color:var(--wa-ink);border:1px solid var(--wa-line);border-radius:2px;}
+.login-screen .login-card input{background:var(--wa-surface);color:#17232d;border-color:#9eacb4;border-radius:0;}
+.login-screen .login-card button{background:var(--wa-button);color:#192b36;border:1px solid var(--wa-line);border-radius:2px;}
+.login-screen .login-card button:disabled{background:#e2e8f0;color:#475569;opacity:1;}
+.login-screen .login-card :focus-visible{outline:2px solid var(--wa-focus);outline-offset:2px;}
+.login-screen .login-error{color:#991b1b;background:#fee2e2;border:1px solid #c98787;border-radius:2px;}
+@media print{.assessor-desktop{--wa-page:#fff;--wa-surface:#fff;--wa-ink:#111;}}
+
+/* One current draft: timer and diskette share the same durable save. */
+.assessor-desktop .working-copy-status{padding:7px 10px;margin:8px 0;border:1px solid var(--wa-line);background:#f2f5f7;color:var(--wa-ink);font:13px 'Segoe UI',Arial,sans-serif;}
+.assessor-desktop .working-copy-status p{margin:3px 0;}
+.assessor-desktop .working-copy-status [role=alert]{color:#991b1b!important;}

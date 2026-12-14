@@ -1,0 +1,731 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:st="http://lrmuitine.lt/mdas/cdmSTypes.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://lrmuitine.lt/mdas/IE515.xsd" targetNamespace="http://lrmuitine.lt/mdas/IE515.xsd" elementFormDefault="unqualified" attributeFormDefault="unqualified" version="3">
+	<xs:import namespace="http://lrmuitine.lt/mdas/cdmSTypes.xsd" schemaLocation="cdmSTypes.xsd"/>
+	<xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
+	<xs:element name="IE515" type="IE515CT"/>
+	<xs:complexType name="ActiveBorderTransportMeansCT">
+		<xs:sequence>
+			<xs:element name="typeOfIdentification" type="st:TransportMeansTypeOfIdentificationST">
+				<xs:annotation>
+					<xs:documentation source="list">468COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="identificationNumber" type="st:TransportMeansIdentificationNumberST"/>
+			<xs:element name="nationality" type="st:TransportMeansNationalityST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AdditionalInformationCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="code" type="st:AdditionalInformationCodeST">
+				<xs:annotation>
+					<xs:documentation source="list">6CMP</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="text" type="st:AdditionalInformationTextST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AdditionalProcedureCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="additionalProcedure" type="st:AdditionalProcedureCodeST">
+				<xs:annotation>
+					<xs:documentation source="list">8CMP</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AdditionalReferenceCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="referenceNumber" type="st:AdditionalReferenceReferenceNumberST" minOccurs="0"/>
+			<xs:element name="type" type="st:AdditionalReferenceTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">5CMP</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AdditionalSupplyChainActorCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="role" type="st:AdditionalSupplyChainActorRoleST">
+				<xs:annotation>
+					<xs:documentation source="list">410COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="identificationNumber" type="st:PersonIdentificationNumberST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AttachmentCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="content" type="st:AttachmentContentST"/>
+			<xs:element name="mimeType" type="st:AttachmentMIMETypeST"/>
+			<xs:element name="name" type="st:AttachmentNameST"/>
+			<xs:element name="description" type="st:AttachmentDescriptionST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AuthorisationCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="type" type="st:AuthorisationTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">486COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="referenceNumber" type="st:AuthorisationReferenceNumberST"/>
+			<xs:element name="holderOfAuthorisation" type="st:AuthorisationHolderOfAuthorisationST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AuthorisationDCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="type" type="st:AuthorisationTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">412COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="referenceNumber" type="st:AuthorisationReferenceNumberST"/>
+			<xs:element name="holderOfAuthorisation" type="st:AuthorisationHolderOfAuthorisationST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CarrierCT">
+		<xs:sequence>
+			<xs:element name="identificationNumber" type="st:PersonIdentificationNumberST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CommodityCodeCT">
+		<xs:sequence>
+			<xs:element name="harmonisedSystemSubheadingCode" type="st:CommodityCodeHarmonisedSystemSubheadingCodeST"/>
+			<xs:element name="combinedNomenclatureCode" type="st:CommodityCodeCombinedNomenclatureST"/>
+			<xs:element name="TARICAdditionalCode" type="CommodityCodeTARICAdditionalCodeCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="NationalAdditionalCode" type="CommodityCodeNationalAdditionalCodeCT" minOccurs="0" maxOccurs="99"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CommodityCodeNationalAdditionalCodeCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="nationalAdditionalCode" type="st:CommodityCodeNationalAdditionalCodeST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CommodityCodeTARICAdditionalCodeCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="taricAdditionalCode" type="st:CommodityCodeTARICAdditionalCodeST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ConsigneeAddressCT">
+		<xs:sequence>
+			<xs:element name="streetAndNumber" type="st:AddressStreetAndNumberST"/>
+			<xs:element name="postcode" type="st:AddressPostcodeST" minOccurs="0"/>
+			<xs:element name="city" type="st:AddressCityST"/>
+			<xs:element name="country" type="st:AddressCountryST">
+				<xs:annotation>
+					<xs:documentation source="list">505COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ConsigneeCT">
+		<xs:sequence>
+			<xs:element name="name" type="st:PersonNameST" minOccurs="0"/>
+			<xs:element name="identificationNumber" type="st:PersonIdentificationNumberST" minOccurs="0"/>
+			<xs:element name="Address" type="ConsigneeAddressCT" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ConsignorAddressCT">
+		<xs:sequence>
+			<xs:element name="streetAndNumber" type="st:AddressStreetAndNumberST"/>
+			<xs:element name="postcode" type="st:AddressPostcodeST" minOccurs="0"/>
+			<xs:element name="city" type="st:AddressCityST"/>
+			<xs:element name="country" type="st:AddressCountryST">
+				<xs:annotation>
+					<xs:documentation source="list">505COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ConsignorCT">
+		<xs:sequence>
+			<xs:element name="name" type="st:PersonNameST" minOccurs="0"/>
+			<xs:element name="identificationNumber" type="st:PersonIdentificationNumberST" minOccurs="0"/>
+			<xs:element name="Address" type="ConsignorAddressCT" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CountryOfRoutingOfConsignmentCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="country" type="st:CountryOfRoutingOfConsignmentCountryST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CustomsOfficeOfExitCT">
+		<xs:sequence>
+			<xs:element name="referenceNumber" type="st:CustomsOfficeOfExitReferenceNumberST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CustomsOfficeOfExportCT">
+		<xs:sequence>
+			<xs:element name="referenceNumber" type="st:CustomsOfficeOfExportReferenceNumberST">
+				<xs:annotation>
+					<xs:documentation source="list">COL</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CustomsOfficeOfPresentationCT">
+		<xs:sequence>
+			<xs:element name="referenceNumber" type="st:CustomsOfficeOfPresentationReferenceNumberST">
+				<xs:annotation>
+					<xs:documentation source="list">COL</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DangerousGoodsCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="unNumber" type="st:DangerousGoodsUNNumberST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DeclarantAddressCT">
+		<xs:sequence>
+			<xs:element name="streetAndNumber" type="st:AddressStreetAndNumberST"/>
+			<xs:element name="postcode" type="st:AddressPostcodeST" minOccurs="0"/>
+			<xs:element name="city" type="st:AddressCityST"/>
+			<xs:element name="country" type="st:AddressCountryST">
+				<xs:annotation>
+					<xs:documentation source="list">505COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DeclarantContactPersonCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST" default="1"/>
+			<xs:element name="name" type="st:ContactPersonNameST"/>
+			<xs:element name="phoneNumber" type="st:ContactPersonPhoneNumberST"/>
+			<xs:element name="eMailAddress" type="st:ContactPersonEmailAddressST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DeclarantCT">
+		<xs:sequence>
+			<xs:element name="name" type="st:PersonNameST" minOccurs="0"/>
+			<xs:element name="identificationNumber">
+				<xs:simpleType>
+					<xs:restriction base="st:PersonIdentificationNumberST"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Address" type="DeclarantAddressCT" minOccurs="0"/>
+			<xs:element name="ContactPerson" type="DeclarantContactPersonCT" minOccurs="0" maxOccurs="9"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DeclarationCT">
+		<xs:sequence>
+			<xs:element name="lrn" type="st:LRNST"/>
+			<xs:element name="declarationType" type="st:DeclarationTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">426COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="additionalDeclarationType" type="st:AdditionalDeclarationTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">17CMP</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="specificCircumstanceIndicator" type="st:SpecificCircumstanceIndicatorST" minOccurs="0"/>
+			<xs:element name="security" type="st:SecurityST" minOccurs="0"/>
+			<xs:element name="internalCurrencyUnit" type="st:InternalCurrencyUnitST" minOccurs="0"/>
+			<xs:element name="invoiceCurrency" type="st:InvoiceCurrencyST" minOccurs="0"/>
+			<xs:element name="totalAmountInvoiced" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="st:TotalAmountInvoicedST">
+						<xs:minInclusive value="0"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="exchangeRate" type="st:ExchangeRateST" minOccurs="0"/>
+			<xs:element name="dateAndTimeOfPresentationOfGoods" type="st:DateAndTimeOfPresentationOfGoodsST" minOccurs="0"/>
+			<xs:element name="DeferredPayments" type="DeferredPaymentCT" minOccurs="0" maxOccurs="9"/>
+			<xs:element name="Authorisation" type="AuthorisationDCT" minOccurs="0" maxOccurs="9"/>
+			<xs:element name="Exporter" type="ExporterCT"/>
+			<xs:element name="Declarant" type="DeclarantCT"/>
+			<xs:element name="Representative" type="RepresentativeCT" minOccurs="0"/>
+			<xs:element name="CustomsOfficeOfExit" type="CustomsOfficeOfExitCT"/>
+			<xs:element name="CustomsOfficeOfExport" type="CustomsOfficeOfExportCT"/>
+			<xs:element name="CustomsOfficeOfPresentation" type="CustomsOfficeOfPresentationCT"/>
+			<xs:element name="SupervisingCustomsOffice" type="SupervisingCustomsOfficeCT" minOccurs="0"/>
+			<xs:element name="GoodsShipment" type="GoodsShipmentCT"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DeferredPaymentCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="deferredPayment" type="st:DeferredPaymentST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DeliveryTermsCT">
+		<xs:sequence>
+			<xs:element name="incotermCode" type="st:DeliveryTermsIncotermCodeST"/>
+			<xs:element name="unLocode" type="st:DeliveryTermsUNLocodeST" minOccurs="0"/>
+			<xs:element name="country" type="st:DeliveryTermsCountryST" minOccurs="0"/>
+			<xs:element name="location" type="st:DeliveryTermsLocationST" minOccurs="0"/>
+			<xs:element name="text" type="st:DeliveryTermsTextST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DepartureTransportMeansCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="typeOfIdentification" type="st:TransportMeansTypeOfIdentificationST" minOccurs="0"/>
+			<xs:element name="identificationNumber" type="st:TransportMeansIdentificationNumberST"/>
+			<xs:element name="nationality" type="st:TransportMeansNationalityST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DutiesAndTaxesCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST" default="1"/>
+			<xs:element name="taxType" type="st:DutiesAndTaxesTaxTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">9CMP</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="methodOfPayment" type="st:DutiesAndTaxesMethodOfPaymentST" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation source="list">439COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="payableTaxAmount" type="st:DutiesAndTaxesPayableTaxAmountST"/>
+			<xs:element name="TaxBase" type="DutiesAndTaxesTaxBaseCT" maxOccurs="99"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DutiesAndTaxesTaxBaseCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="taxRate" type="st:DutiesAndTaxesTaxBaseTaxRateST"/>
+			<xs:element name="measurementUnitAndQualifier" type="st:DutiesAndTaxesTaxBaseMeasurementUnitAndQualifierST" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation source="list">24CMP</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="quantity" type="st:DutiesAndTaxesTaxBaseQuantityST" minOccurs="0"/>
+			<xs:element name="amount" type="st:DutiesAndTaxesTaxBaseAmountST" minOccurs="0"/>
+			<xs:element name="taxAmount" type="st:DutiesAndTaxesTaxBaseTaxAmountST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ExporterAddressCT">
+		<xs:sequence>
+			<xs:element name="streetAndNumber" type="st:AddressStreetAndNumberST"/>
+			<xs:element name="postcode" type="st:AddressPostcodeST" minOccurs="0"/>
+			<xs:element name="city" type="st:AddressCityST"/>
+			<xs:element name="country" type="st:AddressCountryST">
+				<xs:annotation>
+					<xs:documentation source="list">505COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ExporterCT">
+		<xs:sequence>
+			<xs:element name="name" type="st:PersonNameST" minOccurs="0"/>
+			<xs:element name="identificationNumber" type="st:PersonIdentificationNumberST"/>
+			<xs:element name="Address" type="ExporterAddressCT" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GoodsReferenceCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="goodsItemNumber" type="st:GoodsItemNumberST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GoodsShipmentCT">
+		<xs:sequence>
+			<xs:element name="dateOfAcceptance" type="st:DateOfAcceptanceST" minOccurs="0"/>
+			<xs:element name="countryOfDestination" type="st:CountryOfDestinationST" minOccurs="0"/>
+			<xs:element name="countryOfExport" type="st:CountryOfExportST" minOccurs="0"/>
+			<xs:element name="natureOfTransaction" type="st:NatureOfTransactionST" minOccurs="0"/>
+			<xs:element name="PreviousDocument" type="PreviousDocumentGSCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="AdditionalInformation" type="AdditionalInformationCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="SupportingDocument" type="SupportingDocumentGSCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="AdditionalReference" type="AdditionalReferenceCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="Warehouse" type="WarehouseCT" minOccurs="0"/>
+			<xs:element name="AdditionalSupplyChainActor" type="AdditionalSupplyChainActorCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="DeliveryTerms" type="DeliveryTermsCT" minOccurs="0"/>
+			<xs:element name="Consignment" type="MasterConsignmentOfGoodsShipmentCT"/>
+			<xs:element name="GoodsItem" type="GovernmentAgencyGoodsItemCT" maxOccurs="999"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GovernmentAgencyGoodsItemCT">
+		<xs:sequence>
+			<xs:element name="goodsItemNumber" type="st:GoodsItemNumberST"/>
+			<xs:element name="referenceNumberUCR" type="st:ReferenceNumberUCRST" minOccurs="0"/>
+			<xs:element name="totalDutiesAndTaxesAmount" type="st:TotalDutiesAndTaxesAmountST" minOccurs="0"/>
+			<xs:element name="dateOfAcceptance" type="st:DateOfAcceptanceST" minOccurs="0"/>
+			<xs:element name="countryOfDestination" type="st:CountryOfDestinationST" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation source="list">419COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="countryOfExport" type="st:CountryOfExportST" minOccurs="0"/>
+			<xs:element name="countryOfOrigin" type="st:CountryOfOriginST" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation source="list">419COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="regionOfDispatch" type="st:RegionOfDispatchST" minOccurs="0"/>
+			<xs:element name="netMass" type="st:NetMassST"/>
+			<xs:element name="supplementaryUnits" type="st:SupplementaryUnitsST" minOccurs="0"/>
+			<xs:element name="grossMass" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="st:GrossMassST">
+						<xs:minInclusive value="0"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="descriptionOfGoods" type="st:DescriptionOfGoodsST"/>
+			<xs:element name="cusCode" type="st:CUSCodeST" minOccurs="0"/>
+			<xs:element name="natureOfTransaction" type="st:NatureOfTransactionST" minOccurs="0"/>
+			<xs:element name="statisticalValue" type="st:StatisticalValueST" minOccurs="0"/>
+			<xs:element name="Procedure" type="ProcedureCT"/>
+			<xs:element name="AdditionalProcedure" type="AdditionalProcedureCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="PreviousDocument" type="PreviousDocumentCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="AdditionalInformation" type="AdditionalInformationCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="SupportingDocument" type="SupportingDocumentCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="AdditionalReference" type="AdditionalReferenceCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="TransportDocument" type="TransportDocumentCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="Authorisation" type="AuthorisationCT" minOccurs="0" maxOccurs="9"/>
+			<xs:element name="Consignor" type="ConsignorCT" minOccurs="0"/>
+			<xs:element name="Consignee" type="ConsigneeCT" minOccurs="0"/>
+			<xs:element name="AdditionalSupplyChainActor" type="AdditionalSupplyChainActorCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="TransportCharges" type="TransportChargesCT" minOccurs="0"/>
+			<xs:element name="DutiesAndTaxes" type="DutiesAndTaxesCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="Packaging" type="PackagingCT" maxOccurs="99"/>
+			<xs:element name="DangerousGoods" type="DangerousGoodsCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="CommodityCode" type="CommodityCodeCT"/>
+			<xs:element name="Vehicle" type="VehicleCT" minOccurs="0"/>
+			<xs:element name="Gun" type="GunCT" minOccurs="0" maxOccurs="99"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GunCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="category" type="st:GunCategoryST"/>
+			<xs:element name="type" type="st:GunTypeST"/>
+			<xs:element name="model" type="st:GunModelST"/>
+			<xs:element name="calibre" type="st:GunCalibreST"/>
+			<xs:element name="description" type="st:GunDescriptionST" minOccurs="0"/>
+			<xs:element name="SerialNumber" type="GunSerialNumberCT" maxOccurs="999"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GunSerialNumberCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="number" type="st:GunSerialNumberNumberST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IE515CT">
+		<xs:sequence>
+			<xs:element name="messageSender">
+				<xs:simpleType>
+					<xs:restriction base="st:MessageMessageSenderST">
+						<xs:enumeration value="/IE515/Declaration/Declarant/identificationNumber"/>
+						<xs:enumeration value="/IE515/Declaration/Representative/identificationNumber"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="preparationDateAndTime" type="st:MessagePreparationDateAndTimeST"/>
+			<xs:element name="messageIdentification" type="st:MessageMessageIdentificationST"/>
+			<xs:element name="Declaration" type="DeclarationCT"/>
+			<xs:element name="Attachment" type="AttachmentCT" minOccurs="0" maxOccurs="9"/>
+			<xs:element ref="ds:Signature" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LocationOfGoodsAddressCT">
+		<xs:sequence>
+			<xs:element name="streetAndNumber" type="st:AddressStreetAndNumberST"/>
+			<xs:element name="postcode" type="st:AddressPostcodeST" minOccurs="0"/>
+			<xs:element name="city" type="st:AddressCityST"/>
+			<xs:element name="country" type="st:AddressCountryST">
+				<xs:annotation>
+					<xs:documentation source="list">514COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LocationOfGoodsContactPersonCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST" default="1"/>
+			<xs:element name="name" type="st:ContactPersonNameST"/>
+			<xs:element name="phoneNumber" type="st:ContactPersonPhoneNumberST"/>
+			<xs:element name="eMailAddress" type="st:ContactPersonEmailAddressST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LocationOfGoodsCT">
+		<xs:sequence>
+			<xs:element name="typeOfLocation" type="st:LocationOfGoodsTypeOfLocationST">
+				<xs:annotation>
+					<xs:documentation source="list">469COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="qualifierOfIdentification" type="st:LocationOfGoodsQualifierOfIdentificationST">
+				<xs:annotation>
+					<xs:documentation source="list">447COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="unLocode" type="st:LocationOfGoodsUnLocodeST" minOccurs="0"/>
+			<xs:element name="authorisationNumber" type="st:LocationOfGoodsAuthorisationNumberST" minOccurs="0"/>
+			<xs:element name="additionalIdentifier" type="st:LocationOfGoodsAdditionalIdentifier8ST" minOccurs="0"/>
+			<xs:element name="CustomsOffice" type="LocationOfGoodsCustomsOfficeCT" minOccurs="0"/>
+			<xs:element name="GNSS" type="LocationOfGoodsGNSSCT" minOccurs="0"/>
+			<xs:element name="EconomicOperator" type="LocationOfGoodsEconomicOperatorCT" minOccurs="0"/>
+			<xs:element name="Address" type="LocationOfGoodsAddressCT" minOccurs="0"/>
+			<xs:element name="PostcodeAddress" type="LocationOfGoodsPostcodeAddressCT" minOccurs="0"/>
+			<xs:element name="ContactPerson" type="LocationOfGoodsContactPersonCT" minOccurs="0" maxOccurs="9"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LocationOfGoodsCustomsOfficeCT">
+		<xs:sequence>
+			<xs:element name="referenceNumber" type="st:LocationOfGoodsCustomsOfficeReferenceNumberST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LocationOfGoodsEconomicOperatorAddressCT">
+		<xs:sequence>
+			<xs:element name="streetAndNumber" type="st:AddressStreetAndNumberST"/>
+			<xs:element name="postcode" type="st:AddressPostcodeST"/>
+			<xs:element name="city" type="st:AddressCityST"/>
+			<xs:element name="country" type="st:AddressCountryST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LocationOfGoodsEconomicOperatorCT">
+		<xs:sequence>
+			<xs:element name="identificationNumber" type="st:LocationOfGoodsEconomicOperatorIdentificationNumberST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LocationOfGoodsGNSSCT">
+		<xs:sequence>
+			<xs:element name="latitude" type="st:LocationOfGoodsGNSSLatitudeST"/>
+			<xs:element name="longitude" type="st:LocationOfGoodsGNSSLongitudeST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LocationOfGoodsPostcodeAddressCT">
+		<xs:sequence>
+			<xs:element name="postcode" type="st:LocationOfGoodsPostcodeAddressPostcodeST"/>
+			<xs:element name="houseNumber" type="st:LocationOfGoodsPostcodeAddressHouseNumberST" minOccurs="0"/>
+			<xs:element name="country" type="st:LocationOfGoodsPostcodeAddressCountryST">
+				<xs:annotation>
+					<xs:documentation source="list">512COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MasterConsignmentOfGoodsShipmentCT">
+		<xs:sequence>
+			<xs:element name="referenceNumberUCR" type="st:ReferenceNumberUCRST" minOccurs="0"/>
+			<xs:element name="grossMass" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="st:GrossMassST">
+						<xs:minExclusive value="0"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="containerIndicator" type="st:ContainerIndicatorST" minOccurs="0"/>
+			<xs:element name="modeOfTransportAtBorder" type="st:ModeOfTransportAtBorderST" minOccurs="0"/>
+			<xs:element name="inlandModeOfTransport" type="st:InlandModeOfTransportST" minOccurs="0"/>
+			<xs:element name="TransportDocument" type="TransportDocumentCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="Consignor" type="ConsignorCT" minOccurs="0"/>
+			<xs:element name="Consignee" type="ConsigneeCT" minOccurs="0"/>
+			<xs:element name="Carrier" type="CarrierCT" minOccurs="0"/>
+			<xs:element name="TransportCharges" type="TransportChargesCT" minOccurs="0"/>
+			<xs:element name="CountryOfRoutingOfConsignment" type="CountryOfRoutingOfConsignmentCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="LocationOfGoods" type="LocationOfGoodsCT" minOccurs="0"/>
+			<xs:element name="DepartureTransportMeans" type="DepartureTransportMeansCT" minOccurs="0" maxOccurs="999"/>
+			<xs:element name="TransportEquipment" type="TransportEquipmentCT" minOccurs="0" maxOccurs="9999"/>
+			<xs:element name="ActiveBorderTransportMeans" type="ActiveBorderTransportMeansCT" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PackagingCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST" default="1"/>
+			<xs:element name="typeOfPackages" type="st:PackagingTypeOfPackagesST">
+				<xs:annotation>
+					<xs:documentation source="list">437COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="numberOfPackages" type="st:PackagingNumberOfPackagesST" minOccurs="0"/>
+			<xs:element name="shippingMarks" type="st:PackagingShippingMarksST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PreviousDocumentCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="referenceNumber" type="st:PreviousDocumentReferenceNumberST"/>
+			<xs:element name="type" type="st:PreviousDocumentTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">444COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="typeOfPackages" type="st:PreviousDocumentTypeOfPackagesST" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation source="list">437COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="numberOfPackages" type="st:PreviousDocumentNumberOfPackagesST" minOccurs="0"/>
+			<xs:element name="measurementUnitAndQualifier" type="st:PreviousDocumentMeasurementUnitAndQualifierST" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation source="list">473COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="quantity" type="st:PreviousDocumentQuantityST" minOccurs="0"/>
+			<xs:element name="goodsItemIdentifier" type="st:PreviousDocumentGoodsItemIdentifierST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PreviousDocumentGSCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="referenceNumber" type="st:PreviousDocumentReferenceNumberST"/>
+			<xs:element name="type" type="st:PreviousDocumentTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">444COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ProcedureCT">
+		<xs:sequence>
+			<xs:element name="requestedProcedure" type="st:ProcedureRequestedProcedureST">
+				<xs:annotation>
+					<xs:documentation source="list">446COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="previousProcedure" type="st:ProcedurePreviousProcedureST">
+				<xs:annotation>
+					<xs:documentation source="list">445COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RepresentativeContactPersonCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST" default="1"/>
+			<xs:element name="name" type="st:ContactPersonNameST"/>
+			<xs:element name="phoneNumber" type="st:ContactPersonPhoneNumberST"/>
+			<xs:element name="eMailAddress" type="st:ContactPersonEmailAddressST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RepresentativeCT">
+		<xs:sequence>
+			<xs:element name="identificationNumber" type="st:PersonIdentificationNumberST"/>
+			<xs:element name="status" type="st:RepresentativeStatusST">
+				<xs:annotation>
+					<xs:documentation source="list">450COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ContactPerson" type="RepresentativeContactPersonCT" minOccurs="0" maxOccurs="9"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SealCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="identifier" type="st:SealIdentifierST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SupervisingCustomsOfficeCT">
+		<xs:sequence>
+			<xs:element name="referenceNumber" type="st:SupervisingCustomsOfficeReferenceNumberST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SupportingDocumentCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="referenceNumber" type="st:SupportingDocumentReferenceNumberST"/>
+			<xs:element name="type" type="st:SupportingDocumentTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">3CMP</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="issuingAuthorityName" type="st:SupportingDocumentIssuingAuthorityNameST" minOccurs="0"/>
+			<xs:element name="measurementUnitAndQualifier" type="st:SupportingDocumentMeasurementUnitAndQualifierST" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation source="list">473COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="quantity" type="st:SupportingDocumentQuantityST" minOccurs="0"/>
+			<xs:element name="dateOfValidity" type="st:SupportingDocumentDateOfValidityST" minOccurs="0"/>
+			<xs:element name="currency" type="st:SupportingDocumentCurrencyST" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation source="list">422COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="amount" type="st:SupportingDocumentAmountST" minOccurs="0"/>
+			<xs:element name="documentLineItemNumber" type="st:SupportingDocumentDocumentLineItemNumberST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SupportingDocumentGSCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="referenceNumber" type="st:SupportingDocumentReferenceNumberST"/>
+			<xs:element name="type" type="st:SupportingDocumentTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">3CMP</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="issuingAuthorityName" type="st:SupportingDocumentIssuingAuthorityNameST" minOccurs="0"/>
+			<xs:element name="documentLineItemNumber" type="st:SupportingDocumentDocumentLineItemNumberST" minOccurs="0"/>
+			<xs:element name="dateOfValidity" type="st:SupportingDocumentDateOfValidityST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TransportChargesCT">
+		<xs:sequence>
+			<xs:element name="methodOfPayment" type="st:TransportChargesMethodOfPaymentST"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TransportDocumentCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST" default="1"/>
+			<xs:element name="referenceNumber" type="st:TransportDocumentReferenceNumberST"/>
+			<xs:element name="type" type="st:TransportDocumentTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">4CMP</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TransportEquipmentCT">
+		<xs:sequence>
+			<xs:element name="sequenceNumber" type="st:SequenceNumberST"/>
+			<xs:element name="containerIdentificationNumber" type="st:TransportEquipmentContainerIdentificationNumberST" minOccurs="0"/>
+			<xs:element name="numberOfSeals" type="st:SealNumberOfSealsST"/>
+			<xs:element name="Seal" type="SealCT" minOccurs="0" maxOccurs="99"/>
+			<xs:element name="GoodsReference" type="GoodsReferenceCT" minOccurs="0" maxOccurs="999"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="VehicleCT">
+		<xs:sequence>
+			<xs:element name="brand">
+				<xs:simpleType>
+					<xs:restriction base="st:VehicleBrandST">
+						<xs:length value="3"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="model" type="st:VehicleModelST"/>
+			<xs:element name="colour" type="st:VehicleColourST"/>
+			<xs:element name="yearOfProduction" type="st:VehicleYearOfProductionST"/>
+			<xs:element name="vinNumber" type="st:VehicleVINNumberST"/>
+			<xs:element name="engineNumber" type="st:VehicleEngineNumberST" minOccurs="0"/>
+			<xs:element name="powerOfEngine" type="st:VehiclePowerOfEngineST" minOccurs="0"/>
+			<xs:element name="capacityOfEngine" type="st:VehicleCapacityOfEngineST" minOccurs="0"/>
+			<xs:element name="typeOfFuel" type="st:VehicleTypeOfFuelST"/>
+			<xs:element name="description" type="st:VehicleDescriptionST" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WarehouseCT">
+		<xs:sequence>
+			<xs:element name="type" type="st:WarehouseTypeST">
+				<xs:annotation>
+					<xs:documentation source="list">475COM</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="identifier" type="st:WarehouseIdentifierST"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

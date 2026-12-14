@@ -1,0 +1,13 @@
+.customs-dialog.goods-reference-picker{box-sizing:border-box;width:700px;max-width:calc(100vw - 24px);max-height:80vh;overflow:auto;padding:16px;border:1px solid #9aa8b1;border-radius:2px;background:#e9ecee;color:#202a30;color-scheme:light;font:13px 'Segoe UI',Arial,sans-serif;}
+.goods-reference-picker header{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.goods-reference-picker h3{font-size:17px;line-height:1.25;margin:0 0 10px;}
+.goods-reference-picker input{box-sizing:border-box;max-width:100%;padding:5px 7px;border:1px solid #9aa8b1;border-radius:0;background:#fff;color:#17232d;}
+.goods-reference-picker table{width:100%;height:auto;border-collapse:collapse;background:#fff;color:#202a30;margin:12px 0;}
+.goods-reference-picker :is(th,td){height:auto;padding:5px 8px;text-align:left;vertical-align:top;border:1px solid #adb8bf;overflow-wrap:anywhere;}
+.goods-reference-picker th{background:#dce2e6;color:#26343c;}
+.goods-reference-picker button{padding:5px 10px;min-height:28px;border:1px solid #9aa8b1;border-radius:2px;background:#f4f4f4;color:#192b36;font:inherit;cursor:pointer;}
+.goods-reference-picker button:hover:not(:disabled){background:#dfebf5;}
+.goods-reference-picker button:disabled{background:#e2e8f0;color:#475569;opacity:1;cursor:default;}
+.goods-reference-picker :focus-visible{outline:2px solid #256a92;outline-offset:2px;}
+.goods-reference-picker [role=alert]{color:#991b1b;}
+.goods-reference-picker footer{margin-top:12px;}

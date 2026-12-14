@@ -1,0 +1,35 @@
+.registry-card-row>.party-card-code-choice{flex:1;width:0}
+.party-card-code-choice{display:inline-flex;align-items:center;min-width:0;width:100%;height:24px}
+.party-card-code-choice>input{flex:1;width:0;min-width:0;height:100%;box-sizing:border-box}
+.party-card-code-choice>.party-card-choice-trigger{flex:none;width:20px;min-width:20px;min-height:0;height:100%;padding:0;border:0;background:none;color:#ef7777;font:22px/22px Arial,sans-serif}
+.registry-card .party-card-code-choice>input{flex:1;width:0;min-width:0;height:24px}
+.registry-card .party-card-code-choice>.party-card-choice-trigger{flex:none;width:20px;min-width:20px;min-height:24px;height:24px;padding:0;border:0;background:none;color:#ef7777;font:22px/22px Arial,sans-serif}
+.registry-card .party-card-code-choice>.party-card-choice-trigger:disabled{color:#999}
+.registry-card .registry-address{grid-template-columns:54px 90px 1fr}
+.registry-card .party-representative-header>.registry-card-row{margin-bottom:10px}
+.registry-card .party-representative-header>.registry-card-row>input{max-width:455px}
+.registry-card .party-representative-certificate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:16px}
+.registry-card .party-representative-certificate .registry-card-row:last-child>input{flex:none;width:42px}
+.registry-card .party-representative-extra{font-size:13px;margin:12px 0}
+.registry-card .party-company-link{font-size:13px;margin:0 0 10px}
+.registry-card .party-company-link>summary{cursor:pointer;margin-bottom:6px}
+.customs-dialog.party-card-choice-dialog{width:570px;max-width:calc(100vw - 28px);box-sizing:border-box;padding:12px;background:#f0f0f0;color:#111;font:14px Arial,sans-serif;border:1px solid #aaa;border-radius:6px}
+.party-card-choice-dialog .party-card-choice-search{display:grid;gap:5px;margin-bottom:10px}
+.party-card-choice-dialog input{box-sizing:border-box;width:100%;background:white;color:#111;border:1px solid #999;padding:3px;font:14px Arial,sans-serif}
+.party-card-choice-grid{max-height:48vh;overflow:auto;background:white;border:1px solid #aaa}
+.party-card-choice-grid table{width:100%;border-collapse:collapse}
+.party-card-choice-grid th,.party-card-choice-grid td{padding:4px 6px;text-align:left;border:1px solid #ccc}
+.party-card-choice-grid th{background:#ddd;position:sticky;top:0}
+.party-card-choice-grid tr[aria-selected=true]{background:#b5d8ee}
+.party-card-choice-dialog button{border:1px solid #999;border-radius:0;color:#111;background:linear-gradient(#fff,#e6e6e6);padding:3px 8px;font:14px Arial,sans-serif}
+.party-card-choice-pages{display:flex;justify-content:space-between;margin-top:8px}
+.party-card-choice-note{font-size:12px;color:#444}
+/* The paper sheet intentionally has broad native input/button rules. These
+   more specific rules keep a code plus 13px arrow inside its 19–21px slot,
+   including the compact address's 35px country control. */
+.customs-paper .ex-native-sheet .ex-native-control .party-card-code-choice{display:flex;align-items:stretch;width:100%;height:100%;max-height:100%;min-width:0;box-sizing:border-box;vertical-align:top}
+.customs-paper .ex-native-sheet .ex-native-control .party-card-code-choice>input{flex:1 1 0;width:0;min-width:0;height:100%;min-height:0;max-height:100%;box-sizing:border-box;padding:0 1px;margin:0;border:0;border-radius:0;background:#ebebeb;color:#111;font:14px/17px Arial,sans-serif}
+.customs-paper .ex-native-sheet .ex-native-control .party-card-code-choice>input:focus{background:#c8c8c8}
+.customs-paper .ex-native-sheet .ex-native-control .party-card-code-choice>.party-card-choice-trigger{flex:0 0 13px;width:13px;min-width:13px;max-width:13px;height:100%;min-height:0;max-height:100%;box-sizing:border-box;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:#d88484;font:19px/19px Arial,sans-serif}
+.customs-paper .ex-native-sheet .ex-native-control .party-card-code-choice>.party-card-choice-trigger:disabled{color:#999;opacity:1}
+@media(max-width:750px){.registry-card .party-representative-certificate{grid-template-columns:1fr}.registry-card .registry-address{grid-template-columns:54px 80px 1fr}}

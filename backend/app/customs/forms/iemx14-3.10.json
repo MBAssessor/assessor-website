@@ -1,0 +1,286 @@
+{
+  "id": "iemx14-3.10",
+  "record_type": "EX",
+  "message": "IEMX14",
+  "label": "EXPORT MANIFEST INVALIDATION REQUEST",
+  "description": "The message is a request invalidation of the export manifest. It is sent by Exit Carrier to Actual Customs Office of\nExit.",
+  "mode": "related_message",
+  "direction": "outgoing",
+  "version": "3.10",
+  "volume": "III",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IEMX14.xsd": "7996ea89e3dc3271379deef4b66208bec474df33d984631aa4508c88371b1404",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IEMX14",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "IEMX14.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "255",
+          "enumeration": [
+            "/IEMX14/Declaration/ExitCarrier/identificationNumber"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IEMX14.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IEMX14.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IEMX14.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "mrx",
+            "label": "mrx",
+            "path": "IEMX14.Declaration.mrx",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 404,
+            "de": null,
+            "description": "Export Manifest Number (MRX)                                                                                                   R588LT",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "length": "18",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "Invalidation",
+            "label": "Invalidation",
+            "path": "IEMX14.Declaration.Invalidation",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 404,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "invalidationRequestDateAndTime",
+                "label": "invalidationRequestDateAndTime",
+                "path": "IEMX14.Declaration.Invalidation.invalidationRequestDateAndTime",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 404,
+                "de": null,
+                "description": "Date and time of request",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "dateTime"
+                },
+                "children": []
+              },
+              {
+                "tag": "invalidationReason",
+                "label": "invalidationReason",
+                "path": "IEMX14.Declaration.Invalidation.invalidationReason",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 404,
+                "de": null,
+                "description": "Reason                                                                                                                         R596LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "514",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "ExitCarrier",
+            "label": "ExitCarrier",
+            "path": "IEMX14.Declaration.ExitCarrier",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IEMX14.Declaration.ExitCarrier.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R985LT"
+                ],
+                "source_page": 405,
+                "de": null,
+                "description": "Identification number                                                                                                             R636LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfExitActual",
+            "label": "CustomsOfficeOfExitActual",
+            "path": "IEMX14.Declaration.CustomsOfficeOfExitActual",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IEMX14.Declaration.CustomsOfficeOfExitActual.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R985LT"
+                ],
+                "source_page": 405,
+                "de": "17 01 001 000",
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IEMX14.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R985LT": "Declaration.mrx must point to existing and not finalised export manifest\nManifest cannot wait for acceptance/rejection of previous amendment or invalidation request, if any.\nThe following message data must be exactly the same as in pointed manifest:\n- messageSender,\n- Declaration.mrx\n- Declaration.ExitCarrier.identificationNumber,\n- Declaration.CustomsOfficeOfExitActual.referenceNumber.\nMRX must point to existing and not finalised manifest.\nManifest cannot be invalidated when previous amendment still waits for acceptance/rejection.\nManifest cannot be invalidated when previous invalidation request still waits for acceptance/rejection.\nThe following message data must be exactly the same as in pointed manifest:\n- message sender,\n- MRX,\n- identification number of exit carrier,\n- reference number of actual exit customs office."
+  },
+  "deferred_rules": [
+    "R745LT",
+    "R771LT",
+    "R906LT",
+    "R0972LT",
+    "R972LT",
+    "R1028LT"
+  ],
+  "deferred_until": "2026-10-01T02:59:59 Europe/Vilnius",
+  "direction_source": "iMDAS volume message introduction"
+}

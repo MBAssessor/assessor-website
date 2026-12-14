@@ -1,0 +1,722 @@
+{
+  "id": "ie525b-3.10",
+  "record_type": "EX",
+  "message": "IE525B",
+  "label": "RELEASE FOR STORING",
+  "description": "The message notifies about releasing of goods for storing before exit from EU. It is sent by Actual Customs Office of\nExit to Exit Carrier. It contains detailed information about goods, which are useful during preparation of export\nmanifest (IEMX47).",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "3.10",
+  "volume": "III",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IE525B.xsd": "2ff0780c5f0074964a89b6004898276a83b4e3b80d0ef32b5d61b41c1f17ad8c",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IE525B",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IE525B.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IE525B.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IE525B.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 166,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IE525B.Declaration.mrn",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R588LT"
+            ],
+            "source_page": 166,
+            "de": null,
+            "description": "MRN",
+            "status": "R",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ],
+              "length": "18"
+            },
+            "children": []
+          },
+          {
+            "tag": "ExitCarrier",
+            "label": "ExitCarrier",
+            "path": "IE525B.Declaration.ExitCarrier",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE525B.Declaration.ExitCarrier.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 166,
+                "de": null,
+                "description": "Identification number                                                                                                        R636LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfExitActual",
+            "label": "CustomsOfficeOfExitActual",
+            "path": "IE525B.Declaration.CustomsOfficeOfExitActual",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE525B.Declaration.CustomsOfficeOfExitActual.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 166,
+                "de": "17 01 001 000",
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "codelist": "518COM",
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "GoodsShipment",
+            "label": "Prekių siunta",
+            "path": "IE525B.Declaration.GoodsShipment",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "GoodsItem",
+                "label": "Prekė",
+                "path": "IE525B.Declaration.GoodsShipment.GoodsItem",
+                "min": 1,
+                "max": 999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "R",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "goodsItemNumber",
+                    "label": "Prekės eilės numeris",
+                    "path": "IE525B.Declaration.GoodsShipment.GoodsItem.goodsItemNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R637LT"
+                    ],
+                    "source_page": 167,
+                    "de": "11 03 000 000",
+                    "description": "Goods item number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "netMass",
+                    "label": "Neto svoris",
+                    "path": "IE525B.Declaration.GoodsShipment.GoodsItem.netMass",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R581LT"
+                    ],
+                    "source_page": 167,
+                    "de": "18 01 000 000",
+                    "description": "Net mass",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "6",
+                      "minExclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "grossMass",
+                    "label": "Bruto svoris",
+                    "path": "IE525B.Declaration.GoodsShipment.GoodsItem.grossMass",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R582LT"
+                    ],
+                    "source_page": 167,
+                    "de": "18 04 000 000",
+                    "description": "Gross mass",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "6",
+                      "minInclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "descriptionOfGoods",
+                    "label": "Prekės aprašymas",
+                    "path": "IE525B.Declaration.GoodsShipment.GoodsItem.descriptionOfGoods",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 167,
+                    "de": "18 05 000 000",
+                    "description": "Description of goods",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "512",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "Packaging",
+                    "label": "Pakuotė",
+                    "path": "IE525B.Declaration.GoodsShipment.GoodsItem.Packaging",
+                    "min": 1,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": 167,
+                    "de": null,
+                    "description": "",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IE525B.Declaration.GoodsShipment.GoodsItem.Packaging.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 167,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "typeOfPackages",
+                        "label": "Pakuotės rūšis",
+                        "path": "IE525B.Declaration.GoodsShipment.GoodsItem.Packaging.typeOfPackages",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R1039LT"
+                        ],
+                        "source_page": 167,
+                        "de": "18 06 003 000",
+                        "description": "Type of packages",
+                        "status": "R",
+                        "system": false,
+                        "codelist": "437COM",
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "numberOfPackages",
+                        "label": "Pakuočių skaičius",
+                        "path": "IE525B.Declaration.GoodsShipment.GoodsItem.Packaging.numberOfPackages",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R582LT"
+                        ],
+                        "source_page": 167,
+                        "de": "18 06 004 000",
+                        "description": "Number of packages",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "8",
+                          "minInclusive": "0"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "shippingMarks",
+                        "label": "Ženklai ir numeriai",
+                        "path": "IE525B.Declaration.GoodsShipment.GoodsItem.Packaging.shippingMarks",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 167,
+                        "de": "18 06 054 000",
+                        "description": "Shipping marks",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "512"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "CommodityCode",
+                    "label": "Prekės kodas",
+                    "path": "IE525B.Declaration.GoodsShipment.GoodsItem.CommodityCode",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "harmonisedSystemSubheadingCode",
+                        "label": "harmonisedSystemSubheadingCode",
+                        "path": "IE525B.Declaration.GoodsShipment.GoodsItem.CommodityCode.harmonisedSystemSubheadingCode",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 167,
+                        "de": "18 09 056 000",
+                        "description": "Harmonized System sub-heading code",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "6"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "combinedNomenclatureCode",
+                        "label": "KN kodas",
+                        "path": "IE525B.Declaration.GoodsShipment.GoodsItem.CommodityCode.combinedNomenclatureCode",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 168,
+                        "de": "18 09 057 000",
+                        "description": "Combined nomenclature code",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Consignment",
+            "label": "Krovinys",
+            "path": "IE525B.Declaration.Consignment",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "ConsignmentItem",
+                "label": "Siuntos prekė",
+                "path": "IE525B.Declaration.Consignment.ConsignmentItem",
+                "min": 1,
+                "max": 9999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "R",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "goodsItemNumber",
+                    "label": "Prekės eilės numeris",
+                    "path": "IE525B.Declaration.Consignment.ConsignmentItem.goodsItemNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R637LT"
+                    ],
+                    "source_page": 168,
+                    "de": "11 03 000 000",
+                    "description": "Goods item number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "grossMass",
+                    "label": "Bruto svoris",
+                    "path": "IE525B.Declaration.Consignment.ConsignmentItem.grossMass",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R582LT"
+                    ],
+                    "source_page": 168,
+                    "de": "18 04 000 000",
+                    "description": "Gross mass",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "6",
+                      "minInclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "descriptionOfGoods",
+                    "label": "Prekės aprašymas",
+                    "path": "IE525B.Declaration.Consignment.ConsignmentItem.descriptionOfGoods",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 168,
+                    "de": "18 05 000 000",
+                    "description": "Description of goods",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "512",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "Packaging",
+                    "label": "Pakuotė",
+                    "path": "IE525B.Declaration.Consignment.ConsignmentItem.Packaging",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": 168,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IE525B.Declaration.Consignment.ConsignmentItem.Packaging.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 168,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "typeOfPackages",
+                        "label": "Pakuotės rūšis",
+                        "path": "IE525B.Declaration.Consignment.ConsignmentItem.Packaging.typeOfPackages",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R1039LT"
+                        ],
+                        "source_page": 168,
+                        "de": "18 06 003 000",
+                        "description": "Type of packages",
+                        "status": "R",
+                        "system": false,
+                        "codelist": "437COM",
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "numberOfPackages",
+                        "label": "Pakuočių skaičius",
+                        "path": "IE525B.Declaration.Consignment.ConsignmentItem.Packaging.numberOfPackages",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R582LT"
+                        ],
+                        "source_page": 168,
+                        "de": "18 06 004 000",
+                        "description": "Number of packages",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "8",
+                          "minInclusive": "0"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "shippingMarks",
+                        "label": "Ženklai ir numeriai",
+                        "path": "IE525B.Declaration.Consignment.ConsignmentItem.Packaging.shippingMarks",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 168,
+                        "de": "18 06 054 000",
+                        "description": "Shipping marks",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "512"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "CommodityCode",
+                    "label": "Prekės kodas",
+                    "path": "IE525B.Declaration.Consignment.ConsignmentItem.CommodityCode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "harmonisedSystemSubheadingCode",
+                        "label": "harmonisedSystemSubheadingCode",
+                        "path": "IE525B.Declaration.Consignment.ConsignmentItem.CommodityCode.harmonisedSystemSubheadingCode",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 169,
+                        "de": "18 09 056 000",
+                        "description": "Harmonized System sub-heading code",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "6"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "combinedNomenclatureCode",
+                        "label": "KN kodas",
+                        "path": "IE525B.Declaration.Consignment.ConsignmentItem.CommodityCode.combinedNomenclatureCode",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 169,
+                        "de": "18 09 057 000",
+                        "description": "Combined nomenclature code",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IE525B.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R1039LT": "IF Packaging.numberOfPackages = 0 THEN\nPackaging.typeOfPackages cannot be from code list 496COM (unpacked goods)\nUnpacked goods cannot have declared number of packages equals to zero.",
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R581LT": "Value of this data item must be greater than 0.\nValue of this data item must be greater than zero.",
+    "R582LT": "Value of this data item must be greater than or equal to zero.\nValue of this data item must be greater than or equal to zero.",
+    "R588LT": "There must be a valid control digit in the mrn data item.\nThe MRN must have a valid control digit.",
+    "R589LT": "Each sequenceNumber is unique for the Data group it belongs to. The sequence numbers shall be sequential,\nstarting from \"1\" for the first iteration of the Data group and increasing by \"1\" for each iteration.\nSequence numbers must be unique sequential numbers in collection starting from 1.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R637LT": "Each goodsItemNumber is unique for the Data group it belongs to. The goods item numbers shall be sequential,\nstarting from '1' for the first iteration of the Data group and increasing by '1' for each iteration.\nGoods item numbers must be sequential numbers."
+  },
+  "deferred_rules": [
+    "R745LT",
+    "R771LT",
+    "R906LT",
+    "R0972LT",
+    "R972LT",
+    "R1028LT"
+  ],
+  "deferred_until": "2026-10-01T02:59:59 Europe/Vilnius",
+  "direction_source": "iMDAS volume message introduction"
+}

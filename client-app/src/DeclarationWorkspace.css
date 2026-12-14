@@ -1,0 +1,42 @@
+.declaration-workspace { position:fixed; inset:0; z-index:50; background:#e8eeec; overflow:auto; color:#203b32; }
+.declaration-workspace-content { max-width:1540px; margin:auto; padding:14px 24px; box-sizing:border-box; }
+.declaration-workspace-content > div:first-child { position:sticky; top:0; z-index:5; background:#e8eeec; padding:12px 0; border-bottom:1px solid #96aaa1; }
+.declaration-workspace-content > div:nth-child(3) { padding:8px 0; }
+.declaration-workspace button { border-radius:3px; }
+.declaration-archive .archive-new { padding:10px 14px; border:1px solid #64748b; margin:12px 0; }
+.declaration-archive summary { cursor:pointer; }
+.declaration-archive table { border-collapse:collapse; font-size:13px; }
+.declaration-archive th { background:#20374b; position:sticky; top:0; padding:10px 8px; }
+.declaration-archive td { border-bottom:1px solid #334155; padding:8px; }
+.declaration-archive tbody tr:hover { background:#243a50; }
+@media(max-width:700px) { .declaration-workspace-content {padding:8px;} .declaration-workspace-content > div:first-child {position:static;flex-wrap:wrap;gap:10px;} }
+
+/* The declaration window is a light workspace, independent of the legacy pages. */
+.declaration-workspace {
+  --declaration-panel:#f8faf9;
+  --declaration-text:#203b32;
+  --declaration-muted:#4b635a;
+  color-scheme:light;
+  scrollbar-gutter:stable;
+  overscroll-behavior:contain;
+}
+.declaration-workspace-content { padding-bottom:40px; min-width:0; overflow-wrap:anywhere; }
+.declaration-workspace-content > div:first-child { flex-wrap:wrap; gap:12px; }
+.declaration-workspace button {
+  background:#edf1ef; color:#203b32; border:1px solid #879b92;
+  padding:8px 12px; max-width:100%; white-space:normal;
+}
+.declaration-workspace button:hover:not(:disabled) { background:#dce9e2; border-color:#37634e; }
+.declaration-workspace button:disabled { background:#dce4df; color:#53675d; opacity:1; cursor:default; }
+.declaration-workspace :focus-visible { outline:2px solid #17659b; outline-offset:2px; }
+.declaration-workspace :is(input,select,textarea) {
+  background:#fff!important; color:#203b32!important; border:1px solid #879b92;
+  max-width:100%; box-sizing:border-box;
+}
+.declaration-workspace :is(input,select,textarea):disabled { background:#edf1ef!important; color:#53675d!important; }
+.declaration-workspace a { color:#155b91; }
+.declaration-workspace [role="alert"] { color:#a52222!important; }
+.declaration-workspace [role="status"] { color:#285c3a!important; }
+.declaration-workspace th { background:#dce6e0; color:#203b32; }
+.declaration-workspace tbody tr:hover { background:#edf3ef; }
+.declaration-workspace small { color:#4b635a; }

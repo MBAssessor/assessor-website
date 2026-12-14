@@ -1,0 +1,41 @@
+.avilda-column-picker{box-sizing:border-box;width:min(960px,calc(100vw - 32px));height:min(620px,calc(100dvh - 32px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid #aaa;border-radius:7px;background:#efefef;color:#171717;box-shadow:0 7px 24px #0005;font:13px/1.3 'Segoe UI',Arial,sans-serif;color-scheme:light;overflow:hidden}
+.avilda-column-picker::backdrop{background:#0002}
+.avcp-titlebar{height:38px;display:flex;align-items:center;justify-content:space-between;padding-left:12px;background:#f5f1ed;border-bottom:1px solid #ddd}
+.avilda-column-picker button{font:inherit;border:1px solid #aaa;border-radius:0;background:linear-gradient(#fff,#e3e3e3);color:#171717;box-shadow:inset 1px 1px #fff;padding:3px 12px;min-height:28px;cursor:pointer}
+.avilda-column-picker button:disabled{cursor:default;color:#888}
+.avcp-titlebar button{border:0;background:transparent;box-shadow:none;min-width:44px;height:37px;font-size:22px;padding:0}
+.avilda-column-picker form{display:flex;flex-direction:column;height:calc(100% - 38px);margin:0;padding:12px 16px 10px;box-sizing:border-box;gap:0}
+.avcp-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;border:1px solid #aaa;border-bottom:0;background:linear-gradient(#fff,#eee);padding:0 4px}
+.avcp-catalog-tools{display:flex;gap:2px}
+.avcp-catalog-tools button{border:0;box-shadow:none;background:transparent;padding:0 5px;font-size:20px;min-width:25px;min-height:24px}
+.avcp-search{display:flex;align-items:center;position:relative;width:250px;max-width:65%;margin:0}
+.avilda-column-picker .avcp-search input{box-sizing:border-box;width:100%;height:25px;min-height:25px;margin:0;padding:1px 23px 1px 4px;border:1px solid #aaa;border-radius:0;background:#fff;color:#111;font:inherit}
+.avcp-search>span:last-child{position:absolute;right:5px;font-size:22px;color:#427fa6;pointer-events:none}
+.avcp-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.avcp-list{flex:1;min-height:0;overflow:auto;margin:0;padding:0;list-style:none;border:1px solid #999;background:white}
+.avcp-list>li{min-height:22px;display:flex;align-items:center;gap:8px;padding:0 8px 0 40px;color:#111}
+.avilda-column-picker .avcp-list label{display:flex;flex-direction:row;align-items:center;gap:22px;margin:0;min-width:0;flex:1;font-size:13px;line-height:22px;cursor:default}
+.avilda-column-picker .avcp-list input[type=checkbox]{appearance:auto;flex:none;width:14px;height:14px;min-height:0;margin:0;accent-color:#087ac8}
+.avcp-list small{font-size:11px;color:#6c6c6c;white-space:nowrap}
+.avcp-list .avcp-focused{background:#087ac8;color:#fff}
+.avcp-focused small{color:#fff}
+.avcp-list .avcp-extra{border-top:1px solid #ddd;background:#f5f7f9}
+.avcp-list .avcp-extra.avcp-focused{background:#087ac8}
+.avcp-list .avcp-empty{padding:12px;color:#555}
+.avilda-column-picker footer{flex:none;min-height:47px;display:flex;align-items:center;justify-content:center;position:relative;gap:10px;padding-top:8px}
+.avilda-column-picker footer>div{display:flex;gap:7px}
+.avilda-column-picker footer button{min-width:100px}
+.avcp-selection{position:absolute;left:1px;max-width:calc(50% - 115px);font-size:11px;color:#555}
+.avilda-column-picker :focus-visible{outline:2px solid #1268ae;outline-offset:1px}
+@media(max-width:600px){.avilda-column-picker{width:calc(100vw - 12px);height:calc(100dvh - 20px)}.avilda-column-picker form{padding:7px}.avcp-list>li{padding-left:12px;gap:3px;flex-wrap:wrap}.avilda-column-picker .avcp-list label{gap:10px}.avcp-list small{font-size:10px}.avcp-selection{position:static;max-width:none}.avilda-column-picker footer{flex-wrap:wrap}.avcp-list>li{min-height:26px}}
+@media print{.avilda-column-picker{display:none!important}}
+/* Scope above the journal's form defaults; keep the native chooser in one row. */
+.em-workspace .em-journal .avilda-column-picker .avcp-list label{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:22px;font-size:13px;line-height:22px;margin:0;text-align:left}
+.em-workspace .em-journal .avilda-column-picker .avcp-list small{font-size:11px;color:#666}
+.em-workspace .em-journal .avilda-column-picker .avcp-focused small{color:#fff}
+.em-workspace .em-journal .avilda-column-picker .avcp-list input[type=checkbox]{width:14px;height:14px;min-width:14px;min-height:14px;max-width:14px;padding:0;margin:0;flex:none}
+.em-workspace .em-journal .avilda-column-picker .avcp-search{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:0}
+.em-workspace .em-journal .avilda-column-picker .avcp-search input{width:100%;max-width:none;height:25px;padding:1px 23px 1px 4px}
+.em-workspace .em-journal .avilda-column-picker button{border-radius:0;font-size:13px;min-height:28px;padding:3px 12px}
+.em-workspace .em-journal .avilda-column-picker .avcp-titlebar button{font-size:22px;padding:0}
+@media(max-width:600px){.em-workspace .em-journal .avilda-column-picker .avcp-list label{gap:10px}}

@@ -1,0 +1,15 @@
+.ex44-dialog .ex44-review-button{width:auto;font:13px Arial,sans-serif;margin-left:auto;padding:2px 6px}
+.ex44-new-controls{display:flex;gap:10px;align-items:center;padding:5px;font:12px Arial,sans-serif;border-bottom:1px solid #aaa}
+.ex44-new-controls label{display:flex;gap:4px;align-items:center}.ex44-new-controls select{font:12px Arial,sans-serif;max-width:210px}
+.ex44-grid{flex:1;min-height:0;overflow:auto;background:#fff;border-bottom:1px solid #aaa}
+.ex44-grid table{border-collapse:collapse;table-layout:fixed;width:max-content;font:14px Arial,sans-serif}
+.ex44-grid th,.ex44-grid td{box-sizing:border-box;border:1px solid #d1d1d1;height:27px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;vertical-align:middle}
+.ex44-grid th{background:linear-gradient(#fff,#bbb);font-weight:normal;height:29px}
+.ex44-grid tr[aria-selected=true]{background:#b7d9f0;outline:2px solid #000;outline-offset:-2px}
+.ex44-grid tr:focus{outline:2px solid #000;outline-offset:-2px}.ex44-grid td>span{display:block;overflow:hidden;text-overflow:ellipsis}
+.ex44-grid td:has(.ex44-cell){padding:0}.ex44-cell{display:flex;min-height:25px}.ex44-cell input,.ex44-cell textarea{box-sizing:border-box;width:100%;min-width:0;font:14px Arial,sans-serif;border:2px inset #eee;border-radius:0;padding:1px 3px;background:#fff;color:#111}
+.ex44-cell .customs-code-trigger{display:flex;width:100%;min-width:0}.ex44-cell .customs-code-trigger>button{flex:0 0 20px;width:20px;min-width:20px;padding:0;border:0;color:#ee7777;background:transparent;font-size:0}.ex44-cell .customs-code-trigger>button:after{content:'↓';font:19px/20px Arial,sans-serif}
+.ex44-na{color:#777}.ex44-hint{font:12px Arial,sans-serif;padding:4px;margin:0}.ex44-dialog>footer{gap:10px}.ex44-dialog>footer>span{margin-right:auto}
+.ex44-entry{max-width:760px}.ex44-entry>label{display:grid;grid-template-columns:230px minmax(150px,1fr);gap:10px;padding:5px 14px;align-items:start}.ex44-entry>p{padding:0 14px}
+.ex44-confirm{max-width:680px}.ex44-confirm>p{overflow-wrap:anywhere;white-space:pre-wrap}
+.ex44-duplicates{max-width:1000px}.ex44-duplicates table{width:100%;border-collapse:collapse}.ex44-duplicates th,.ex44-duplicates td{padding:5px;border:1px solid #bbb;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}.ex44-duplicates th{background:#eee}

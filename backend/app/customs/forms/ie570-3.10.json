@@ -1,0 +1,2337 @@
+{
+  "id": "ie570-3.10",
+  "record_type": "EX",
+  "message": "IE570",
+  "label": "RE-EXPORT NOTIFICATION",
+  "description": "See UCC-DA, column A3 of Annex B table. It is sent by Declarant or Representative to Customs Office of Exit.",
+  "mode": "new_declaration",
+  "direction": "outgoing",
+  "version": "3.10",
+  "volume": "III",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IE570.xsd": "fee1a329907c72512925c98e8cf52e770a44f7fce2396bf89deb845b9a7b5e15",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Deklaracija",
+    "path": "IE570.Declaration",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "lrn",
+        "label": "lrn",
+        "path": "IE570.Declaration.lrn",
+        "min": 1,
+        "max": 1,
+        "rules": [
+          "R587LT"
+        ],
+        "source_page": 251,
+        "de": "12 09 000 000",
+        "description": "LRN                                                                                                                            R591LT",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "22",
+          "pattern": [
+            "[0-9A-Za-z_:/\\-\\.\\\\]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "storingFlag",
+        "label": "storingFlag",
+        "path": "IE570.Declaration.storingFlag",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 251,
+        "de": null,
+        "description": "Storing flag",
+        "status": "R",
+        "system": false,
+        "facets": {
+          "base": "boolean",
+          "pattern": [
+            "0|1"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declarant",
+        "label": "Deklarantas",
+        "path": "IE570.Declaration.Declarant",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "identificationNumber",
+            "label": "Identifikavimo numeris / EORI",
+            "path": "IE570.Declaration.Declarant.identificationNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R590LT"
+            ],
+            "source_page": 251,
+            "de": "13 05 017 000",
+            "description": "Identification number                                                                                                          R647LT",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "maxLength": "17",
+              "pattern": [
+                "[A-Z]{2}[!-~]{1,15}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "ContactPerson",
+            "label": "Kontaktinis asmuo",
+            "path": "IE570.Declaration.Declarant.ContactPerson",
+            "min": 0,
+            "max": 9,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE570.Declaration.Declarant.ContactPerson.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R589LT"
+                ],
+                "source_page": 251,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IE570.Declaration.Declarant.ContactPerson.name",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 252,
+                "de": "13 05 074 016",
+                "description": "Name                                                                                                                             R596LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "phoneNumber",
+                "label": "Telefono numeris",
+                "path": "IE570.Declaration.Declarant.ContactPerson.phoneNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R1189LT"
+                ],
+                "source_page": 252,
+                "de": "13 05 074 075",
+                "description": "Phone number                                                                                                                     R596LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "35",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "eMailAddress",
+                "label": "El. paštas",
+                "path": "IE570.Declaration.Declarant.ContactPerson.eMailAddress",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R597LT"
+                ],
+                "source_page": 252,
+                "de": "13 05 074 076",
+                "description": "E-mail address",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "256",
+                  "pattern": [
+                    "\\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Representative",
+        "label": "Atstovas",
+        "path": "IE570.Declaration.Representative",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "O",
+        "system": false,
+        "children": [
+          {
+            "tag": "identificationNumber",
+            "label": "Identifikavimo numeris / EORI",
+            "path": "IE570.Declaration.Representative.identificationNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R590LT",
+              "R675LT",
+              "R706LT"
+            ],
+            "source_page": 252,
+            "de": "13 06 017 000",
+            "description": "Identification number                                                                                                             R647LT",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "maxLength": "17",
+              "pattern": [
+                "[A-Z]{2}[!-~]{1,15}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "status",
+            "label": "Statuso kodas",
+            "path": "IE570.Declaration.Representative.status",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R972LT"
+            ],
+            "source_page": 252,
+            "de": "13 06 030 000",
+            "description": "Status",
+            "status": "R",
+            "system": false,
+            "codelist": "450COM",
+            "facets": {
+              "base": "string",
+              "length": "1"
+            },
+            "children": []
+          },
+          {
+            "tag": "ContactPerson",
+            "label": "Kontaktinis asmuo",
+            "path": "IE570.Declaration.Representative.ContactPerson",
+            "min": 0,
+            "max": 9,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE570.Declaration.Representative.ContactPerson.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R589LT"
+                ],
+                "source_page": 252,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IE570.Declaration.Representative.ContactPerson.name",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 252,
+                "de": "13 06 074 016",
+                "description": "Name                                                                                                                             R596LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "phoneNumber",
+                "label": "Telefono numeris",
+                "path": "IE570.Declaration.Representative.ContactPerson.phoneNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R1189LT"
+                ],
+                "source_page": 252,
+                "de": "13 06 074 075",
+                "description": "Phone number                                                                                                                     R596LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "35",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "eMailAddress",
+                "label": "El. paštas",
+                "path": "IE570.Declaration.Representative.ContactPerson.eMailAddress",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R597LT"
+                ],
+                "source_page": 252,
+                "de": "13 06 074 076",
+                "description": "E-mail address",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "256",
+                  "pattern": [
+                    "\\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "CustomsOfficeOfExit",
+        "label": "Išvežimo muitinės įstaiga",
+        "path": "IE570.Declaration.CustomsOfficeOfExit",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "referenceNumber",
+            "label": "Nuorodos numeris",
+            "path": "IE570.Declaration.CustomsOfficeOfExit.referenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R1148LT"
+            ],
+            "source_page": 253,
+            "de": "17 01 001 000",
+            "description": "Reference number                                                                                                         R1204LT",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "length": "8"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "Consignment",
+        "label": "Krovinys",
+        "path": "IE570.Declaration.Consignment",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "containerIndicator",
+            "label": "Konteinerio požymis",
+            "path": "IE570.Declaration.Consignment.containerIndicator",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 253,
+            "de": "19 01 000 000",
+            "description": "Container indicator",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "boolean",
+              "pattern": [
+                "0|1"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "PreviousDocument",
+            "label": "Ankstesnis dokumentas",
+            "path": "IE570.Declaration.Consignment.PreviousDocument",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE570.Declaration.Consignment.PreviousDocument.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R589LT"
+                ],
+                "source_page": 253,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE570.Declaration.Consignment.PreviousDocument.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 253,
+                "de": "12 01 001 000",
+                "description": "Reference number                                                                                                         R596LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "type",
+                "label": "Rūšies kodas",
+                "path": "IE570.Declaration.Consignment.PreviousDocument.type",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 253,
+                "de": "12 01 002 000",
+                "description": "Type",
+                "status": "R",
+                "system": false,
+                "codelist": "444COM",
+                "facets": {
+                  "base": "string",
+                  "length": "4"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "AdditionalInformation",
+            "label": "Papildoma informacija",
+            "path": "IE570.Declaration.Consignment.AdditionalInformation",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE570.Declaration.Consignment.AdditionalInformation.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R589LT"
+                ],
+                "source_page": 253,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "code",
+                "label": "Kodas",
+                "path": "IE570.Declaration.Consignment.AdditionalInformation.code",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 253,
+                "de": "12 02 008 000",
+                "description": "Code",
+                "status": "R",
+                "system": false,
+                "codelist": "6CMP",
+                "facets": {
+                  "base": "string",
+                  "length": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "text",
+                "label": "Paaiškinimas",
+                "path": "IE570.Declaration.Consignment.AdditionalInformation.text",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 253,
+                "de": "12 02 009 000",
+                "description": "Text                                                                                                                     R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "512",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "SupportingDocument",
+            "label": "Pateikiamas dokumentas",
+            "path": "IE570.Declaration.Consignment.SupportingDocument",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE570.Declaration.Consignment.SupportingDocument.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R589LT"
+                ],
+                "source_page": 254,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE570.Declaration.Consignment.SupportingDocument.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 254,
+                "de": "12 03 001 000",
+                "description": "Reference number                                                                                                         R596LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "type",
+                "label": "Rūšies kodas",
+                "path": "IE570.Declaration.Consignment.SupportingDocument.type",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 254,
+                "de": "12 03 002 000",
+                "description": "Type",
+                "status": "R",
+                "system": false,
+                "codelist": "3CMP",
+                "facets": {
+                  "base": "string",
+                  "length": "4"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "AdditionalReference",
+            "label": "Papildoma nuoroda",
+            "path": "IE570.Declaration.Consignment.AdditionalReference",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE570.Declaration.Consignment.AdditionalReference.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R589LT"
+                ],
+                "source_page": 254,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE570.Declaration.Consignment.AdditionalReference.referenceNumber",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 254,
+                "de": "12 04 001 000",
+                "description": "Reference number                                                                                                         R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "type",
+                "label": "Rūšies kodas",
+                "path": "IE570.Declaration.Consignment.AdditionalReference.type",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 254,
+                "de": "12 04 002 000",
+                "description": "Type",
+                "status": "R",
+                "system": false,
+                "codelist": "5CMP",
+                "facets": {
+                  "base": "string",
+                  "length": "4"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "TransportDocument",
+            "label": "Transporto dokumentas",
+            "path": "IE570.Declaration.Consignment.TransportDocument",
+            "min": 1,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE570.Declaration.Consignment.TransportDocument.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R589LT"
+                ],
+                "source_page": 254,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE570.Declaration.Consignment.TransportDocument.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R580LT"
+                ],
+                "source_page": 254,
+                "de": "12 05 001 000",
+                "description": "Reference number                                                                                                          R596LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "type",
+                "label": "Rūšies kodas",
+                "path": "IE570.Declaration.Consignment.TransportDocument.type",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 254,
+                "de": "12 05 002 000",
+                "description": "Type",
+                "status": "R",
+                "system": false,
+                "codelist": "4CMP",
+                "facets": {
+                  "base": "string",
+                  "length": "4"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "Carrier",
+            "label": "Carrier",
+            "path": "IE570.Declaration.Consignment.Carrier",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE570.Declaration.Consignment.Carrier.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 255,
+                "de": "13 12 017 000",
+                "description": "Identification number                                                                                                     R636LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "ContactPerson",
+                "label": "Kontaktinis asmuo",
+                "path": "IE570.Declaration.Consignment.Carrier.ContactPerson",
+                "min": 0,
+                "max": 9,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE570.Declaration.Consignment.Carrier.ContactPerson.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 255,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "name",
+                    "label": "Pavadinimas",
+                    "path": "IE570.Declaration.Consignment.Carrier.ContactPerson.name",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 255,
+                    "de": "13 12 074 016",
+                    "description": "Name                                                                                                                     R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "phoneNumber",
+                    "label": "Telefono numeris",
+                    "path": "IE570.Declaration.Consignment.Carrier.ContactPerson.phoneNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R1189LT"
+                    ],
+                    "source_page": 255,
+                    "de": "13 12 074 075",
+                    "description": "Phone number                                                                                                             R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "eMailAddress",
+                    "label": "El. paštas",
+                    "path": "IE570.Declaration.Consignment.Carrier.ContactPerson.eMailAddress",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R597LT"
+                    ],
+                    "source_page": 255,
+                    "de": "13 12 074 076",
+                    "description": "E-mail address",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "256",
+                      "pattern": [
+                        "\\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "AdditionalSupplyChainActor",
+            "label": "AdditionalSupplyChainActor",
+            "path": "IE570.Declaration.Consignment.AdditionalSupplyChainActor",
+            "min": 0,
+            "max": 99,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE570.Declaration.Consignment.AdditionalSupplyChainActor.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R589LT"
+                ],
+                "source_page": 255,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "role",
+                "label": "role",
+                "path": "IE570.Declaration.Consignment.AdditionalSupplyChainActor.role",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 255,
+                "de": "13 14 031 000",
+                "description": "Role",
+                "status": "R",
+                "system": false,
+                "codelist": "410COM",
+                "facets": {
+                  "base": "string",
+                  "maxLength": "3"
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE570.Declaration.Consignment.AdditionalSupplyChainActor.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 255,
+                "de": "13 14 017 000",
+                "description": "Identification number                                                                                                    R636LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "LocationOfGoods",
+            "label": "Prekių buvimo vieta",
+            "path": "IE570.Declaration.Consignment.LocationOfGoods",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "typeOfLocation",
+                "label": "typeOfLocation",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.typeOfLocation",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 256,
+                "de": "16 15 045 000",
+                "description": "Type of location",
+                "status": "R",
+                "system": false,
+                "codelist": "469COM",
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              },
+              {
+                "tag": "qualifierOfIdentification",
+                "label": "qualifierOfIdentification",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.qualifierOfIdentification",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 256,
+                "de": "16 15 046 000",
+                "description": "Qualifier of identification",
+                "status": "R",
+                "system": false,
+                "codelist": "447COM",
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              },
+              {
+                "tag": "unLocode",
+                "label": "UN/LOCODE",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.unLocode",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R654LT"
+                ],
+                "source_page": 256,
+                "de": "16 15 036 000",
+                "description": "UN/LOCODE",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17"
+                },
+                "children": []
+              },
+              {
+                "tag": "authorisationNumber",
+                "label": "authorisationNumber",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.authorisationNumber",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R654LT"
+                ],
+                "source_page": 256,
+                "de": "16 15 052 000",
+                "description": "Authorisation number                                                                                                      R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "35",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "additionalIdentifier",
+                "label": "additionalIdentifier",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.additionalIdentifier",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R655LT"
+                ],
+                "source_page": 256,
+                "de": "16 15 053 000",
+                "description": "Additional identifier                                                                                                     R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "8",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "CustomsOffice",
+                "label": "CustomsOffice",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.CustomsOffice",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.CustomsOffice.referenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R732LT"
+                    ],
+                    "source_page": 256,
+                    "de": "16 15 047 001",
+                    "description": "Customs office reference number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "8"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "GNSS",
+                "label": "GNSS",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.GNSS",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "latitude",
+                    "label": "latitude",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.GNSS.latitude",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R598LT"
+                    ],
+                    "source_page": 256,
+                    "de": "16 15 048 049",
+                    "description": "Latitude",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "[+-]?([0-8]?[0-9]\\.[0-9]{5,7}|90.000000?0?)"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "longitude",
+                    "label": "longitude",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.GNSS.longitude",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R599LT"
+                    ],
+                    "source_page": 256,
+                    "de": "16 15 048 050",
+                    "description": "Longitude",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "[+-]?((0?[0-9]?|1[0-7])[0-9]\\.[0-9]{5,7}|180.000000?0?)"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "EconomicOperator",
+                "label": "EconomicOperator",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.EconomicOperator",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "identificationNumber",
+                    "label": "Identifikavimo numeris / EORI",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.EconomicOperator.identificationNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R590LT"
+                    ],
+                    "source_page": 256,
+                    "de": "16 15 051 017",
+                    "description": "Identification number                                                                                                     R647LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "[A-Z]{2}[!-~]{1,15}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 257,
+                    "de": "16 15 018 019",
+                    "description": "Street and number                                                                                                          R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.Address.postcode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R720LT"
+                    ],
+                    "source_page": 257,
+                    "de": "16 15 018 021",
+                    "description": "Postcode                                                                                                                   R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 257,
+                    "de": "16 15 018 022",
+                    "description": "City                                                                                                                       R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 257,
+                    "de": "16 15 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "514COM",
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "PostcodeAddress",
+                "label": "PostcodeAddress",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.PostcodeAddress",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.PostcodeAddress.postcode",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 257,
+                    "de": "16 15 081 021",
+                    "description": "Postcode                                                                                                                   R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "houseNumber",
+                    "label": "houseNumber",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.PostcodeAddress.houseNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R721LT"
+                    ],
+                    "source_page": 257,
+                    "de": "16 15 081 025",
+                    "description": "House number                                                                                                               R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.PostcodeAddress.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 257,
+                    "de": "16 15 081 020",
+                    "description": "Country",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "512COM",
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "ContactPerson",
+                "label": "Kontaktinis asmuo",
+                "path": "IE570.Declaration.Consignment.LocationOfGoods.ContactPerson",
+                "min": 0,
+                "max": 9,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.ContactPerson.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 257,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "name",
+                    "label": "Pavadinimas",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.ContactPerson.name",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 257,
+                    "de": "16 15 074 016",
+                    "description": "Name                                                                                                                      R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "phoneNumber",
+                    "label": "Telefono numeris",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.ContactPerson.phoneNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R1189LT"
+                    ],
+                    "source_page": 258,
+                    "de": "16 15 074 075",
+                    "description": "Phone number                                                                                                          R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "eMailAddress",
+                    "label": "El. paštas",
+                    "path": "IE570.Declaration.Consignment.LocationOfGoods.ContactPerson.eMailAddress",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R597LT"
+                    ],
+                    "source_page": 258,
+                    "de": "16 15 074 076",
+                    "description": "E-mail address",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "256",
+                      "pattern": [
+                        "\\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "TransportEquipment",
+            "label": "Transporto įranga",
+            "path": "IE570.Declaration.Consignment.TransportEquipment",
+            "min": 0,
+            "max": 9999,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IE570.Declaration.Consignment.TransportEquipment.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R589LT"
+                ],
+                "source_page": 258,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "containerIdentificationNumber",
+                "label": "containerIdentificationNumber",
+                "path": "IE570.Declaration.Consignment.TransportEquipment.containerIdentificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R940LT"
+                ],
+                "source_page": 258,
+                "de": "19 07 063 000",
+                "description": "Container identification number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[!-~][ -~]{1,}[!-~]|[!-~]{1,2}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "GoodsReference",
+                "label": "GoodsReference",
+                "path": "IE570.Declaration.Consignment.TransportEquipment.GoodsReference",
+                "min": 0,
+                "max": 9999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE570.Declaration.Consignment.TransportEquipment.GoodsReference.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 258,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "goodsItemNumber",
+                    "label": "Prekės eilės numeris",
+                    "path": "IE570.Declaration.Consignment.TransportEquipment.GoodsReference.goodsItemNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R769LT"
+                    ],
+                    "source_page": 258,
+                    "de": "11 03 000 000",
+                    "description": "Goods item number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "ConsignmentItem",
+            "label": "Siuntos prekė",
+            "path": "IE570.Declaration.Consignment.ConsignmentItem",
+            "min": 1,
+            "max": 9999,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "goodsItemNumber",
+                "label": "Prekės eilės numeris",
+                "path": "IE570.Declaration.Consignment.ConsignmentItem.goodsItemNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R637LT"
+                ],
+                "source_page": 258,
+                "de": "11 03 000 000",
+                "description": "Goods item number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "PreviousDocument",
+                "label": "Ankstesnis dokumentas",
+                "path": "IE570.Declaration.Consignment.ConsignmentItem.PreviousDocument",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.PreviousDocument.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 259,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.PreviousDocument.referenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R1021LT"
+                    ],
+                    "source_page": 259,
+                    "de": "12 01 001 000",
+                    "description": "Reference number                                                                                                            R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "type",
+                    "label": "Rūšies kodas",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.PreviousDocument.type",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 259,
+                    "de": "12 01 002 000",
+                    "description": "Type",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "444COM",
+                    "facets": {
+                      "base": "string",
+                      "length": "4"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "typeOfPackages",
+                    "label": "Pakuotės rūšis",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.PreviousDocument.typeOfPackages",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R1021LT"
+                    ],
+                    "source_page": 259,
+                    "de": "12 01 003 000",
+                    "description": "Type of packages",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "numberOfPackages",
+                    "label": "Pakuočių skaičius",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.PreviousDocument.numberOfPackages",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R1021LT"
+                    ],
+                    "source_page": 259,
+                    "de": "12 01 004 000",
+                    "description": "Number of packages",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "8",
+                      "minExclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "measurementUnitAndQualifier",
+                    "label": "measurementUnitAndQualifier",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.PreviousDocument.measurementUnitAndQualifier",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R928LT"
+                    ],
+                    "source_page": 259,
+                    "de": "12 01 005 000",
+                    "description": "Measurement unit and qualifier                                                                                              R1021LT",
+                    "status": "O",
+                    "system": false,
+                    "codelist": "473COM",
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "4"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "quantity",
+                    "label": "quantity",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.PreviousDocument.quantity",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R581LT"
+                    ],
+                    "source_page": 259,
+                    "de": "12 01 006 000",
+                    "description": "Quantity                                                                                                                    R1021LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "6",
+                      "minExclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "goodsItemIdentifier",
+                    "label": "goodsItemIdentifier",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.PreviousDocument.goodsItemIdentifier",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R1021LT"
+                    ],
+                    "source_page": 259,
+                    "de": "12 01 007 000",
+                    "description": "Goods item identifier",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5",
+                      "minExclusive": "0"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "AdditionalInformation",
+                "label": "Papildoma informacija",
+                "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalInformation",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalInformation.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 259,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "code",
+                    "label": "Kodas",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalInformation.code",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 259,
+                    "de": "12 02 008 000",
+                    "description": "Code",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "6CMP",
+                    "facets": {
+                      "base": "string",
+                      "length": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "text",
+                    "label": "Paaiškinimas",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalInformation.text",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 259,
+                    "de": "12 02 009 000",
+                    "description": "Text                                                                                                                        R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "512",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "SupportingDocument",
+                "label": "Pateikiamas dokumentas",
+                "path": "IE570.Declaration.Consignment.ConsignmentItem.SupportingDocument",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.SupportingDocument.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 260,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.SupportingDocument.referenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 260,
+                    "de": "12 03 001 000",
+                    "description": "Reference number                                                                                                       R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "type",
+                    "label": "Rūšies kodas",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.SupportingDocument.type",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 260,
+                    "de": "12 03 002 000",
+                    "description": "Type",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "3CMP",
+                    "facets": {
+                      "base": "string",
+                      "length": "4"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "AdditionalReference",
+                "label": "Papildoma nuoroda",
+                "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalReference",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalReference.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 260,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalReference.referenceNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 260,
+                    "de": "12 04 001 000",
+                    "description": "Reference number                                                                                                       R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "type",
+                    "label": "Rūšies kodas",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalReference.type",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 260,
+                    "de": "12 04 002 000",
+                    "description": "Type",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "5CMP",
+                    "facets": {
+                      "base": "string",
+                      "length": "4"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "AdditionalSupplyChainActor",
+                "label": "AdditionalSupplyChainActor",
+                "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalSupplyChainActor",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalSupplyChainActor.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 260,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "role",
+                    "label": "role",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalSupplyChainActor.role",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 260,
+                    "de": "13 14 031 000",
+                    "description": "Role",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "410COM",
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "identificationNumber",
+                    "label": "Identifikavimo numeris / EORI",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.AdditionalSupplyChainActor.identificationNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R636LT"
+                    ],
+                    "source_page": 260,
+                    "de": "13 14 017 000",
+                    "description": "Identification number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "[A-Z]{2}[!-~]{1,15}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "Packaging",
+                "label": "Pakuotė",
+                "path": "IE570.Declaration.Consignment.ConsignmentItem.Packaging",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.Packaging.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 261,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "shippingMarks",
+                    "label": "Ženklai ir numeriai",
+                    "path": "IE570.Declaration.Consignment.ConsignmentItem.Packaging.shippingMarks",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R596LT"
+                    ],
+                    "source_page": 261,
+                    "de": "18 06 054 000",
+                    "description": "Shipping marks",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "512"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "rules": {
+    "R1021LT": "IF GoodsItem/ConsignmentItem.PreviousDocument.type = \"N337\" THEN\nreferenceNumber format is: <MRN> + \"/\" + <n> OR <MRN>, where <MRN> is an18, <n> is n..5,\nmeasurementUnitAndQualifier, if used, must be \"KGMG\" (gross mass),\ngoodsItemIdentifier is required\nat least quantity with measurementUnitAndQualifier OR numberOfPackages with typeOfPackages\nare required\nRemarks\n- See related rule R1024LT.\nWhen previous document refers to temporary storage declaration (type N337) then reference number format\nis <MRN> + \"/\" + <n> OR <MRN>, where <MRN> is an18 and <n> is n..5.\nWhen previous document refers to temporary storage declaration (type N337) then value of measurement unit\nand qualifier, if used, must be \"KGMG\" (gross mass).\nWhen previous document refers to temporary storage declaration (type N337) then goods item identifier is\nrequired.\nWhen previous document refers to temporary storage declaration (type N337) then at least quantity (with\nmeasurement unit and qualifier) or number of packages (with type of packages) are required.",
+    "R1148LT": "IF Declaration.storingFlag = \"1\" THEN\nCustomsOfficeOfExitActual/CustomsOfficeOfExit.referenceNumber must exist in correlation code list\n94LT (code1) with role (code2) equal to \"9MX\" (see code list 56)\nWhen goods will be stored then actual customs office of exit must have a role allowing to process export\nmanifests (9MX).",
+    "R1189LT": "phoneNumber must much pattern: \\+370[0-9]{8}\nOnly Lithuanian phone number: +370 plus 8 digits, without spaces i.e. +370xxxxxxxx is acceptable.",
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R581LT": "Value of this data item must be greater than 0.\nValue of this data item must be greater than zero.",
+    "R587LT": "Declaration.lrn of declaration message together with message sender identificationNumber (see messageSender\ndata item) cannot point to existing declaration of the same type (i.e., declaration LRN per sender and\ndeclaration type must be unique).\nLRN number of declaration must be unique.",
+    "R589LT": "Each sequenceNumber is unique for the Data group it belongs to. The sequence numbers shall be sequential,\nstarting from \"1\" for the first iteration of the Data group and increasing by \"1\" for each iteration.\nSequence numbers must be unique sequential numbers in collection starting from 1.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R596LT": "Only space and the following characters are permitted in free                    -text data items:\n! \" # $ % & ' ( ) * + , - . / 0 1 2 3 4 5 6 7 8 9 : ; < = > ? @\nA B C D E F G H I J K L M N O P Q R S T U V W X Y Z\n[ \\ ] ^ _ `\na b c d e f g h i j k l m n o p q r s t u v w x y z\n{ | } ~\nĄ ą Č č Ę ę Ė ė Į į Š š Ų ų Ū ū Ž ž\n„ (Double Low Quotation Mark U+201E)\n” (Right Double Quotation Mark U+201D)\n€ (Euro Sign U+20AC)\n— (Em/Long Dash U+2014)\nPermitted characters, except digits, shown above cannot be repeated more than 7 times in a sequence\n(e.g. AAAAAAAA)\nOnly Lithuanian and Latin alphabet letters, digits, space and characters:\n# $ % & ' ( ) * + , - . / : ; < \" > @ [ \\ ] _ `{ | } ? ! „ ” € — = ^ ~\nare permitted in free-text fields.\nCharacters, except digits, cannot be repeated more than 7 times in a sequence.",
+    "R597LT": "Value of eMailAddress must match pattern: \\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}\nOnly correct email address format is acceptable.",
+    "R598LT": "Value of GNSS.latitude must match pattern: [+-]?([0-8]?[0-9]\\.[0-9]{5,7}|90.000000?0?)\nOnly correct latitude format is acceptable (for Southern latitude '-' sign should be used).",
+    "R599LT": "Value of GNSS.longitude must match pattern: [+-]?((0?[0-9]?|1[0-7])[0-9]\\.[0-9]{5,7}|180.000000?0?)\nOnly correct longitude format is acceptable (for Western longitude '-' sign should be used).",
+    "R636LT": "EORI or TCUIN identifiers are acceptable.\nRemark\nEORI and TCUIN are checked in MPR system.\nEORI or TCUIN identifiers are acceptable.",
+    "R637LT": "Each goodsItemNumber is unique for the Data group it belongs to. The goods item numbers shall be sequential,\nstarting from '1' for the first iteration of the Data group and increasing by '1' for each iteration.\nGoods item numbers must be sequential numbers.",
+    "R654LT": "IF LocationOfGoods.qualifierOfIdentification = 'U' (UN/LOCODE) THEN\nLocationOfGoods.unLocode is required\nAND\nLocationOfGoods.authorisationNumber\nLocationOfGoods.CustomsOffice\nLocationOfGoods.GNSS\nLocationOfGoods.EconomicOperator\nLocationOfGoods.Address\nLocationOfGoods.PostcodeAddress cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'Y' (Authorisation number) THEN\nLocationOfGoods.authorisationNumber is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.CustomsOffice\nLocationOfGoods.GNSS\nLocationOfGoods.EconomicOperator\nLocationOfGoods.Address\nLocationOfGoods.PostcodeAddress cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'V' (Customs office identifier) THEN\nLocationOfGoods.CustomsOffice is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.authorisationNumber\nLocationOfGoods.GNSS\nLocationOfGoods.EconomicOperator\nLocationOfGoods.Address\nLocationOfGoods.PostcodeAddress\nLocationOfGoods.ContactPerson cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'W' (GNSS coordinates) THEN\nLocationOfGoods.GNSS is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.authorisationNumber\nLocationOfGoods.CustomsOffice\nLocationOfGoods.EconomicOperator\nLocationOfGoods.Address\nLocationOfGoods.PostcodeAddress cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'X' (EORI number) THEN\nLocationOfGoods.EconomicOperator is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.authorisationNumber\nLocationOfGoods.CustomsOffice\nLocationOfGoods.GNSS\nLocationOfGoods.Address\nLocationOfGoods.PostcodeAddress cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'Z' (Address) THEN\nLocationOfGoods.Address is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.authorisationNumber\nLocationOfGoods.CustomsOffice\nLocationOfGoods.GNSS\nLocationOfGoods.EconomicOperator\nLocationOfGoods.PostcodeAddress cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'T' (Postal code) THEN\nLocationOfGoods.PostcodeAddress is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.authorisationNumber\nLocationOfGoods.CustomsOffice\nLocationOfGoods.GNSS\nLocationOfGoods.EconomicOperator\nLocationOfGoods.Address cannot be used\nWhen location of goods by qualifier of identification points to UN/LOCODE then it is required\nand other location of goods data: authorisation number, customs office, GNSS coordinates,\neconomic operator, address or postal address cannot be used.\nWhen location of goods by qualifier of identification points to authorisation number then it is required\nand other location of goods data: UN/LOCODE, customs office, GNSS coordinates, economic operator,\naddress or postal address cannot be used.\nWhen location of goods by qualifier of identification points to customs office then it is required\nand other location of goods data: UN/LOCODE, authorisation number, GNSS coordinates, economic operator,\naddress, postal address or contact person cannot be used.\nWhen location of goods by qualifier of identification points to GNSS coordinates then they are required\nand other location of goods data: UN/LOCODE, authorisation number, customs office, economic operator,\naddress or postal address cannot be used.\nWhen location of goods by qualifier of identification points to economic operator then it is required\nand other location of goods data: UN/LOCODE, authorisation number, customs office, GNSS coordinates,\naddress or postal address cannot be used.\nWhen location of goods by qualifier of identification points to address then it is required\nand other location of goods data: UN/LOCODE, authorisation number, customs office, GNSS coordinates,\neconomic operator or postal address cannot be used.\nWhen location of goods by qualifier of identification points to postal address then it is required\nand other location of goods data: UN/LOCODE, authorisation number, customs office, GNSS coordinates,\neconomic operator or address cannot be used.",
+    "R655LT": "IF EconomicOperator OR authorisationNumber of LocationOfGoods/StoringLocation is not provided THEN\nadditionalIdentifier cannot be used\nFor location of goods other than managed by economic operator or defined by authorisation the additional\nidentifier cannot be used.",
+    "R675LT": "Representative.identificationNumber cannot be the same as Declarant.identificationNumber\nRemarks\n- This rule is not applied for IEH* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\n\"C08\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\nAND GoodsItem.preference = \"500\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure \"C01\", \"C08\"\nAND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists on this GoodsItem or GoodsShipment\nAdditionalReference.type = \"Y128\"\nAND Representative.status = \"3\"\nRepresentative shall not be equal to Declarant.",
+    "R706LT": "IF (Representative.status is equal to '2', '3') THEN\nRepresentative.identificationNumber must be authorised to act for\nDeclarant.identificationNumber\nIn case of direct representation (2) or indirect representation (3) Representative must be authorised in BAP\n(Common User Management Portal) to act on behalf of Declarant.",
+    "R720LT": "IF Address.country does not exist in code list 515COM (countries without zip code) THEN\nAddress.postcode is required\nPost code of the address can be skipped only for countries put into code list 515COM (countries without zip code).",
+    "R721LT": "IF PostcodeAddress.country does not exist in code list 513COM (countries with only zip code as address allowed)\nTHEN\nPostcodeAddress.houseNumber is required\nHouse number can be skipped only for countries in 513COM code list (countries with only zip code as address\nallowed).",
+    "R732LT": "referenceNumber must start with \"LT\" but cannot start from \"LT00\"\nOnly Lithuanian customs office is allowed.\nLithuanian excise office (LT00xxxx) cannot be used.",
+    "R769LT": "GoodsReference.goodsItemNumber must point to existing GoodsItem.goodsItemNumber or\nConsignmentItem.goodsItemNumber.\nRemarks:\n- for IE511/IE432 this rule is contextual (can be checked only in context of whole previously delivered\ndeclaration).\nGoods reference must point to existing goods item.",
+    "R928LT": "IF PreviousDocument.quantity is declared THEN\nPreviousDocument.measurementUnitAndQualifier is required\nELSE\nPreviousDocument.measurementUnitAndQualifier cannot be used\nPrevious document quantity and measurement unit and qualifier data items can be used together or none of\nthem.",
+    "R940LT": "Value of TransportEquipment.containerIdentificationNumber must match pattern: [!-~][ -~]{1,}[!-~]|[!-~]{1,2}\nContainer number of Transport equipment can only contain characters in the range from \"!\" to \"~\" plus a space\nthat cannot occur at the beginning and end.",
+    "R972LT": "IF Declaration.CustomsOfficeOfPresentation.referenceNumber exists AND its 1..2 characters <> \"LT\" (CCE) THEN\nonly value \"2\" of Representative.status is valid\nELSE\nonly values \"2\", \"3\" of Representative.status are valid\nIn case of centralised clearance only direct representation (2) is allowed.\nAllowed values of representation status are: direct representation (2) and indirect representation (3)."
+  },
+  "deferred_rules": [
+    "R745LT",
+    "R771LT",
+    "R906LT",
+    "R0972LT",
+    "R972LT",
+    "R1028LT"
+  ],
+  "deferred_until": "2026-10-01T02:59:59 Europe/Vilnius",
+  "direction_source": "iMDAS volume message introduction"
+}

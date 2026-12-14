@@ -1,0 +1,10 @@
+.ex-native-dialog.ex-containers{box-sizing:border-box;position:fixed;inset:auto;margin:0;max-width:none;max-height:none;transform-origin:top left;display:flex;flex-direction:column;padding:0;background:#efefef;color:#111;border:1px solid #999;border-radius:0;font:13px Arial,sans-serif;overflow:hidden}
+.ex-containers header{display:flex;justify-content:space-between;align-items:center;background:#f5f0f7;padding:6px 8px;border-bottom:1px solid #aaa;flex:none}
+.ex-containers button{color:#111;background:linear-gradient(#fff,#e2e2e2);border:1px solid #999;border-radius:0;padding:3px 7px;font:13px Arial,sans-serif}
+.ex-containers button:disabled{color:#888;background:#e7e7e7}.ex-container-tools{display:flex;gap:3px;padding:5px 7px;flex:none}
+.ex-container-grid{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid #aaa}.ex-container-grid table{width:100%;table-layout:fixed;border-collapse:collapse}
+.ex-container-grid th{font-weight:normal;text-align:left;position:sticky;top:0;background:linear-gradient(#eee,#ccc)}.ex-container-grid td,.ex-container-grid th{padding:2px 4px;border:1px solid #ddd;height:24px;box-sizing:border-box}
+.ex-container-grid tr[aria-selected=true]{background:#b5d9ef;outline:1px solid #111;outline-offset:-1px}.ex-container-grid tr:focus{outline:2px solid #333;outline-offset:-2px}
+.ex-container-grid input{box-sizing:border-box;width:100%;height:22px;color:#111;background:#fff;border:1px solid #777;font:13px Arial,sans-serif;padding:1px 3px}.ex-container-grid td span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-containers footer{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;flex:none;border-top:1px solid #aaa}.ex-container-note{font-size:11px;margin:4px 8px;flex:none}.ex-container-error{color:#a11;margin:5px 8px;font-size:12px;flex:none}
+.ex-container-paste{padding:7px;flex:1;min-height:0;overflow:auto}.ex-container-paste textarea{display:block;box-sizing:border-box;width:100%;height:220px;color:#111;background:white;border:1px solid #999}.ex-container-paste p{font-size:12px}.ex-container-paste button{margin-right:4px}

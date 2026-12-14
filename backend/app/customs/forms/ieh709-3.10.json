@@ -1,0 +1,634 @@
+{
+  "id": "ieh709-3.10",
+  "record_type": "IM",
+  "message": "IEH709",
+  "label": "LVC IMPORT DECLARATION INVALIDATION DECISION",
+  "description": "The message notifies about acceptance of the invalidation request (IEH714) or invalidation decision of the low value\nconsignment import declaration taken by Customs during clearance or post               -clearance. It is sent to the Declarant or\nRepresentative by Customs office of import.",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "3.10",
+  "volume": "II",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IEH709.xsd": "948a6a7534a8c56d7999cd718dacf0698240cd04763a850859b55e0fa652a61e",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IEH709",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IEH709.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IEH709.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "correlationIdentifier",
+        "label": "correlationIdentifier",
+        "path": "IEH709.correlationIdentifier",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "O",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IEH709.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 193,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "lrn",
+            "label": "lrn",
+            "path": "IEH709.Declaration.lrn",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R591LT"
+            ],
+            "source_page": 193,
+            "de": "12 09 000 000",
+            "description": "LRN                                                                                                                                  R660LT",
+            "status": "O",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "22",
+              "pattern": [
+                "[0-9A-Za-z_:/\\-\\.\\\\]{1,}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IEH709.Declaration.mrn",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 193,
+            "de": null,
+            "description": "MRN                                                                                                                                  R591LT",
+            "status": "O",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "Invalidation",
+            "label": "Invalidation",
+            "path": "IEH709.Declaration.Invalidation",
+            "min": 1,
+            "max": 99999,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "invalidationRequestDateAndTime",
+                "label": "invalidationRequestDateAndTime",
+                "path": "IEH709.Declaration.Invalidation.invalidationRequestDateAndTime",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R622LT"
+                ],
+                "source_page": 193,
+                "de": null,
+                "description": "Date and time of request",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "dateTime"
+                },
+                "children": []
+              },
+              {
+                "tag": "invalidationDecisionDateAndTime",
+                "label": "invalidationDecisionDateAndTime",
+                "path": "IEH709.Declaration.Invalidation.invalidationDecisionDateAndTime",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 194,
+                "de": null,
+                "description": "Date and time of decision",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "dateTime"
+                },
+                "children": []
+              },
+              {
+                "tag": "invalidationInitiatedByCustoms",
+                "label": "invalidationInitiatedByCustoms",
+                "path": "IEH709.Declaration.Invalidation.invalidationInitiatedByCustoms",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 194,
+                "de": null,
+                "description": "Initiated by customs",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "boolean",
+                  "pattern": [
+                    "0|1"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "invalidationJustification",
+                "label": "invalidationJustification",
+                "path": "IEH709.Declaration.Invalidation.invalidationJustification",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R623LT"
+                ],
+                "source_page": 194,
+                "de": null,
+                "description": "Justification                                                                                                                R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "512",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "PostClearance",
+            "label": "PostClearance",
+            "path": "IEH709.Declaration.PostClearance",
+            "min": 0,
+            "max": 99999,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "decisionReferenceNumber",
+                "label": "decisionReferenceNumber",
+                "path": "IEH709.Declaration.PostClearance.decisionReferenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 194,
+                "de": null,
+                "description": "Decision reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "35"
+                },
+                "children": []
+              },
+              {
+                "tag": "decisionType",
+                "label": "decisionType",
+                "path": "IEH709.Declaration.PostClearance.decisionType",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 194,
+                "de": null,
+                "description": "Decision type",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "4"
+                },
+                "children": []
+              },
+              {
+                "tag": "decisionDate",
+                "label": "decisionDate",
+                "path": "IEH709.Declaration.PostClearance.decisionDate",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 194,
+                "de": null,
+                "description": "Decision date",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "date"
+                },
+                "children": []
+              },
+              {
+                "tag": "decisionIssuingOffice",
+                "label": "decisionIssuingOffice",
+                "path": "IEH709.Declaration.PostClearance.decisionIssuingOffice",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 194,
+                "de": null,
+                "description": "Decision issuing office",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              },
+              {
+                "tag": "cancellationReason",
+                "label": "cancellationReason",
+                "path": "IEH709.Declaration.PostClearance.cancellationReason",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 194,
+                "de": null,
+                "description": "Cancellation reason",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "2"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "Declarant",
+            "label": "Deklarantas",
+            "path": "IEH709.Declaration.Declarant",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IEH709.Declaration.Declarant.name",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R645LT"
+                ],
+                "source_page": 194,
+                "de": "13 05 016 000",
+                "description": "Name                                                                                                                         R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IEH709.Declaration.Declarant.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 195,
+                "de": "13 05 017 000",
+                "description": "Identification number                                                                                                          R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IEH709.Declaration.Declarant.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "IEH709.Declaration.Declarant.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 195,
+                    "de": "13 05 018 019",
+                    "description": "Street and number                                                                                                              R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IEH709.Declaration.Declarant.Address.postcode",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 195,
+                    "de": "13 05 018 021",
+                    "description": "Postcode                                                                                                                       R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IEH709.Declaration.Declarant.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 195,
+                    "de": "13 05 018 022",
+                    "description": "City                                                                                                                           R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IEH709.Declaration.Declarant.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 195,
+                    "de": "13 05 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Representative",
+            "label": "Atstovas",
+            "path": "IEH709.Declaration.Representative",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": 195,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IEH709.Declaration.Representative.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 195,
+                "de": "13 06 017 000",
+                "description": "Identification number                                                                                                          R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "status",
+                "label": "Statuso kodas",
+                "path": "IEH709.Declaration.Representative.status",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R633LT"
+                ],
+                "source_page": 195,
+                "de": "13 06 030 000",
+                "description": "Status",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfImport",
+            "label": "Importo muitinės įstaiga",
+            "path": "IEH709.Declaration.CustomsOfficeOfImport",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IEH709.Declaration.CustomsOfficeOfImport.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R707LT"
+                ],
+                "source_page": 195,
+                "de": null,
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IEH709.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R591LT": "Declaration.lrn cannot be empty and may contain only the following characters:\n'0-9', 'A-Z', 'a-z', '-', '_', '.', ':', '/', '\\'\nLRN cannot be empty and may contain only the following characters:\n'0-9', 'A-Z', 'a-z', '-', '_', '.', ':', '/', '\\'.",
+    "R622LT": "IF Invalidation.invalidationInitiatedByCustoms = '1' (Yes) THEN\nInvalidation.invalidationRequestDateAndTime cannot be used\nELSE\nInvalidation.invalidationRequestDateAndTime is required\nWhen invalidation is initiated by customs then invalidation request date and time cannot be used.\nWhen invalidation is not initiated by customs then invalidation request date and time is required.",
+    "R623LT": "IF Invalidation.invalidationInitiatedByCustoms = '1' (Yes) THEN\nInvalidation.invalidationJustification is required\nWhen invalidation is initiated by customs then invalidation justification is required.",
+    "R633LT": "Only '2', '3' values of code list 94 are allowed.\nOnly direct (2) or indirect (3) representation can be used.",
+    "R645LT": "IF identificationNumber = 'LT999999999999999' THEN\nname and Address are required\nELSE\nname and Address cannot be used\nIn case when declaration is made on behalf of natural person  (EORI code \"LT999999999999999\" is indicated)\nthe name and address are required.\nIn case EORI code of trader is indicated, the name and address cannot be used.",
+    "R707LT": "Office pointed in data item CustomsOfficeOfImport.referenceNumber must exist\nin correlation code list 94LT (code1) with role (code2) equal to \"9MV\" (see code\nlist 56)\nCustoms office of import must have \"presentation office of Low value consignment\" role."
+  },
+  "deferred_rules": [],
+  "deferred_until": null,
+  "direction_source": "iMDAS volume message introduction"
+}

@@ -1,0 +1,538 @@
+{
+  "id": "ietsac-3.10",
+  "record_type": "LSD",
+  "message": "IETSAC",
+  "label": "TEMPORARY STORAGE GOODS ARRIVAL CONFIRMATION",
+  "description": "A message sent by Declarant or Representative to Supervising Customs Office to inform it that goods that will be\nmoved under temporary storage are going to leave the current storing location.",
+  "mode": "related_message",
+  "direction": "outgoing",
+  "version": "3.10",
+  "volume": "V",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IETSAC.xsd": "a936494de640b262052736514e32156c79cafde16a284b41b334c8eaa3b23497",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IETSAC",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "IETSAC.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "255",
+          "enumeration": [
+            "/IETSAC/Declaration/Declarant/identificationNumber",
+            "/IETSAC/Declaration/Representative/identificationNumber"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IETSAC.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IETSAC.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IETSAC.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 184,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "lrn",
+            "label": "lrn",
+            "path": "IETSAC.Declaration.lrn",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R1161LT"
+            ],
+            "source_page": 184,
+            "de": "12 09 000 000",
+            "description": "LRN",
+            "status": "R",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "22",
+              "pattern": [
+                "[0-9A-Za-z_:/\\-\\.\\\\]{1,}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IETSAC.Declaration.mrn",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 184,
+            "de": null,
+            "description": "MRN                                                                                                                               R1158LT",
+            "status": "R",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ],
+              "length": "18"
+            },
+            "children": []
+          },
+          {
+            "tag": "Declarant",
+            "label": "Deklarantas",
+            "path": "IETSAC.Declaration.Declarant",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 184,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IETSAC.Declaration.Declarant.name",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R645LT"
+                ],
+                "source_page": 184,
+                "de": "13 05 016 000",
+                "description": "Name                                                                                                                              R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IETSAC.Declaration.Declarant.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 184,
+                "de": "13 05 017 000",
+                "description": "Identification number                                                                                                             R1158LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IETSAC.Declaration.Declarant.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "street",
+                    "label": "street",
+                    "path": "IETSAC.Declaration.Declarant.Address.street",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R943LT"
+                    ],
+                    "source_page": 185,
+                    "de": "13 05 018 023",
+                    "description": "Street                                                                                                                          R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "streetAdditionalLine",
+                    "label": "streetAdditionalLine",
+                    "path": "IETSAC.Declaration.Declarant.Address.streetAdditionalLine",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 185,
+                    "de": "13 05 018 024",
+                    "description": "Street                                                                                                                          R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "number",
+                    "label": "number",
+                    "path": "IETSAC.Declaration.Declarant.Address.number",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R943LT"
+                    ],
+                    "source_page": 185,
+                    "de": "13 05 018 025",
+                    "description": "Number                                                                                                                          R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "poBox",
+                    "label": "poBox",
+                    "path": "IETSAC.Declaration.Declarant.Address.poBox",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R943LT"
+                    ],
+                    "source_page": 185,
+                    "de": "13 05 018 026",
+                    "description": "P.O. box                                                                                                                        R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IETSAC.Declaration.Declarant.Address.postcode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R720LT"
+                    ],
+                    "source_page": 185,
+                    "de": "13 05 018 021",
+                    "description": "Postcode                                                                                                                        R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IETSAC.Declaration.Declarant.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 185,
+                    "de": "13 05 018 022",
+                    "description": "City                                                                                                                            R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "subDivision",
+                    "label": "subDivision",
+                    "path": "IETSAC.Declaration.Declarant.Address.subDivision",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 185,
+                    "de": "13 05 018 027",
+                    "description": "Sub-division                                                                                                                    R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IETSAC.Declaration.Declarant.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 185,
+                    "de": "13 05 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "8I",
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Representative",
+            "label": "Atstovas",
+            "path": "IETSAC.Declaration.Representative",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": 185,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IETSAC.Declaration.Representative.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R675LT",
+                  "R1158LT"
+                ],
+                "source_page": 185,
+                "de": "13 06 017 000",
+                "description": "Identification number                                                                                                           R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "status",
+                "label": "Statuso kodas",
+                "path": "IETSAC.Declaration.Representative.status",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R1023LT"
+                ],
+                "source_page": 185,
+                "de": "13 06 030 000",
+                "description": "Status",
+                "status": "R",
+                "system": false,
+                "codelist": "390COM",
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "SupervisingCustomsOffice",
+            "label": "Prižiūrinti muitinės įstaiga",
+            "path": "IETSAC.Declaration.SupervisingCustomsOffice",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IETSAC.Declaration.SupervisingCustomsOffice.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R1158LT"
+                ],
+                "source_page": 186,
+                "de": "17 10 001 000",
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IETSAC.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R1023LT": "Only '2', '3' values of code list 390COM are allowed.\nOnly direct (2) or indirect (3) representation can be used.",
+    "R1158LT": "The Declaration.mrn must be a [TSD.mrn] of an existing TSD in \"released\" state.\nThe following message data must be exactly the same as in pointed declaration:\n- messageSender\n- Declaration.mrn\n- Declaration.Declarant.identificationNumber\n- Declaration.Representative.identificationNumber\n- Declaration.SupervisingCustomsOffice.referenceNumber.\nThe [TSD.Consignment.LoctionOfGoods.typeOfLocation] must be \"B\".\nThe MRN must refer to an existing, released temporary storage declaration.\nThe following message data must be exactly the same as in the pointed declaration:\n- message sender,\n- MRN\n- identification number of declarant,\n- identification number of representative,\n- reference number of supervising customs office.\nThe goods must be located in an authorised place",
+    "R1161LT": "The IETSAC message must refer to an existing IETSDN message, where:\n- IETSAC.Declaration.lrn = IETSDN.Declaration.lrn,\n- IETSAC.Declaration.mrn = IETSDN.Declaration.mrn,\n- message sender identificationNumber (see messageSender\ndata item) is the same in both messages,\n- an IETSDA was sent as a response to this IETSDN.\nThe message must refer to an existing IETSDN message, regarding the same temporary storage declaration,\npreviously sent and successfully handled in the system.",
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R645LT": "IF identificationNumber = 'LT999999999999999' THEN\nname and Address are required\nELSE\nname and Address cannot be used\nIn case when declaration is made on behalf of natural person  (EORI code \"LT999999999999999\" is indicated)\nthe name and address are required.\nIn case EORI code of trader is indicated, the name and address cannot be used.",
+    "R675LT": "Representative.identificationNumber cannot be the same as Declarant.identificationNumber\nRemarks\n- This rule is not applied for IEH* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\n\"C08\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\nAND GoodsItem.preference = \"500\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure \"C01\", \"C08\"\nAND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists on this GoodsItem or GoodsShipment\nAdditionalReference.type = \"Y128\"\nAND Representative.status = \"3\"\nRepresentative shall not be equal to Declarant.",
+    "R720LT": "IF Address.country does not exist in code list 515COM (countries without zip code) THEN\nAddress.postcode is required\nPost code of the address can be skipped only for countries put into code list 515COM (countries without zip code).",
+    "R943LT": "IF Address.poBox is declared THEN\nAddress.street AND Address.number cannot be used\nELSE\nAddress.street AND Address.number are required\nWhen post box is declared then street and number cannot be used.\nStreet and number are required when post box is not used."
+  },
+  "deferred_rules": [],
+  "deferred_until": null,
+  "direction_source": "iMDAS volume message introduction"
+}

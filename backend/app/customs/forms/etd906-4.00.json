@@ -1,0 +1,343 @@
+{
+  "id": "etd906-4.00",
+  "record_type": "TR",
+  "message": "ETD906",
+  "label": "FUNCTIONAL NACK",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "4.00",
+  "effective_date": "2026-03-31",
+  "source_url": "https://mano.muitine.lt/lt/knowledge-bank/software-developers/national-transit-control-system-ntks",
+  "direction_source": "LT-NTKS-TIS-EN-v4.00 ETD scenarios",
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "ETD906",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "ETD906.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message sender",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageRecipient",
+        "label": "messageRecipient",
+        "path": "ETD906.messageRecipient",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message recipient",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "ETD906.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Preparation date and time",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime",
+          "pattern": [
+            "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "ETD906.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message identification",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "messageType",
+        "label": "messageType",
+        "path": "ETD906.messageType",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Message type",
+        "status": "R",
+        "system": true,
+        "codelist": null,
+        "facets": {
+          "base": "token",
+          "enumeration": [
+            "ETD001",
+            "ETD004",
+            "ETD007",
+            "ETD009",
+            "ETD013",
+            "ETD014",
+            "ETD015",
+            "ETD018",
+            "ETD025",
+            "ETD028",
+            "ETD029",
+            "ETD043",
+            "ETD044",
+            "ETD046",
+            "ETD051",
+            "ETD056",
+            "ETD057",
+            "ETD060",
+            "ETD906",
+            "ETD917",
+            "ETD928"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "correlationIdentifier",
+        "label": "correlationIdentifier",
+        "path": "ETD906.correlationIdentifier",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "Correlation identifier",
+        "status": "O",
+        "system": true,
+        "facets": {
+          "base": "token",
+          "pattern": [
+            ".{1,35}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Header",
+        "label": "Header",
+        "path": "ETD906.Header",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "HEADER",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "LRN",
+            "label": "LRN",
+            "path": "ETD906.Header.LRN",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "LRN",
+            "status": "D",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "22",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "MRN",
+            "label": "MRN",
+            "path": "ETD906.Header.MRN",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "MRN",
+            "status": "D",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "pattern": [
+                "([0-1][0-9]|[2][0-4])[A-Z]{2}[A-Z0-9]{13}[0-9]",
+                "([2][4-9]|[3-9][0-9])[A-Z]{2}[A-Z0-9]{12}[J-M][0-9]"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "FunctionalError",
+        "label": "FunctionalError",
+        "path": "ETD906.FunctionalError",
+        "min": 1,
+        "max": 9999,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "FUNCTIONAL ERROR",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "errorPointer",
+            "label": "errorPointer",
+            "path": "ETD906.FunctionalError.errorPointer",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Error pointer",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "512",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "errorCode",
+            "label": "errorCode",
+            "path": "ETD906.FunctionalError.errorCode",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Error code",
+            "status": "R",
+            "system": false,
+            "codelist": "CL180",
+            "facets": {
+              "base": "token",
+              "enumeration": [
+                "12",
+                "13",
+                "14",
+                "15",
+                "26",
+                "50",
+                "51",
+                "52",
+                "90",
+                "92",
+                "93"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "errorReason",
+            "label": "errorReason",
+            "path": "ETD906.FunctionalError.errorReason",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Error reason",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "7",
+              "pattern": [
+                ".{1,7}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "originalAttributeValue",
+            "label": "originalAttributeValue",
+            "path": "ETD906.FunctionalError.originalAttributeValue",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "Original attribute value",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "normalizedString",
+              "maxLength": "512",
+              "pattern": [
+                "\\P{Z}(.*\\P{Z})?"
+              ]
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "source_files": {
+    "ETD906.xsd": "2e09d838b38a6dfdef2ba05d426e7e8e738b4f77d5fa6f050014dca4eaa6db41",
+    "ctypes.xsd": "409d751761ec1b9403d166d9157ff14202a783cba7be500229215b24d307136e",
+    "doc.xsd": "4c3c18600e4c52694acba1a0b40990aa8d0d19ec11067201457ef24e5a6c9723",
+    "stypes.xsd": "b62fb670e73474ee8cb56e6b0844af345ddeac46ca9cf41e52d3f87c5d1ad9d0",
+    "tcl.xsd": "1e820bbb24dcd7a7ff849c8ab7bf034c39c6cf2b3757eeca5f0594b731cdbd2b",
+    "htypes.xsd": "5d627aca289d03c00556e6d60aad37684c5c93f5a84e169b54dd15413ec44673"
+  },
+  "rules": {}
+}

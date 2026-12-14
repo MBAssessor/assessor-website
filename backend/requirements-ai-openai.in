@@ -1,0 +1,4 @@
+# Direct input for the optional AI provider SDK. Installation never enables AI.
+# Resolve with requirements.lock.txt as constraints; review all changes before
+# appending exact missing transitive pins to that existing runtime lock.
+openai==2.54.0

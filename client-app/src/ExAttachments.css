@@ -1,0 +1,20 @@
+.ex-attachments-tools{display:flex;gap:4px;padding:6px;border-bottom:1px solid #aaa;background:linear-gradient(#fff,#ddd)}
+.ex-attachments-notice{padding:12px;line-height:1.4}
+.ex-attachments-grid{flex:1;min-height:0;overflow:auto;background:#fff;border-bottom:1px solid #aaa}
+.ex-attachments-grid table{width:100%;table-layout:fixed;border-collapse:collapse;font:14px Arial,sans-serif}
+.ex-attachments-grid th,.ex-attachments-grid td{height:28px;border:1px solid #ccc;padding:2px 5px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-attachments-grid th{background:linear-gradient(#fff,#bbb);font-weight:normal}
+.ex-attachments-grid tr[aria-selected=true]{background:#b7d9f0;outline:2px solid #000;outline-offset:-2px}
+.ex-attachments-grid a{color:#00c;text-decoration:underline}
+.ex-attachment-detached{color:#666;font-style:italic}
+.ex-attachments-bottom{display:flex;justify-content:space-between;gap:8px;padding:8px;font-size:13px}
+.ex-attachments-bottom label{display:flex;align-items:center;gap:4px}
+.ex-attachments-note{font-size:12px;padding:0 8px;margin:0;color:#444}
+.ex-attachment-editor{display:flex;flex-direction:column}
+.ex-attachment-fields{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto}
+.ex-attachment-fields strong{border-bottom:1px solid #aaa;padding-bottom:5px}
+.ex-attachment-fields label{display:flex;align-items:start;gap:8px}
+.ex-attachment-fields input,.ex-attachment-fields textarea{flex:1;min-width:0;font:14px Arial,sans-serif;color:#111;background:#fff;border:2px inset #eee;border-radius:0;padding:2px}
+.ex-attachment-fields input:read-only{background:#efefef}
+.ex-attachment-fields textarea{min-height:75px;resize:vertical}
+.ex-attachment-editor footer{display:flex;justify-content:center;gap:10px;padding:10px}

@@ -1,0 +1,43 @@
+.wa-document-preparation button {
+  color: #fff;
+  background: #075985;
+  border: 1px solid #38bdf8;
+  min-height: 32px;
+  cursor: pointer;
+}
+.wa-document-preparation button:hover:not(:disabled) {
+  background: #0c4a6e;
+  border-color: #7dd3fc;
+}
+.wa-document-preparation button:disabled {
+  background: #e2e8f0 !important;
+  color: #475569 !important;
+  border: 1px solid #94a3b8 !important;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.wa-document-preparation input:not([type="checkbox"]):not([type="radio"]),
+.wa-document-preparation select,
+.wa-document-preparation textarea {
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #fff;
+  border: 1px solid #64748b;
+}
+.wa-document-preparation input:disabled,
+.wa-document-preparation select:disabled,
+.wa-document-preparation textarea:disabled {
+  color: #475569;
+  background-color: #f1f5f9;
+  opacity: 1;
+}
+.wa-document-preparation button:focus-visible,
+.wa-document-preparation input:focus-visible,
+.wa-document-preparation select:focus-visible,
+.wa-document-preparation textarea:focus-visible,
+.wa-document-preparation summary:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+.wa-document-preparation > div:first-child a { color: #7dd3fc; text-decoration: underline; }
+.wa-document-preparation summary { cursor: pointer; }

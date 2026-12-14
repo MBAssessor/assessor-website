@@ -1,0 +1,3679 @@
+{
+  "id": "ieh713-3.10",
+  "record_type": "IM",
+  "message": "IEH713",
+  "label": "LVC IMPORT DECLARATION AMENDMENT",
+  "description": "Amendment of customs declaration for release for free circulation in respect of a consignment which benefits from\na relief from import duty in accordance with Article 23(1) or Article 25(1) of Regulation (EC) No 1186/2009. See\ncolumn H7 of EUCDM. Amendment can be delivered before or after MRN allocation. It is sent by Declarant or\nRepresentative to Customs office of import.\nThis  message  (when  accepted)  will  replace  all  declaration  data  including  attachments  delivered  by  previous\ndeclaration/amendment messages or by separate IExxAT messages.",
+  "mode": "related_message",
+  "direction": "outgoing",
+  "version": "3.10",
+  "volume": "II",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IEH713.xsd": "5e05a7812c49e252dc016cee87e3f66db9ea3de124788c4b59291353efd97013",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IEH713",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "IEH713.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "255",
+          "enumeration": [
+            "/IEH713/Declaration/Declarant/identificationNumber",
+            "/IEH713/Declaration/Representative/identificationNumber"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IEH713.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IEH713.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IEH713.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 206,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "lrn",
+            "label": "lrn",
+            "path": "IEH713.Declaration.lrn",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R591LT"
+            ],
+            "source_page": 206,
+            "de": "12 09 000 000",
+            "description": "LRN                                                                                                                                R660LT",
+            "status": "O",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "22",
+              "pattern": [
+                "[0-9A-Za-z_:/\\-\\.\\\\]{1,}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IEH713.Declaration.mrn",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R580LT",
+              "R670LT",
+              "R1205LT"
+            ],
+            "source_page": 206,
+            "de": null,
+            "description": "MRN                                                                                                                                R588LT",
+            "status": "O",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ],
+              "length": "18"
+            },
+            "children": []
+          },
+          {
+            "tag": "additionalDeclarationType",
+            "label": "Papildomas deklaracijos tipas",
+            "path": "IEH713.Declaration.additionalDeclarationType",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R630LT"
+            ],
+            "source_page": 206,
+            "de": "11 02 000 000",
+            "description": "Additional declaration type                                                                                                        R670LT",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "length": "1"
+            },
+            "children": []
+          },
+          {
+            "tag": "deferredPayment",
+            "label": "deferredPayment",
+            "path": "IEH713.Declaration.deferredPayment",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 206,
+            "de": "12 10 000 000",
+            "description": "Deferred payment                                                                                                                   R596LT",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "communicationLanguage",
+            "label": "communicationLanguage",
+            "path": "IEH713.Declaration.communicationLanguage",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R692LT"
+            ],
+            "source_page": 207,
+            "de": null,
+            "description": "Communication language",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "length": "2",
+              "enumeration": [
+                "en",
+                "lt"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "Importer",
+            "label": "Importuotojas",
+            "path": "IEH713.Declaration.Importer",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IEH713.Declaration.Importer.name",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R645LT"
+                ],
+                "source_page": 207,
+                "de": "13 04 016 000",
+                "description": "Name                                                                                                                                 R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IEH713.Declaration.Importer.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 207,
+                "de": "13 04 017 000",
+                "description": "Identification number                                                                                                                R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "aeoStatus",
+                "label": "aeoStatus",
+                "path": "IEH713.Declaration.Importer.aeoStatus",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": 207,
+                "de": null,
+                "description": "AEO status",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "4"
+                },
+                "children": []
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IEH713.Declaration.Importer.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "IEH713.Declaration.Importer.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 207,
+                    "de": "13 04 018 019",
+                    "description": "Street and number                                                                                                                    R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IEH713.Declaration.Importer.Address.postcode",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 207,
+                    "de": "13 04 018 021",
+                    "description": "Postcode                                                                                                                             R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IEH713.Declaration.Importer.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 207,
+                    "de": "13 04 018 022",
+                    "description": "City                                                                                                                                 R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IEH713.Declaration.Importer.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 207,
+                    "de": "13 04 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Declarant",
+            "label": "Deklarantas",
+            "path": "IEH713.Declaration.Declarant",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 208,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IEH713.Declaration.Declarant.name",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R645LT"
+                ],
+                "source_page": 208,
+                "de": "13 05 016 000",
+                "description": "Name                                                                                                                             R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IEH713.Declaration.Declarant.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R676LT"
+                ],
+                "source_page": 208,
+                "de": "13 05 017 000",
+                "description": "Identification number                                                                                                            R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IEH713.Declaration.Declarant.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "IEH713.Declaration.Declarant.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 208,
+                    "de": "13 05 018 019",
+                    "description": "Street and number                                                                                                                R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IEH713.Declaration.Declarant.Address.postcode",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 208,
+                    "de": "13 05 018 021",
+                    "description": "Postcode                                                                                                                         R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IEH713.Declaration.Declarant.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 208,
+                    "de": "13 05 018 022",
+                    "description": "City                                                                                                                             R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IEH713.Declaration.Declarant.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 208,
+                    "de": "13 05 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "aeoStatus",
+                "label": "aeoStatus",
+                "path": "IEH713.Declaration.Declarant.aeoStatus",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": 208,
+                "de": null,
+                "description": "AEO status",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "4"
+                },
+                "children": []
+              },
+              {
+                "tag": "ContactPerson",
+                "label": "Kontaktinis asmuo",
+                "path": "IEH713.Declaration.Declarant.ContactPerson",
+                "min": 0,
+                "max": 9,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IEH713.Declaration.Declarant.ContactPerson.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 209,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "name",
+                    "label": "Pavadinimas",
+                    "path": "IEH713.Declaration.Declarant.ContactPerson.name",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 209,
+                    "de": "13 05 074 016",
+                    "description": "Name                                                                                                                           R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "phoneNumber",
+                    "label": "Telefono numeris",
+                    "path": "IEH713.Declaration.Declarant.ContactPerson.phoneNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R1189LT"
+                    ],
+                    "source_page": 209,
+                    "de": "13 05 074 075",
+                    "description": "Phone number                                                                                                                   R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "eMailAddress",
+                    "label": "El. paštas",
+                    "path": "IEH713.Declaration.Declarant.ContactPerson.eMailAddress",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R597LT"
+                    ],
+                    "source_page": 209,
+                    "de": "13 05 074 076",
+                    "description": "E-mail address                                                                                                                 R1191LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "256",
+                      "pattern": [
+                        "\\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Representative",
+            "label": "Atstovas",
+            "path": "IEH713.Declaration.Representative",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": 209,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IEH713.Declaration.Representative.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R675LT"
+                ],
+                "source_page": 209,
+                "de": "13 06 017 000",
+                "description": "Identification number                                                                                                          R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "status",
+                "label": "Statuso kodas",
+                "path": "IEH713.Declaration.Representative.status",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R633LT"
+                ],
+                "source_page": 209,
+                "de": "13 06 030 000",
+                "description": "Status",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              },
+              {
+                "tag": "aeoStatus",
+                "label": "aeoStatus",
+                "path": "IEH713.Declaration.Representative.aeoStatus",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": 209,
+                "de": null,
+                "description": "AEO status",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "4"
+                },
+                "children": []
+              },
+              {
+                "tag": "ContactPerson",
+                "label": "Kontaktinis asmuo",
+                "path": "IEH713.Declaration.Representative.ContactPerson",
+                "min": 0,
+                "max": 9,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IEH713.Declaration.Representative.ContactPerson.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 209,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "name",
+                    "label": "Pavadinimas",
+                    "path": "IEH713.Declaration.Representative.ContactPerson.name",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 209,
+                    "de": "13 06 074 016",
+                    "description": "Name                                                                                                                           R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "phoneNumber",
+                    "label": "Telefono numeris",
+                    "path": "IEH713.Declaration.Representative.ContactPerson.phoneNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R1189LT"
+                    ],
+                    "source_page": 210,
+                    "de": "13 06 074 075",
+                    "description": "Phone number                                                                                                               R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "eMailAddress",
+                    "label": "El. paštas",
+                    "path": "IEH713.Declaration.Representative.ContactPerson.eMailAddress",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R597LT"
+                    ],
+                    "source_page": 210,
+                    "de": "13 06 074 076",
+                    "description": "E-mail address                                                                                                             R1191LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "256",
+                      "pattern": [
+                        "\\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "PersonProvidingGuarantee",
+            "label": "PersonProvidingGuarantee",
+            "path": "IEH713.Declaration.PersonProvidingGuarantee",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IEH713.Declaration.PersonProvidingGuarantee.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 210,
+                "de": "13 20 017 000",
+                "description": "Identification number                                                                                                      R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfImport",
+            "label": "Importo muitinės įstaiga",
+            "path": "IEH713.Declaration.CustomsOfficeOfImport",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IEH713.Declaration.CustomsOfficeOfImport.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R670LT"
+                ],
+                "source_page": 210,
+                "de": null,
+                "description": "Reference number                                                                                                           R707LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "Guarantee",
+            "label": "Garantija",
+            "path": "IEH713.Declaration.Guarantee",
+            "min": 0,
+            "max": 9,
+            "rules": [
+              "R716LT",
+              "R1266LT"
+            ],
+            "source_page": 210,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "sequenceNumber",
+                "label": "Eilės numeris",
+                "path": "IEH713.Declaration.Guarantee.sequenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 210,
+                "de": null,
+                "description": "Sequence number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "guaranteeType",
+                "label": "Garantijos tipas",
+                "path": "IEH713.Declaration.Guarantee.guaranteeType",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R634LT"
+                ],
+                "source_page": 210,
+                "de": "99 02 000 000",
+                "description": "Guarantee type                                                                                                             R716LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              },
+              {
+                "tag": "GuaranteeReference",
+                "label": "Garantijos nuoroda",
+                "path": "IEH713.Declaration.Guarantee.GuaranteeReference",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IEH713.Declaration.Guarantee.GuaranteeReference.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 211,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "grn",
+                    "label": "grn",
+                    "path": "IEH713.Declaration.Guarantee.GuaranteeReference.grn",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R718LT",
+                      "R1064LT",
+                      "R1261LT"
+                    ],
+                    "source_page": 211,
+                    "de": "99 03 069 000",
+                    "description": "GRN                                                                                                                       R715LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "24",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "accessCode",
+                    "label": "Prieigos kodas",
+                    "path": "IEH713.Declaration.Guarantee.GuaranteeReference.accessCode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R717LT"
+                    ],
+                    "source_page": 211,
+                    "de": "99 03 070 000",
+                    "description": "Access code",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "4",
+                      "length": "4"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "currency",
+                    "label": "Valiuta",
+                    "path": "IEH713.Declaration.Guarantee.GuaranteeReference.currency",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R695LT"
+                    ],
+                    "source_page": 211,
+                    "de": "99 03 012 000",
+                    "description": "Currency                                                                                                                  R696LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "guaranteeAmount",
+                    "label": "guaranteeAmount",
+                    "path": "IEH713.Declaration.Guarantee.GuaranteeReference.guaranteeAmount",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R581LT"
+                    ],
+                    "source_page": 211,
+                    "de": null,
+                    "description": "Guarantee amount                                                                                                          R694LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "2",
+                      "minExclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "amountToBeCovered",
+                    "label": "Garantija užtikrinama suma",
+                    "path": "IEH713.Declaration.Guarantee.GuaranteeReference.amountToBeCovered",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R581LT"
+                    ],
+                    "source_page": 211,
+                    "de": "99 03 071 000",
+                    "description": "Amount to be covered                                                                                                      R719LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "2",
+                      "minExclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "otherGuaranteeReference",
+                    "label": "otherGuaranteeReference",
+                    "path": "IEH713.Declaration.Guarantee.GuaranteeReference.otherGuaranteeReference",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R716LT",
+                      "R1064LT"
+                    ],
+                    "source_page": 211,
+                    "de": "99 03 073 000",
+                    "description": "Other guarantee reference                                                                                                 R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "CustomsOfficeOfGuarantee",
+                    "label": "CustomsOfficeOfGuarantee",
+                    "path": "IEH713.Declaration.Guarantee.GuaranteeReference.CustomsOfficeOfGuarantee",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "referenceNumber",
+                        "label": "Nuorodos numeris",
+                        "path": "IEH713.Declaration.Guarantee.GuaranteeReference.CustomsOfficeOfGuarantee.referenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 211,
+                        "de": "99 03 072 000",
+                        "description": "Reference number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "8"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "GoodsShipment",
+            "label": "Prekių siunta",
+            "path": "IEH713.Declaration.GoodsShipment",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumberUCR",
+                "label": "referenceNumberUCR",
+                "path": "IEH713.Declaration.GoodsShipment.referenceNumberUCR",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R605LT"
+                ],
+                "source_page": 211,
+                "de": "12 08 000 000",
+                "description": "Reference number/UCR                                                                                                      R939LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "35",
+                  "pattern": [
+                    "[!-~][ -~]{1,33}[!-~]|[!-~]{1,2}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "grossMass",
+                "label": "Bruto svoris",
+                "path": "IEH713.Declaration.GoodsShipment.grossMass",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R581LT",
+                  "R670LT"
+                ],
+                "source_page": 212,
+                "de": "18 04 000 000",
+                "description": "Gross mass                                                                                                                R640LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "decimal",
+                  "totalDigits": "16",
+                  "fractionDigits": "6"
+                },
+                "children": []
+              },
+              {
+                "tag": "PreviousDocument",
+                "label": "Ankstesnis dokumentas",
+                "path": "IEH713.Declaration.GoodsShipment.PreviousDocument",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.PreviousDocument.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 212,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.PreviousDocument.referenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 212,
+                    "de": "12 01 001 000",
+                    "description": "Reference number                                                                                                          R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "type",
+                    "label": "Rūšies kodas",
+                    "path": "IEH713.Declaration.GoodsShipment.PreviousDocument.type",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R701LT"
+                    ],
+                    "source_page": 212,
+                    "de": "12 01 002 000",
+                    "description": "Type",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "4"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "AdditionalInformation",
+                "label": "Papildoma informacija",
+                "path": "IEH713.Declaration.GoodsShipment.AdditionalInformation",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.AdditionalInformation.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 212,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "code",
+                    "label": "Kodas",
+                    "path": "IEH713.Declaration.GoodsShipment.AdditionalInformation.code",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R672LT"
+                    ],
+                    "source_page": 212,
+                    "de": "12 02 008 000",
+                    "description": "Code",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "text",
+                    "label": "Paaiškinimas",
+                    "path": "IEH713.Declaration.GoodsShipment.AdditionalInformation.text",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 212,
+                    "de": "12 02 009 000",
+                    "description": "Text                                                                                                                      R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "512",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "SupportingDocument",
+                "label": "Pateikiamas dokumentas",
+                "path": "IEH713.Declaration.GoodsShipment.SupportingDocument",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.SupportingDocument.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 212,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.SupportingDocument.referenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 213,
+                    "de": "12 03 001 000",
+                    "description": "Reference number                                                                                                          R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "type",
+                    "label": "Rūšies kodas",
+                    "path": "IEH713.Declaration.GoodsShipment.SupportingDocument.type",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R701LT"
+                    ],
+                    "source_page": 213,
+                    "de": "12 03 002 000",
+                    "description": "Type",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "4"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "AdditionalReference",
+                "label": "Papildoma nuoroda",
+                "path": "IEH713.Declaration.GoodsShipment.AdditionalReference",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.AdditionalReference.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 213,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.AdditionalReference.referenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 213,
+                    "de": "12 04 001 000",
+                    "description": "Reference number                                                                                                          R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "type",
+                    "label": "Rūšies kodas",
+                    "path": "IEH713.Declaration.GoodsShipment.AdditionalReference.type",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R701LT"
+                    ],
+                    "source_page": 213,
+                    "de": "12 04 002 000",
+                    "description": "Type",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "4"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "TransportDocument",
+                "label": "Transporto dokumentas",
+                "path": "IEH713.Declaration.GoodsShipment.TransportDocument",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.TransportDocument.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 213,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumber",
+                    "label": "Nuorodos numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.TransportDocument.referenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 213,
+                    "de": "12 05 001 000",
+                    "description": "Reference number                                                                                                          R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "type",
+                    "label": "Rūšies kodas",
+                    "path": "IEH713.Declaration.GoodsShipment.TransportDocument.type",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R642LT"
+                    ],
+                    "source_page": 213,
+                    "de": "12 05 002 000",
+                    "description": "Type                                                                                                                      R701LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "4"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "Exporter",
+                "label": "Eksportuotojas",
+                "path": "IEH713.Declaration.GoodsShipment.Exporter",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R602LT"
+                ],
+                "source_page": 213,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "name",
+                    "label": "Pavadinimas",
+                    "path": "IEH713.Declaration.GoodsShipment.Exporter.name",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 214,
+                    "de": null,
+                    "description": "Name                                                                                                                         R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "Address",
+                    "label": "Adresas",
+                    "path": "IEH713.Declaration.GoodsShipment.Exporter.Address",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "streetAndNumber",
+                        "label": "Gatvė ir namo numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.Exporter.Address.streetAndNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 214,
+                        "de": "13 01 018 019",
+                        "description": "Street and number                                                                                                            R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "postcode",
+                        "label": "Pašto kodas",
+                        "path": "IEH713.Declaration.GoodsShipment.Exporter.Address.postcode",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 214,
+                        "de": "13 01 018 021",
+                        "description": "Postcode                                                                                                                     R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "17",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "city",
+                        "label": "Miestas",
+                        "path": "IEH713.Declaration.GoodsShipment.Exporter.Address.city",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 214,
+                        "de": "13 01 018 022",
+                        "description": "City                                                                                                                         R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "35",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "country",
+                        "label": "Šalis",
+                        "path": "IEH713.Declaration.GoodsShipment.Exporter.Address.country",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 214,
+                        "de": "13 01 018 020",
+                        "description": "Country code",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "AdditionalFiscalReference",
+                "label": "AdditionalFiscalReference",
+                "path": "IEH713.Declaration.GoodsShipment.AdditionalFiscalReference",
+                "min": 0,
+                "max": 99,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.AdditionalFiscalReference.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 214,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "role",
+                    "label": "role",
+                    "path": "IEH713.Declaration.GoodsShipment.AdditionalFiscalReference.role",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R709LT",
+                      "R711LT",
+                      "R714LT"
+                    ],
+                    "source_page": 214,
+                    "de": "13 16 031 000",
+                    "description": "Role                                                                                                                         R710LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "vatIdentificationNumber",
+                    "label": "vatIdentificationNumber",
+                    "path": "IEH713.Declaration.GoodsShipment.AdditionalFiscalReference.vatIdentificationNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R592LT",
+                      "R712LT",
+                      "R713LT"
+                    ],
+                    "source_page": 214,
+                    "de": "13 16 034 000",
+                    "description": "VAT identification number                                                                                                    R677LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S+"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "TransportCostsToDestination",
+                "label": "TransportCostsToDestination",
+                "path": "IEH713.Declaration.GoodsShipment.TransportCostsToDestination",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "currency",
+                    "label": "Valiuta",
+                    "path": "IEH713.Declaration.GoodsShipment.TransportCostsToDestination.currency",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 215,
+                    "de": "14 15 012 000",
+                    "description": "Currency code",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "3"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "amount",
+                    "label": "amount",
+                    "path": "IEH713.Declaration.GoodsShipment.TransportCostsToDestination.amount",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R581LT"
+                    ],
+                    "source_page": 215,
+                    "de": "14 15 014 000",
+                    "description": "Amount",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "2",
+                      "minExclusive": "0"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "LocationOfGoods",
+                "label": "Prekių buvimo vieta",
+                "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "typeOfLocation",
+                    "label": "typeOfLocation",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.typeOfLocation",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 215,
+                    "de": "16 15 045 000",
+                    "description": "Type of location",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "qualifierOfIdentification",
+                    "label": "qualifierOfIdentification",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.qualifierOfIdentification",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 215,
+                    "de": "16 15 046 000",
+                    "description": "Qualifier of identification",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "unLocode",
+                    "label": "UN/LOCODE",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.unLocode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R654LT"
+                    ],
+                    "source_page": 215,
+                    "de": "16 15 036 000",
+                    "description": "UN/LOCODE",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "authorisationNumber",
+                    "label": "authorisationNumber",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.authorisationNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R654LT"
+                    ],
+                    "source_page": 215,
+                    "de": "16 15 052 000",
+                    "description": "Authorisation number                                                                                                      R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "additionalIdentifier",
+                    "label": "additionalIdentifier",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.additionalIdentifier",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R655LT"
+                    ],
+                    "source_page": 215,
+                    "de": "16 15 053 000",
+                    "description": "Additional identifier                                                                                                     R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "4",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "CustomsOffice",
+                    "label": "CustomsOffice",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.CustomsOffice",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "referenceNumber",
+                        "label": "Nuorodos numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.CustomsOffice.referenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 215,
+                        "de": "16 15 047 001",
+                        "description": "Customs office reference number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "8"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "GNSS",
+                    "label": "GNSS",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.GNSS",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "latitude",
+                        "label": "latitude",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.GNSS.latitude",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 215,
+                        "de": "16 15 048 049",
+                        "description": "Latitude",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "17",
+                          "pattern": [
+                            "[+-]?([0-8]?[0-9]\\.[0-9]{5,7}|90.000000?0?)"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "longitude",
+                        "label": "longitude",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.GNSS.longitude",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 216,
+                        "de": "16 15 048 050",
+                        "description": "Longitude",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "17",
+                          "pattern": [
+                            "[+-]?((0?[0-9]?|1[0-7])[0-9]\\.[0-9]{5,7}|180.000000?0?)"
+                          ]
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "EconomicOperator",
+                    "label": "EconomicOperator",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.EconomicOperator",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "identificationNumber",
+                        "label": "Identifikavimo numeris / EORI",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.EconomicOperator.identificationNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R590LT"
+                        ],
+                        "source_page": 216,
+                        "de": "16 15 051 017",
+                        "description": "Identification number                                                                                                       R647LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "17",
+                          "pattern": [
+                            "[A-Z]{2}[!-~]{1,15}"
+                          ]
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "Address",
+                    "label": "Adresas",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.Address",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "streetAndNumber",
+                        "label": "Gatvė ir namo numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.Address.streetAndNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 216,
+                        "de": "16 15 018 019",
+                        "description": "Street and number                                                                                                           R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "postcode",
+                        "label": "Pašto kodas",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.Address.postcode",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 216,
+                        "de": "16 15 018 021",
+                        "description": "Postcode                                                                                                                    R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "17",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "city",
+                        "label": "Miestas",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.Address.city",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 216,
+                        "de": "16 15 018 022",
+                        "description": "City                                                                                                                        R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "35",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "country",
+                        "label": "Šalis",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.Address.country",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 216,
+                        "de": "16 15 018 020",
+                        "description": "Country code",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "PostcodeAddress",
+                    "label": "PostcodeAddress",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.PostcodeAddress",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "postcode",
+                        "label": "Pašto kodas",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.PostcodeAddress.postcode",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 216,
+                        "de": "16 15 081 021",
+                        "description": "Postcode                                                                                                                    R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "17",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "houseNumber",
+                        "label": "houseNumber",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.PostcodeAddress.houseNumber",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 216,
+                        "de": "16 15 081 025",
+                        "description": "House number                                                                                                                R596LT",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "35",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "country",
+                        "label": "Šalis",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.PostcodeAddress.country",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 216,
+                        "de": "16 15 081 020",
+                        "description": "Country",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "ContactPerson",
+                    "label": "Kontaktinis asmuo",
+                    "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.ContactPerson",
+                    "min": 0,
+                    "max": 9,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.ContactPerson.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 217,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "name",
+                        "label": "Pavadinimas",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.ContactPerson.name",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 217,
+                        "de": "16 15 074 016",
+                        "description": "Name                                                                                                                     R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "phoneNumber",
+                        "label": "Telefono numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.ContactPerson.phoneNumber",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 217,
+                        "de": "16 15 074 075",
+                        "description": "Phone number                                                                                                             R596LT",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "35",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "eMailAddress",
+                        "label": "El. paštas",
+                        "path": "IEH713.Declaration.GoodsShipment.LocationOfGoods.ContactPerson.eMailAddress",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 217,
+                        "de": "16 15 074 076",
+                        "description": "E-mail address",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "256",
+                          "pattern": [
+                            "\\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}"
+                          ]
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "GoodsItem",
+                "label": "Prekė",
+                "path": "IEH713.Declaration.GoodsShipment.GoodsItem",
+                "min": 1,
+                "max": 999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "R",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "goodsItemNumber",
+                    "label": "Prekės eilės numeris",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.goodsItemNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R637LT"
+                    ],
+                    "source_page": 217,
+                    "de": "11 03 000 000",
+                    "description": "Goods item number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "referenceNumberUCR",
+                    "label": "referenceNumberUCR",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.referenceNumberUCR",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R605LT"
+                    ],
+                    "source_page": 217,
+                    "de": "12 08 000 000",
+                    "description": "Reference number/UCR                                                                                                     R939LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "[!-~][ -~]{1,33}[!-~]|[!-~]{1,2}"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "supplementaryUnits",
+                    "label": "Papildomi matavimo vienetai",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.supplementaryUnits",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 217,
+                    "de": "18 02 000 000",
+                    "description": "Supplementary units",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "6",
+                      "minExclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "grossMass",
+                    "label": "Bruto svoris",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.grossMass",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R581LT"
+                    ],
+                    "source_page": 217,
+                    "de": "18 04 000 000",
+                    "description": "Gross mass                                                                                                               R670LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "6"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "descriptionOfGoods",
+                    "label": "Prekės aprašymas",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.descriptionOfGoods",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 217,
+                    "de": "18 05 000 000",
+                    "description": "Description of goods                                                                                                     R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "512",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "AdditionalProcedure",
+                    "label": "Papildoma procedūra",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalProcedure",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalProcedure.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 218,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "additionalProcedure",
+                        "label": "additionalProcedure",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalProcedure.additionalProcedure",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R649LT"
+                        ],
+                        "source_page": 218,
+                        "de": "11 10 000 000",
+                        "description": "Additional procedure                                                                                                    R710LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "3"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "PreviousDocument",
+                    "label": "Ankstesnis dokumentas",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.PreviousDocument",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.PreviousDocument.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 218,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "referenceNumber",
+                        "label": "Nuorodos numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.PreviousDocument.referenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 218,
+                        "de": "12 01 001 000",
+                        "description": "Reference number                                                                                                        R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "type",
+                        "label": "Rūšies kodas",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.PreviousDocument.type",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R701LT"
+                        ],
+                        "source_page": 218,
+                        "de": "12 01 002 000",
+                        "description": "Type",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "4"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "AdditionalInformation",
+                    "label": "Papildoma informacija",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalInformation",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalInformation.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 218,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "code",
+                        "label": "Kodas",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalInformation.code",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R672LT"
+                        ],
+                        "source_page": 218,
+                        "de": "12 02 008 000",
+                        "description": "Code",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "text",
+                        "label": "Paaiškinimas",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalInformation.text",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 218,
+                        "de": "12 02 009 000",
+                        "description": "Text                                                                                                                    R596LT",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "512",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "SupportingDocument",
+                    "label": "Pateikiamas dokumentas",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.SupportingDocument",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.SupportingDocument.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 219,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "referenceNumber",
+                        "label": "Nuorodos numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.SupportingDocument.referenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 219,
+                        "de": "12 03 001 000",
+                        "description": "Reference number                                                                                                          R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "type",
+                        "label": "Rūšies kodas",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.SupportingDocument.type",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R701LT"
+                        ],
+                        "source_page": 219,
+                        "de": "12 03 002 000",
+                        "description": "Type",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "4"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "AdditionalReference",
+                    "label": "Papildoma nuoroda",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalReference",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalReference.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 219,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "referenceNumber",
+                        "label": "Nuorodos numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalReference.referenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 219,
+                        "de": "12 04 001 000",
+                        "description": "Reference number                                                                                                          R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "type",
+                        "label": "Rūšies kodas",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.AdditionalReference.type",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R701LT"
+                        ],
+                        "source_page": 219,
+                        "de": "12 04 002 000",
+                        "description": "Type",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "4"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "TransportDocument",
+                    "label": "Transporto dokumentas",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.TransportDocument",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.TransportDocument.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 219,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "referenceNumber",
+                        "label": "Nuorodos numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.TransportDocument.referenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 219,
+                        "de": "12 05 001 000",
+                        "description": "Reference number                                                                                                          R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "type",
+                        "label": "Rūšies kodas",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.TransportDocument.type",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R642LT"
+                        ],
+                        "source_page": 219,
+                        "de": "12 05 002 000",
+                        "description": "Type                                                                                                                      R701LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "4"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "Exporter",
+                    "label": "Eksportuotojas",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.Exporter",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "name",
+                        "label": "Pavadinimas",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.Exporter.name",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 220,
+                        "de": null,
+                        "description": "Name                                                                                                                     R596LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "70",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "Address",
+                        "label": "Adresas",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.Exporter.Address",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "",
+                        "status": "R",
+                        "system": false,
+                        "children": [
+                          {
+                            "tag": "streetAndNumber",
+                            "label": "Gatvė ir namo numeris",
+                            "path": "IEH713.Declaration.GoodsShipment.GoodsItem.Exporter.Address.streetAndNumber",
+                            "min": 1,
+                            "max": 1,
+                            "rules": [
+                              "R580LT"
+                            ],
+                            "source_page": 220,
+                            "de": "13 01 018 019",
+                            "description": "Street and number                                                                                                        R596LT",
+                            "status": "R",
+                            "system": false,
+                            "facets": {
+                              "base": "string",
+                              "maxLength": "70",
+                              "pattern": [
+                                "\\S(.|\\r|\\n)*\\S|\\S"
+                              ]
+                            },
+                            "children": []
+                          },
+                          {
+                            "tag": "postcode",
+                            "label": "Pašto kodas",
+                            "path": "IEH713.Declaration.GoodsShipment.GoodsItem.Exporter.Address.postcode",
+                            "min": 1,
+                            "max": 1,
+                            "rules": [
+                              "R580LT"
+                            ],
+                            "source_page": 220,
+                            "de": "13 01 018 021",
+                            "description": "Postcode                                                                                                                 R596LT",
+                            "status": "R",
+                            "system": false,
+                            "facets": {
+                              "base": "string",
+                              "maxLength": "17",
+                              "pattern": [
+                                "\\S(.|\\r|\\n)*\\S|\\S"
+                              ]
+                            },
+                            "children": []
+                          },
+                          {
+                            "tag": "city",
+                            "label": "Miestas",
+                            "path": "IEH713.Declaration.GoodsShipment.GoodsItem.Exporter.Address.city",
+                            "min": 1,
+                            "max": 1,
+                            "rules": [
+                              "R580LT"
+                            ],
+                            "source_page": 220,
+                            "de": "13 01 018 022",
+                            "description": "City                                                                                                                     R596LT",
+                            "status": "R",
+                            "system": false,
+                            "facets": {
+                              "base": "string",
+                              "maxLength": "35",
+                              "pattern": [
+                                "\\S(.|\\r|\\n)*\\S|\\S"
+                              ]
+                            },
+                            "children": []
+                          },
+                          {
+                            "tag": "country",
+                            "label": "Šalis",
+                            "path": "IEH713.Declaration.GoodsShipment.GoodsItem.Exporter.Address.country",
+                            "min": 1,
+                            "max": 1,
+                            "rules": [],
+                            "source_page": 220,
+                            "de": "13 01 018 020",
+                            "description": "Country code",
+                            "status": "R",
+                            "system": false,
+                            "facets": {
+                              "base": "string",
+                              "length": "2"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "DutiesAndTaxesInfo",
+                    "label": "DutiesAndTaxesInfo",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.DutiesAndTaxesInfo",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "TaxBaseInfo",
+                        "label": "TaxBaseInfo",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.DutiesAndTaxesInfo.TaxBaseInfo",
+                        "min": 0,
+                        "max": 9,
+                        "rules": [],
+                        "source_page": null,
+                        "de": null,
+                        "description": "",
+                        "status": "O",
+                        "system": false,
+                        "children": [
+                          {
+                            "tag": "sequenceNumber",
+                            "label": "Eilės numeris",
+                            "path": "IEH713.Declaration.GoodsShipment.GoodsItem.DutiesAndTaxesInfo.TaxBaseInfo.sequenceNumber",
+                            "min": 1,
+                            "max": 1,
+                            "rules": [
+                              "R589LT"
+                            ],
+                            "source_page": 220,
+                            "de": null,
+                            "description": "Sequence number",
+                            "status": "R",
+                            "system": false,
+                            "facets": {
+                              "base": "integer",
+                              "totalDigits": "5"
+                            },
+                            "children": []
+                          },
+                          {
+                            "tag": "measurementUnitAndQualifier",
+                            "label": "measurementUnitAndQualifier",
+                            "path": "IEH713.Declaration.GoodsShipment.GoodsItem.DutiesAndTaxesInfo.TaxBaseInfo.measurementUnitAndQualifier",
+                            "min": 1,
+                            "max": 1,
+                            "rules": [],
+                            "source_page": 220,
+                            "de": "14 03 040 005",
+                            "description": "Measurement unit and qualifier",
+                            "status": "R",
+                            "system": false,
+                            "facets": {
+                              "base": "string",
+                              "maxLength": "4"
+                            },
+                            "children": []
+                          },
+                          {
+                            "tag": "quantity",
+                            "label": "quantity",
+                            "path": "IEH713.Declaration.GoodsShipment.GoodsItem.DutiesAndTaxesInfo.TaxBaseInfo.quantity",
+                            "min": 1,
+                            "max": 1,
+                            "rules": [],
+                            "source_page": 221,
+                            "de": "14 03 040 006",
+                            "description": "Quantity",
+                            "status": "R",
+                            "system": false,
+                            "facets": {
+                              "base": "decimal",
+                              "totalDigits": "16",
+                              "fractionDigits": "6",
+                              "minInclusive": "0"
+                            },
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "IntrinsicValue",
+                    "label": "IntrinsicValue",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.IntrinsicValue",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "currency",
+                        "label": "Valiuta",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.IntrinsicValue.currency",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 221,
+                        "de": "14 14 012 000",
+                        "description": "Currency",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "3"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "amount",
+                        "label": "amount",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.IntrinsicValue.amount",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R581LT"
+                        ],
+                        "source_page": 221,
+                        "de": "14 14 014 000",
+                        "description": "Value                                                                                                                     R1264LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "decimal",
+                          "totalDigits": "16",
+                          "fractionDigits": "2",
+                          "minExclusive": "0"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "TransportCostsToDestination",
+                    "label": "TransportCostsToDestination",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.TransportCostsToDestination",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "currency",
+                        "label": "Valiuta",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.TransportCostsToDestination.currency",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 221,
+                        "de": "14 15 012 000",
+                        "description": "Currency code",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "3"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "amount",
+                        "label": "amount",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.TransportCostsToDestination.amount",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R581LT"
+                        ],
+                        "source_page": 221,
+                        "de": "14 15 014 000",
+                        "description": "Amount",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "decimal",
+                          "totalDigits": "16",
+                          "fractionDigits": "2",
+                          "minExclusive": "0"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "Packaging",
+                    "label": "Pakuotė",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.Packaging",
+                    "min": 1,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.Packaging.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 221,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "numberOfPackages",
+                        "label": "Pakuočių skaičius",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.Packaging.numberOfPackages",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R581LT"
+                        ],
+                        "source_page": 221,
+                        "de": "18 06 004 000",
+                        "description": "Number of packages",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "8",
+                          "minInclusive": "0",
+                          "minExclusive": "0"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "CommodityCode",
+                    "label": "Prekės kodas",
+                    "path": "IEH713.Declaration.GoodsShipment.GoodsItem.CommodityCode",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "harmonisedSystemSubheadingCode",
+                        "label": "harmonisedSystemSubheadingCode",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.CommodityCode.harmonisedSystemSubheadingCode",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R651LT"
+                        ],
+                        "source_page": 222,
+                        "de": "18 09 056 000",
+                        "description": "Harmonized System sub-heading code                                                                                             R670LT",
+                        "status": "R",
+                        "system": false,
+                        "codelist": "-",
+                        "facets": {
+                          "base": "string",
+                          "length": "6"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "combinedNomenclatureCode",
+                        "label": "KN kodas",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.CommodityCode.combinedNomenclatureCode",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R651LT"
+                        ],
+                        "source_page": 222,
+                        "de": "18 09 057 000",
+                        "description": "Combined nomenclature code",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "taricCode",
+                        "label": "TARIC kodas",
+                        "path": "IEH713.Declaration.GoodsShipment.GoodsItem.CommodityCode.taricCode",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R651LT"
+                        ],
+                        "source_page": 222,
+                        "de": "18 09 058 000",
+                        "description": "TARIC code",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Attachment",
+        "label": "Attachment",
+        "path": "IEH713.Attachment",
+        "min": 0,
+        "max": 9,
+        "rules": [],
+        "source_page": 222,
+        "de": null,
+        "description": "",
+        "status": "O",
+        "system": true,
+        "children": [
+          {
+            "tag": "sequenceNumber",
+            "label": "Eilės numeris",
+            "path": "IEH713.Attachment.sequenceNumber",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R589LT"
+            ],
+            "source_page": 222,
+            "de": null,
+            "description": "Sequence number",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "integer",
+              "totalDigits": "5"
+            },
+            "children": []
+          },
+          {
+            "tag": "content",
+            "label": "content",
+            "path": "IEH713.Attachment.content",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R688LT"
+            ],
+            "source_page": 222,
+            "de": null,
+            "description": "Content                                                                                                                        R689LT",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "base64Binary"
+            },
+            "children": []
+          },
+          {
+            "tag": "mimeType",
+            "label": "mimeType",
+            "path": "IEH713.Attachment.mimeType",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 222,
+            "de": null,
+            "description": "MIME type",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "maxLength": "255"
+            },
+            "children": []
+          },
+          {
+            "tag": "name",
+            "label": "Pavadinimas",
+            "path": "IEH713.Attachment.name",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 222,
+            "de": null,
+            "description": "Name                                                                                                                           R596LT",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "maxLength": "255",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "description",
+            "label": "description",
+            "path": "IEH713.Attachment.description",
+            "min": 0,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 222,
+            "de": null,
+            "description": "Description of attachment                                                                                                      R596LT",
+            "status": "O",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "maxLength": "1024",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IEH713.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R1064LT": "IF Guarantee.guaranteeType = \"0\", \"1\" THEN\nGuarantee.GuaranteeReference.grn is required\nGuarantee.GuaranteeReference.otherGuaranteeReference cannot be used\nELSE IF Guarantee.guaranteeType = \"2\" THEN\nIF Declaration.CustomsOfficeOfPresentation.referenceNumber exists AND its 1..2 characters <> \"LT\"\n(CCI) THEN\nGuarantee.GuaranteeReference.grn is required\nGuarantee.GuaranteeReference.otherGuaranteeReference cannot be used\nELSE\nGuarantee.GuaranteeReference.grn or\nGuarantee.GuaranteeReference.otherGuaranteeReference is required (but only one of\nthem)\nELSE IF Guarantee.guaranteeType = \"3\" THEN\nIF Declaration.CustomsOfficeOfPresentation.referenceNumber exists AND its 1..2 characters <> \"LT\"\n(CCI) THEN\nDeclaration.Guarantee.GuaranteeReference.grn cannot be used\nDeclaration.Guarantee.GuaranteeReference.otherGuaranteeReference is required\nELSE\nGuarantee.GuaranteeReference.grn is required\nGuarantee.GuaranteeReference.otherGuaranteeReference cannot be used\nELSE IF Guarantee.guaranteeType = \"I\" THEN\nIF Declaration.CustomsOfficeOfPresentation.referenceNumber exists AND its 1..2 characters <> \"LT\"\n(CCI) THEN\nDeclaration.Guarantee.GuaranteeReference.grn cannot be used\nDeclaration.Guarantee.GuaranteeReference.otherGuaranteeReference is required\nELSE\nGuarantee.GuaranteeReference.grn or\nGuarantee.GuaranteeReference.otherGuaranteeReference is required (but only one of\nthem)\nELSE IF Guarantee.guaranteeType = \"8\" , \"5\", \"C\", \"R\" THEN\nGuarantee.GuaranteeReference.grn cannot be used\nGuarantee.GuaranteeReference.otherGuaranteeReference is required.\nGRN/other guarantee reference should be used according to the rule R1064LT.",
+    "R1189LT": "phoneNumber must much pattern: \\+370[0-9]{8}\nOnly Lithuanian phone number: +370 plus 8 digits, without spaces i.e. +370xxxxxxxx is acceptable.",
+    "R1205LT": "Although Declaration.mrn is in final stated appropriate for post-clearance amendment/invalidation the\namendment/invalidation request message cannot be accepted.\nRemark\nThis is only temporary rule.\nThe ability to initiate post-clearance amendment/invalidation via request message from a trader is temporary\ndisabled.",
+    "R1261LT": "IF Declaration.CustomsOfficeOfPresentation.referenceNumber exists AND its 1..2 characters <> \"LT\" (CCI) THEN\nvalue of GuaranteeReference.grn must match pattern: [0-9]{2}[A-Z]{2}[A-Z0-9]{12}[0-9]([A-Z][0-9]{6})?\nIn case of Centralise Clearance the GRN structure is the following: two digits for the year of issue, two\nuppercase letters for the country of issue, 12 digits/uppercase letters, a check digit, and optionally one\nuppercase letter and 6 digits.",
+    "R1266LT": "IF exists GoodsItem.AdditionalProcedure.additionalProcedure = \"F48\", \"F49\" THEN\nDeclaration.Guarantee with guaranteeType = \"1\" is required\nIn case of low value consignment declarations with 'Additional procedure' = F48 (import under the special\nscheme for distance sales of goods) or 'Additional procedure' = F49 (import under the special\narrangements for declaration and payment of import VAT) the 'Guarantee' with 'Guarantee type' = 1\n(comprehensive guarantee) is required.\n3.36 Code lists\n104                  Method of payment\nItem type: SimpleItem\nItem code type: an1\nDay in the week\n105\nItem type: SimpleItem\nItem code type: an1\n10CMP                Rejection Codes                                                                                     #DDNXA_CL226\n#DDNXA_CL227\n#DDNCA_CL456\nItem type: SimpleItem\nItem code type: an..3\n11                   Country regime\nItem type: Simple item\nItem code type: an3\n11CMP                Business rejection types                                                                            #DDNXA_CL570\n#DDNXA_CL560\n#DDNCA_CL185\nItem type: SimpleItem\nItem code type: an..5\n11LT                 Kinds of fuel\nItem type: SimpleItem\nItem code type: an..2\n12                   Language Codes\nItem type: SimpleItem\nItem code type: an2\n12CMP                Supporting Document (CCI, import)                                                                   #DDNCA_CL213\nItem type: SimpleItem\nItem code type: an4\n13CMP                Additional Reference (CCI, import)                                                                  #DDNCA_CL380\nItem type: SimpleItem\nItem code type: an4\nStates of differences\n13LT\nItem type: SimpleItem\nItem code type: an1\n15CMP                Additions and Deductions (CCI, import)                                                              #DDNCA_CL791\nItem type: SimpleItem\nItem code type: an2\n14CMP                Additional Information (CCI, import)                                                                #DDNCA_CL239\nItem type: SimpleItem\nItem code type: an5\n16CMP                Supporting Document Type (Temporary storage)\nItem type: SimpleItem\nItem code type: an4\n16LT                 Goods nomenclature commodity codes\nItem type: CommodityCode\nItem code type: an10\n17                   Kind of packages\nItem type: SimpleItem\nItem code type: an2\n17CMP                Additional declaration type (AES)                                                                    #DDNXA_CL042\nItem type: SimpleItem\nItem code type: an1\nCurrency codes\n18LT\nItem type: SimpleItem\nItem code type: an3\n18CMP                Additional declaration type (import)                                                                 #DDNCA_CL042\nItem type: SimpleItem\nItem code type: an1\n19CMP                VAT Role Codes for UCC                                                                               #DDNCA_CL149\nItem type: SimpleItem\nItem code type: an3\n1CMP                 National additional goods nomenclature codes\nItem type: SimpleItem\nItem code type: an4\n20                   Traffic type\nItem type: SimpleItem\nItem code type: an..3\n200NOV                Commodity codes of vehicles\nItem type: SimpleItem\nItem code type: an..10\nThe role codes for the additional fiscal references\n207NOV\nItem type: SimpleItem\nItem code type: an..3\nThe role codes for the additional supply chain actors\n208NOV\nItem type: SimpleItem\nItem code type: an..2\n209NOV                The codes for the nature of transaction\nItem type: SimpleItem\nItem code type: an..3\n20CMP                 Type of tax                                                                                           #DDNCA_CL098\nItem type: SimpleItem\nItem code type: an3\n20LT                  Possible combinations of procedures\nItem type: Correlation\nThe codes for additional information\n210NOV\nItem type: SimpleItem\nItem code type: an..5\n211NOV                Additional information codes and types of domain correlation table\nItem type: Correlation\ncode1 - possible value of additional information code\nUnion and national additional procedure codes (H6, H7)\n212NOV\nItem type: SimpleItem\nItem code type: an3\nAdditional procedure codes and types of domain correlation table (H6,\n213NOV\nH7)\nItem type: Correlation\ncode1 - possible additional procedure code\n214NOV                Types of domain\nItem type: SimpleItem\nItem code type: an..8\n215NOV                Public sector bodies from which no guarantee is required (Article 89 (7)\nUCC)\nItem type: SimpleItem\nItem code type: an..15\nAuthorisation types\n217NOV\nItem type: SimpleItem\nItem code type: an..4\nNotification Types\n219NOV\nItem type: SimpleItem\nItem code type: an1\n21CMP                Additional procedures                                                                               #DDNCA_CL457\nItem type: SimpleItem\nItem code type: an3\nControl Types\n220NOV\nItem type: SimpleItem\nItem code type: an..2\nMeasurement units and their qualifiers\n228NOV\nItem type: SimpleItem\nItem code type: an..4\n22CMP                NatureOfTransactionCode                                                                             #DDNCA_CL091\nItem type: SimpleItem\nItem code type: an..2\nCommon and national codes.\n23CMP                Unit                                                                                                #DDNCA_CL349\nItem type: SimpleItem\nItem code type: an..4\nCommon and national codes.\n24CMP                Unit                                                                                                #DDNXA_CL349\nItem type: SimpleItem\nItem code type: an..4\nCommon and national codes.\n251NOV               Specific Circumstance Indicator (Temporary Storage)\nItem type: SimpleItem\nItem code type: an..3\n252NOV               Previous Document Type (Temporary storage)\nItem type: SimpleItem\nItem code type: an4\n253NOV               Additional Information Code (Temporary storage)\nItem type: SimpleItem\nItem code type: an..5\n255NOV               Additional Reference Type (Temporary storage)\nItem type: SimpleItem\nItem code type: an..4\nMonth of Year\n26\nItem type: SimpleItem\nItem code type: an2\nQualifier of identification\n276COM\nItem type: SimpleItem\nItem code type: an1\nFootnotes\n28LT\nItem type: SimpleItem\nItem code type: an..8\n2CMP                 TARIC additional goods nomenclature codes\nItem type: SimpleItem\nItem code type: an4\n2LT                   Warehouses\nItem type: Location\nItem code type: an..17\nType of Location\n302COM\nItem type: SimpleItem\nItem code type: an1\n308COM                NotificationType                                                                                     #DDNXA_CL384\nItem type: SimpleItem\nItem code type: an1\nClarification of the type of the action requested under CCE by SCO to PCO.\n309COM                ControlType                                                                                          #DDNXA_CL716\nItem type: SimpleItem\nItem code type: an..3\nCode used to indicate the type of controls to be applied.\nRequested Procedure and types of declaration correlation table\n30LT\nItem type: Correlation\n329COM                Transport document type                                                                                 #ICS2_CL754\nItem type: SimpleItem\nItem code type: an4\n352COM                Package type                                                                                            #ICS2_CL017\nItem type: SimpleItem\nItem code type: an2\n356COM               Country code (ISO 3166)                                                                                 #ICS2_CL718\nItem type: Country\nItem code type: an2\nCountry and country group correlation\n35LT\nItem type: Correlation\n360COM               Additional Supply Chain Actor Role Code                                                                 #ICS2_CL704\nItem type: SimpleItem\nItem code type: an..3\n361COM               Communication means type                                                                                #ICS2_CL707\nItem type: SimpleItem\nItem code type: an..3\n363COM               Container packed status                                                                                 #ICS2_CL709\nItem type: SimpleItem\nItem code type: an..3\nDocument type\n36LT_13I\nItem type: DocumentType\nItem code type: an..4 (documentType)\nTransport documents are marked by flag.\n374COM               Type of person                                                                                          #ICS2_CL729\nItem type: SimpleItem\nItem code type: an1\n387COM                Type of Identification of Means of Transport                                                            #ICS2_CL750\nItem type: SimpleItem\nItem code type: an3\n390COM                Representative Status                                                                                   #ICS2_CL094\nItem type: SimpleItem\nItem code type: an1\n3CMP                  Supporting Document types                                                                            #DDNXA_CL213\nItem type: SimpleItem\nItem code type: an4\nThe list of codes to specify the supporting documents, based on TARIC codes.\nMarkes of cars\n3LT\nItem type: SimpleItem\nItem code type: an3\n410COM                AdditionalSupplyChainActorRoleCode                                                                   #DDNXA_CL704\nItem type: SimpleItem\nItem code type: an..3\nCode used to identify the role of the additional supply chain actor. Code list maintained in the UCC IA Annex B.\n412COM                AuthorisationType                                                                                    #DDNXA_CL605\nItem type: SimpleItem\nItem code type: an..4\nTypes of Authorisation as defined in UCC DA Annex A.\n417COM                ControlResultCodeExit                                                                                #DDNXA_CL390\nItem type: SimpleItem\nItem code type: an2\nUsed to record the results of control of the goods at exit. All control result codes that can be used at Office of Exit.\n419COM                CountryCodesFullList                                                                                 #DDNXA_CL008\nItem type: Country\nItem code type: an2\nThe list of codes to identify the countries, based on the ISO3166                   -1 for NCTS, and based on COM Regulation\nNo.1106/2012 implementing Regulation (EC) No 471/2009 for the other trans-European systems (incl. ECS, ICS, EOS,\nCOPIS).\n422COM                Currency                                                                                             #DDNXA_CL352\nItem type: SimpleItem\nItem code type: an3\n426COM                DeclarationType                                                                                      #DDNXA_CL231\nItem type: SimpleItem\nItem code type: an..5\nThe list of codes to specify the type of the customs declaration.\n427COM                DeclarationTypeAdditional                                                                            #DDNXA_CL042\nItem type: SimpleItem\nItem code type: an1\nCodes to express Additional Declaration type as defined in UCC IA Title II               - data element 1/2. Additional Declaration\ntype.\n428COM                DeclarationTypeSecurity                                                                              #DDNXA_CL217\nItem type: SimpleItem\nItem code type: an1\nThe list of codes to specify the type of Safety & Security data included in the declaration.\n429COM                Diversion rejection reason codes.                                                                   #DDNXA_CL046\nItem type: SimpleItem\nItem code type: an..2\n42LT_98               Type of tax\nItem type: SimpleItem\nItem code type: an3\n430COM                Enquiry Information                                                                                 #DDNXA_CL210\nItem type: SimpleItem\nItem code type: an1\n435COM                Harmonised System sub-heading codes                                                                 #DDNXA_CL152\nItem type: SimpleItem\nItem code type: an6\n436COM                IncotermCode                                                                                        #DDNXA_CL090\nItem type: SimpleItem\nItem code type: an3\n437COM                KindOfPackages                                                                                      #DDNXA_CL017\nItem type: SimpleItem\nItem code type: an..3\nThe  list  of  codes  defined  by  UNECE  to  represent  the  package  type  names  used  in  interantional  trade\n(Recommendation N°21 - Revision 11 - Issued in 2020).\n439COM               MethodOfPayment                                                                                     #DDNXA_CL104\nItem type: SimpleItem\nItem code type: an1\n444COM               PreviousDocumentType                                                                                #DDNXA_CL214\nItem type: SimpleItem\nItem code type: an4\nThe list of code(s) to specify the previous documents, based on TARIC codes.\n445COM               PreviousProcedure                                                                                   #DDNXA_CL093\nItem type: SimpleItem\nItem code type: an2\n446COM               ProcedureRequested                                                                                  #DDNXA_CL092\nItem type: SimpleItem\nItem code type: an2\nThe two-digit code representing the requested procedure.\n447COM               QualifierOfTheIdentification                                                                        #DDNXA_CL326\nItem type: SimpleItem\nItem code type: an1\nThe list of codes used to identify how a location (e.g. the location of goods) is defined.\n450COM               RepresentativeStatusCode                                                                            #DDNXA_CL094\nItem type: SimpleItem\nItem code type: n1\nUsed to designate the status of the representative.\n456COM               SpecificCircumstanceIndicatorCode                     ",
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R581LT": "Value of this data item must be greater than 0.\nValue of this data item must be greater than zero.",
+    "R589LT": "Each sequenceNumber is unique for the Data group it belongs to. The sequence numbers shall be sequential,\nstarting from \"1\" for the first iteration of the Data group and increasing by \"1\" for each iteration.\nSequence numbers must be unique sequential numbers in collection starting from 1.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R591LT": "Declaration.lrn cannot be empty and may contain only the following characters:\n'0-9', 'A-Z', 'a-z', '-', '_', '.', ':', '/', '\\'\nLRN cannot be empty and may contain only the following characters:\n'0-9', 'A-Z', 'a-z', '-', '_', '.', ':', '/', '\\'.",
+    "R592LT": "Value of this data item cannot contain white spaces.\nValue of this data item cannot contain white spaces.",
+    "R597LT": "Value of eMailAddress must match pattern: \\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}\nOnly correct email address format is acceptable.",
+    "R602LT": "IF GoodsShipment.Exporter is not declared THEN\neach GoodsItem.Exporter is required\nELSE\nGoodsItem.Exporter cannot be used\nWhen exporter is not declared on goods shipment level then it should be declared on each goods item.\nWhen exporter is declared on goods shipment level then cannot be used on goods items.\nIn case of one goods item exporter should be declared on goods shipment level.",
+    "R605LT": "IF GoodsShipment.referenceNumberUCR is declared THEN\nGoodsItem.referenceNumberUCR cannot be used\nWhen Reference number/UCR is declared on goods shipment level then it cannot be declared in parallel\non goods item level (because declaration on goods shipment level applies all goods items).",
+    "R630LT": "Only 'A', 'D' values of code list 87 are allowed for Declaration.additionalDeclarationType.\nOnly standart declaration (A) or standart declaration lodged before the declarant can present the goods (D)\nare allowed for additional declaration type.",
+    "R633LT": "Only '2', '3' values of code list 94 are allowed.\nOnly direct (2) or indirect (3) representation can be used.",
+    "R634LT": "IF (NOT exists Declaration.CustomsOfficeOfPresentation.referenceNumber) OR\n(1..2 characters of Declaration.CustomsOfficeOfPresentation.referenceNumber = \"LT\") (case outside CCI) THEN\nonly '0', '1', '2', '3', '8', 'I' values are allowed.\nOnly the following guarantee types are allowed: Guarantee waiver (0), Comprehensive Guarantee (1),\nIndividual Guarantee in the Form of an Undertaking by a Guarantor (2), Individual Guarantee in the\nForm of Cash Deposit (3), Guarantee not required for certain public bodies (8), Individual Guarantee\nin the Form of Mortgage (I).",
+    "R637LT": "Each goodsItemNumber is unique for the Data group it belongs to. The goods item numbers shall be sequential,\nstarting from '1' for the first iteration of the Data group and increasing by '1' for each iteration.\nGoods item numbers must be sequential numbers.",
+    "R642LT": "Only values marked as 'transport document' in code list 36LT_13I are allowed for TransportDocument.type.\nOnly transport documents subset is allowed.",
+    "R645LT": "IF identificationNumber = 'LT999999999999999' THEN\nname and Address are required\nELSE\nname and Address cannot be used\nIn case when declaration is made on behalf of natural person  (EORI code \"LT999999999999999\" is indicated)\nthe name and address are required.\nIn case EORI code of trader is indicated, the name and address cannot be used.",
+    "R649LT": "Only subset of values allowed by 213NOV correlation table is acceptable for\nAdditionalProcedure.additionalProcedure. Allowed values are stated in code3 column (see code list\n212NOV), where code4 is equal to \"H7\" (LVC Import Declaration, see code list 214NOV).\nOnly subset of values allowed by 213NOV correlation table is acceptable for\nadditional procedure. Allowed values are stated in code3 column, where code4\nis equal to H7 (LVC Import Declaration).",
+    "R651LT": "IF only harmonisedSystemSubheadingCode is declared THEN\nin code list 16LT must exists at least one 'code' which starts from\nharmonisedSystemSubheadingCode,\nwhere 'import' = '1' and 'suffix' = '80'\nELSE IF only harmonisedSystemSubheadingCode AND combinedNomenclatureCode is declared THEN\nin code list 16LT must exists at least one 'code' which starts from\nharmonisedSystemSubheadingCode + combinedNomenclatureCode,\nwhere 'import' = '1' and 'suffix' = '80'\nELSE\nin code list 16LT must exists 'code' equal to\nharmonisedSystemSubheadingCode + combinedNomenclatureCode + taricCode,\nwhere 'import' = '1' and 'suffix' = '80'\nRemarks:\n- for goals of this rule combinedNomenclatureCode is not declared when it is empty or '00'\n- for goals of this rule taricCode is not declared when it is empty or '00'\nDeclared commodity code must exist in code list 16LT as valid code and applicable in import declarations.",
+    "R654LT": "IF LocationOfGoods.qualifierOfIdentification = 'U' (UN/LOCODE) THEN\nLocationOfGoods.unLocode is required\nAND\nLocationOfGoods.authorisationNumber\nLocationOfGoods.CustomsOffice\nLocationOfGoods.GNSS\nLocationOfGoods.EconomicOperator\nLocationOfGoods.Address\nLocationOfGoods.PostcodeAddress cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'Y' (Authorisation number) THEN\nLocationOfGoods.authorisationNumber is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.CustomsOffice\nLocationOfGoods.GNSS\nLocationOfGoods.EconomicOperator\nLocationOfGoods.Address\nLocationOfGoods.PostcodeAddress cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'V' (Customs office identifier) THEN\nLocationOfGoods.CustomsOffice is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.authorisationNumber\nLocationOfGoods.GNSS\nLocationOfGoods.EconomicOperator\nLocationOfGoods.Address\nLocationOfGoods.PostcodeAddress\nLocationOfGoods.ContactPerson cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'W' (GNSS coordinates) THEN\nLocationOfGoods.GNSS is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.authorisationNumber\nLocationOfGoods.CustomsOffice\nLocationOfGoods.EconomicOperator\nLocationOfGoods.Address\nLocationOfGoods.PostcodeAddress cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'X' (EORI number) THEN\nLocationOfGoods.EconomicOperator is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.authorisationNumber\nLocationOfGoods.CustomsOffice\nLocationOfGoods.GNSS\nLocationOfGoods.Address\nLocationOfGoods.PostcodeAddress cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'Z' (Address) THEN\nLocationOfGoods.Address is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.authorisationNumber\nLocationOfGoods.CustomsOffice\nLocationOfGoods.GNSS\nLocationOfGoods.EconomicOperator\nLocationOfGoods.PostcodeAddress cannot be used\nELSE IF LocationOfGoods.qualifierOfIdentification = 'T' (Postal code) THEN\nLocationOfGoods.PostcodeAddress is required\nAND\nLocationOfGoods.unLocode\nLocationOfGoods.authorisationNumber\nLocationOfGoods.CustomsOffice\nLocationOfGoods.GNSS\nLocationOfGoods.EconomicOperator\nLocationOfGoods.Address cannot be used\nWhen location of goods by qualifier of identification points to UN/LOCODE then it is required\nand other location of goods data: authorisation number, customs office, GNSS coordinates,\neconomic operator, address or postal address cannot be used.\nWhen location of goods by qualifier of identification points to authorisation number then it is required\nand other location of goods data: UN/LOCODE, customs office, GNSS coordinates, economic operator,\naddress or postal address cannot be used.\nWhen location of goods by qualifier of identification points to customs office then it is required\nand other location of goods data: UN/LOCODE, authorisation number, GNSS coordinates, economic operator,\naddress, postal address or contact person cannot be used.\nWhen location of goods by qualifier of identification points to GNSS coordinates then they are required\nand other location of goods data: UN/LOCODE, authorisation number, customs office, economic operator,\naddress or postal address cannot be used.\nWhen location of goods by qualifier of identification points to economic operator then it is required\nand other location of goods data: UN/LOCODE, authorisation number, customs office, GNSS coordinates,\naddress or postal address cannot be used.\nWhen location of goods by qualifier of identification points to address then it is required\nand other location of goods data: UN/LOCODE, authorisation number, customs office, GNSS coordinates,\neconomic operator or postal address cannot be used.\nWhen location of goods by qualifier of identification points to postal address then it is required\nand other location of goods data: UN/LOCODE, authorisation number, customs office, GNSS coordinates,\neconomic operator or address cannot be used.",
+    "R655LT": "IF EconomicOperator OR authorisationNumber of LocationOfGoods/StoringLocation is not provided THEN\nadditionalIdentifier cannot be used\nFor location of goods other than managed by economic operator or defined by authorisation the additional\nidentifier cannot be used.",
+    "R670LT": "IF Declaration.lrn of declaration amendment message is provided THEN\nDeclaration.lrn (together with message sender identifier see messageSender data item) must point to\nexisting, not rejected declaration, where MRN is not assigned yet.\nELSE\nDeclaration.mrn must point to existing declaration with exclusion of the following cases:\n- declaration is invalidated\n- no-release decision was already taken\n- declaration is under goods examination\n- declaration is under post-clearance\n- declaration is registered under fallback procedure\n- in case of CCE, communication with presentation office is already started and not finished yet\n- IE613 (exit summary declaration case) points to finalized or stored before exit declaration\n- IE573 (re-export notification case) points to finalized or stored before exit declaration\n- IE513 (export declaration case) points to released but not finalized declaration\n- date limit for amendment expired\nDeclaration cannot wait for acceptance/rejection of previous amendment or invalidation request, if any\nThe following message data, where relevant, must be exactly the same as in pointed declaration:\n- messageSender,\n- Declaration.declarationType\n- Declaration.additionalDeclarationType\n- Declaration.Exporter.identificationNumber\n- Declaration.Importer.identificationNumber\n- Declaration.Declarant.identificationNumber\n- Declaration.Representative.identificationNumber\n- Declaration.CustomsOfficeOfExport.referenceNumber\n- Declaration.CustomsOfficeOfExit.referenceNumber\n- Declaration.CustomsOfficeOfImport.referenceNumber\n- Declaration.SupervisingCustomsOffice.referenceNumber\n- Declaration.CustomsOfficeOfPresentation.referenceNumber\n- Declaration.GoodsShipment.GoodsItem.CommodityCode.harmonisedSystemSubheadingCode\n- Declaration.Consignment.ConsignmentItem.CommodityCode.harmonisedSystemSubheadingCode\n- Declaration.GoodsShipment.GoodsItem.Procedure.requestedProcedure (compatibility must by only\nfor post-clearance amendment and only for first digit of procedure)\nThe rest of message data will update pointed declaration.\nAdding/removal of:\n- Declaration.GoodsShipment.GoodsItem\n- Declaration.Consignment.ConsignmentItem\n- Declaration.Consignment.HouseConsignment.HouseConsignmentItem\nis forbidden\nIn case of post-clearance amendment the following mass data items cannot be greater than original items:\n- Declaration.GoodsShipment.grosstMass\n- Declaration.GoodsShipment.Consignment.grosstMass\n- Declaration.GoodsShipment.GoodsItem.netMass\n- Declaration.GoodsShipment.GoodsItem.grossMass\n- Declaration.Consignment.ConsignmentItem.grosstMass\n- Declaration.Consignment.HouseConsignment.HouseConsignmentItem.grosstMass\nWhen LRN of declaration amendment message is provided then LRN must point to existing, not rejected\ndeclaration, where MRN is not assigned yet.\nDeclaration is already invalidated.\nAmendment request cannot point to the declaration where no                    -release decision is already taken.\nDeclaration cannot be amended during goods examination.\nAmendment request cannot be processed because of already started post                       -clearance amendment process.\nAmendment request cannot be processed for declaration registered under fall                       -back procedure.\nAmendment during communication with presentation office under centralise clearance cannot be done.\nExit summary declaration cannot be amended after its finalization.\nRe-export notification cannot be amended after its finalization.\nExport declaration cannot be amended between release and finalization.\nDate limit for amendment expired.\nDeclaration cannot be amended when previous amendment still waits for acceptance/rejection.\nDeclaration cannot be amended when invalidation request still waits for acceptance/rejection.\nThe following message data, where relevant, must be exactly the same as in pointed declaration:\n- message sender,\n- declaration type,\n- additional declaration type,\n- identification number of exporter,\n- identification number of importer,\n- identification number of declarant,\n- identification number of representative,\n- reference number of export customs office,\n- reference number of exit customs office,\n- reference number of import customs office,\n- reference number of supervising customs office,\n- reference number of presentation customs office,\n- commodity code (HS code).\n- first digit of requested procedure (only in case of post-clearance amendment)\nAdding/removal of goods items/consignment items is not allowed during amendment (instead, the invalidation\nof current declaration and new declaration should be used).\nIn case of post-clearance amendment the gross/net mass cannot be amended to bigger value than original one.",
+    "R672LT": "Only subset of values allowed by 211NOV correlation table is acceptable for AdditionalInformation.code.\nAllowed values are stated in code1 column, where code2 is equal to 'H7' (LVC import declaration).\nOnly subset of values allowed by 211NOV correlation table is acceptable for additional information code.\nAllowed values are stated in code1 column, where code2 is equal to H7 (LVC import declaration).",
+    "R675LT": "Representative.identificationNumber cannot be the same as Declarant.identificationNumber\nRemarks\n- This rule is not applied for IEH* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\n\"C08\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\nAND GoodsItem.preference = \"500\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure \"C01\", \"C08\"\nAND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists on this GoodsItem or GoodsShipment\nAdditionalReference.type = \"Y128\"\nAND Representative.status = \"3\"\nRepresentative shall not be equal to Declarant.",
+    "R676LT": "IF Guarantee.guaranteeType = '8' (public bodies) THEN\nDeclaration.Declarant.identificationNumber (EORI) must exist in code list 215NOV (public bodies\nlist)\nIn case guarantee type 8 (public bodies) declarant (its EORI) must exist in code list 215NOV (public\nbodies list)",
+    "R688LT": "Content of attachment has to be aligned with mimeType\nMime type and content of attachment must be in line.",
+    "R692LT": "Only 'lt' and 'en' values are allowed.\nOnly Lithuanian (lt) and English (en) values are allowed.",
+    "R695LT": "IF guaranteeAmount, amountCovered or amountToBeCovered is used THEN\ncurrency is required\nELSE\ncurrency cannot be used\nWhen any amount of guarantee is used then its currency is required.\nWhen no amount of guarantee is used then its currency cannot be used.",
+    "R701LT": "Value 'C715', 'Y040', 'Y041', 'Y042' cannot be used.\nValues C715, Y040, Y041, Y042 cannot be used for H6, H7 declarations as document type.",
+    "R709LT": "Values 'FR5' and 'FR7' cannot be use together.\nThe roles FR5 and FR7 never comes together.",
+    "R711LT": "IF Declaration.Importer.identificationNumber = 'LT999999999999999' THEN\nDeclaration.GoodsShipment.AdditionalFiscalReference.role = 'FR7' cannot be used\nAdditional fiscal references with role 'FR7' cannot be used in case of importer without EORI.",
+    "R712LT": "IF exists GoodsItem.Procedure.requestedProcedure = \"40\", \"44\", \"45\", \"61\", \"68\" AND\nexists Declaration.GoodsShipment(s).AdditionalFiscalReference.role = \"\"FR7\" THEN\nvatIdentificationNumber (for this \"FR7\" role) must start with 'LT'\nRemarks\n- For IEH7xx messages GoodsItem.Procedure.requestedProcedure value “40” should be assumed\n(because it is only possible value thus it is not necessary to declare it).\n- When Declaration.CustomsOfficeOfPresentation.referenceNumber exists\nAND its 1..2 characters <> \"LT\" (i.e. this is CCI case) then this rule is not checked.\nIt is because VAT number should is controlled and use when relevant by office of presentation country.\nFor the following procedures: 40, 44, 45, 61, 68 only Lithuanian VAT number is allowed\nin Additional fiscal references with role FR7.",
+    "R713LT": "Declaration.GoodsShipment(s).AdditionalFiscalReference.vatIdentificationNumber, where role = \"FR1\", \"FR7\",\n\"FR3\"\nmust be VAT number of importer identified by Declaration.Importer.identificationNumber\nRemarks\n- VAT number is checked in MPR system together with EORI (see also R646LT)\n- The rule is checked when Declaration.Importer.identificationNumber is other than \"LT999999999999999\"\n- When Declaration.CustomsOfficeOfPresentation.referenceNumber exists\nAND its 1..2 characters <> \"LT\" (i.e. this is CCI case) then this rule is not checked.\nIt is because VAT number should is controlled and use when relevant by office of presentation country.\nDeclared in Additional Fiscal References, VAT identification number must be valid VAT number\nof Importer registered in MPR system.",
+    "R714LT": "Declaration.GoodsShipment.AdditionalFiscalReference with role 'FR5', 'FR7'\ncannot be used more than once\nAdditional fiscal references cannot be repeated with the same roles 'FR5', 'FR7'.",
+    "R716LT": "IF exists Guarantee.guaranteeType = '8' (public bodies) THEN\n- no other Guarantee.guaranteeType can be used\n- only one GuaranteeReference is required\n- value of GuaranteeReference.otherGuaranteeReference must be equal to \"NG\"\nGuarantee type 8 (public bodies) cannot be mixed with other types of guaranties and its only reference\nmust be equal to \"NG\".",
+    "R717LT": "IF GuaranteeReference.ccQualifier = \"LT\" OR not exist THEN\nIF Guarantee.guaranteeType = \"0\", \"1\", \"2\", \"I\" AND Guarantee.GuaranteeReference.grn is declared\nTHEN\nGuaranteeReference.accessCode is required\nELSE\nGuaranteeReference.accessCode cannot be used\nELSE\nIF Guarantee.guaranteeType = \"0\", \"1\", \"2\" AND\nPersonProvidingGuarantee.identificationNumber <> Declarant.identificationNumber THEN\nGuaranteeReference.accessCode is required\nIn case of Lithuanian guarantee, when GRN is declared and guarantee type: \"0\", \"1\", \"2\", \"I\" is used\nthen access code is required.\nIn case of Lithuanian guarantee, when  GRN is not used or guarantee type is different than:\n\"0\", \"1\", \"2\", \"I\" then access code cannot be used.\nIn case of non-Lithuanian guarantee (centralise clearance qualifier points country other than \"LT\"),\nwhen guarantee type is \"0\", \"1\", \"2\" and Person providing guarantee is different than Declarant then\naccess code is required",
+    "R718LT": "IF Guarantee.guaranteeType = '3' THEN\nGuarantee.GuaranteeReference.grn must be equal to \"LTUZS\"\nFor guarantee type '3' GRN number must be equal to \"LTUZS\"."
+  },
+  "deferred_rules": [],
+  "deferred_until": null,
+  "direction_source": "iMDAS volume message introduction"
+}

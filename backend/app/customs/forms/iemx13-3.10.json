@@ -1,0 +1,837 @@
+{
+  "id": "iemx13-3.10",
+  "record_type": "EX",
+  "message": "IEMX13",
+  "label": "EXPORT MANIFEST AMENDMENT",
+  "description": "The message contains amended Export Manifest data. It is sent from the Exit Carrier to the Actual Customs Office of\nExit responsible for goods deposed in a storage place at the border.",
+  "mode": "related_message",
+  "direction": "outgoing",
+  "version": "3.10",
+  "volume": "III",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IEMX13.xsd": "ef730b4b6be3a34c6e919c53c4e15e10676d6be56ecea0aeb4959f8ef3398ada",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IEMX13",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "messageSender",
+        "label": "messageSender",
+        "path": "IEMX13.messageSender",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "255",
+          "enumeration": [
+            "/IEMX13/Declaration/ExitCarrier/identificationNumber"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IEMX13.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IEMX13.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IEMX13.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "mrx",
+            "label": "mrx",
+            "path": "IEMX13.Declaration.mrx",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 399,
+            "de": null,
+            "description": "Export Manifest Number (MRX)                                                                                                    R588LT",
+            "status": "R",
+            "system": false,
+            "facets": {
+              "base": "string",
+              "length": "18",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "ExitCarrier",
+            "label": "ExitCarrier",
+            "path": "IEMX13.Declaration.ExitCarrier",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IEMX13.Declaration.ExitCarrier.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R985LT"
+                ],
+                "source_page": 399,
+                "de": null,
+                "description": "Identification number                                                                                                           R636LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "ContactPerson",
+                "label": "Kontaktinis asmuo",
+                "path": "IEMX13.Declaration.ExitCarrier.ContactPerson",
+                "min": 0,
+                "max": 9,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IEMX13.Declaration.ExitCarrier.ContactPerson.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R589LT"
+                    ],
+                    "source_page": 399,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "name",
+                    "label": "Pavadinimas",
+                    "path": "IEMX13.Declaration.ExitCarrier.ContactPerson.name",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 400,
+                    "de": null,
+                    "description": "Name                                                                                                                    R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "phoneNumber",
+                    "label": "Telefono numeris",
+                    "path": "IEMX13.Declaration.ExitCarrier.ContactPerson.phoneNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R1189LT"
+                    ],
+                    "source_page": 400,
+                    "de": null,
+                    "description": "Phone number                                                                                                            R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "eMailAddress",
+                    "label": "El. paštas",
+                    "path": "IEMX13.Declaration.ExitCarrier.ContactPerson.eMailAddress",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R597LT"
+                    ],
+                    "source_page": 400,
+                    "de": null,
+                    "description": "E-mail address",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "256",
+                      "pattern": [
+                        "\\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfExitActual",
+            "label": "CustomsOfficeOfExitActual",
+            "path": "IEMX13.Declaration.CustomsOfficeOfExitActual",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IEMX13.Declaration.CustomsOfficeOfExitActual.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R985LT",
+                  "R1147LT"
+                ],
+                "source_page": 400,
+                "de": "17 01 001 000",
+                "description": "Reference number                                                                                                        R1146LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "GoodsShipment",
+            "label": "Prekių siunta",
+            "path": "IEMX13.Declaration.GoodsShipment",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "Consignment",
+                "label": "Krovinys",
+                "path": "IEMX13.Declaration.GoodsShipment.Consignment",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 400,
+                "de": null,
+                "description": "",
+                "status": "R",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "grossMass",
+                    "label": "Bruto svoris",
+                    "path": "IEMX13.Declaration.GoodsShipment.Consignment.grossMass",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 400,
+                    "de": "18 04 000 000",
+                    "description": "Gross mass",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "6",
+                      "minExclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "modeOfTransportAtBorder",
+                    "label": "modeOfTransportAtBorder",
+                    "path": "IEMX13.Declaration.GoodsShipment.Consignment.modeOfTransportAtBorder",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 400,
+                    "de": "19 03 000 000",
+                    "description": "Mode of transport at the border",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "1"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "ActiveBorderTransportMeans",
+                    "label": "Aktyvioji transporto priemonė pasienyje",
+                    "path": "IEMX13.Declaration.GoodsShipment.Consignment.ActiveBorderTransportMeans",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "typeOfIdentification",
+                        "label": "Identifikavimo rūšis",
+                        "path": "IEMX13.Declaration.GoodsShipment.Consignment.ActiveBorderTransportMeans.typeOfIdentification",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R900LT"
+                        ],
+                        "source_page": 401,
+                        "de": "19 08 061 000",
+                        "description": "Type of identification",
+                        "status": "R",
+                        "system": false,
+                        "codelist": "468COM",
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "identificationNumber",
+                        "label": "Identifikavimo numeris / EORI",
+                        "path": "IEMX13.Declaration.GoodsShipment.Consignment.ActiveBorderTransportMeans.identificationNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 401,
+                        "de": "19 08 017 000",
+                        "description": "Identification number                                                                                                           R901LT",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "35",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "nationality",
+                        "label": "Registracijos šalis",
+                        "path": "IEMX13.Declaration.GoodsShipment.Consignment.ActiveBorderTransportMeans.nationality",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 401,
+                        "de": "19 08 062 000",
+                        "description": "Nationality",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "length": "2"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "ManifestItem",
+            "label": "ManifestItem",
+            "path": "IEMX13.Declaration.ManifestItem",
+            "min": 1,
+            "max": 99999,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "manifestItemNumber",
+                "label": "manifestItemNumber",
+                "path": "IEMX13.Declaration.ManifestItem.manifestItemNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R976LT"
+                ],
+                "source_page": 401,
+                "de": null,
+                "description": "Manifest item number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "integer",
+                  "totalDigits": "5"
+                },
+                "children": []
+              },
+              {
+                "tag": "TransportDocumentData",
+                "label": "TransportDocumentData",
+                "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "R",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "transportDocumentReference",
+                    "label": "transportDocumentReference",
+                    "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.transportDocumentReference",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 401,
+                    "de": "12 05 001 000",
+                    "description": "Reference number                                                                                                                R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "grossMass",
+                    "label": "Bruto svoris",
+                    "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.grossMass",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R582LT",
+                      "R981LT"
+                    ],
+                    "source_page": 401,
+                    "de": "18 04 000 000",
+                    "description": "Gross mass                                                                                                                      R977LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "decimal",
+                      "totalDigits": "16",
+                      "fractionDigits": "6",
+                      "minInclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "descriptionOfGoods",
+                    "label": "Prekės aprašymas",
+                    "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.descriptionOfGoods",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 401,
+                    "de": "18 05 000 000",
+                    "description": "Description of goods                                                                                                            R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "512",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "typeOfPackages",
+                    "label": "Pakuotės rūšis",
+                    "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.typeOfPackages",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 401,
+                    "de": "18 06 003 000",
+                    "description": "Type of packages",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "437COM",
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "numberOfPackages",
+                    "label": "Pakuočių skaičius",
+                    "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.numberOfPackages",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R582LT",
+                      "R980LT"
+                    ],
+                    "source_page": 401,
+                    "de": "18 06 004 000",
+                    "description": "Number of packages                                                                                                              R979LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "8",
+                      "minInclusive": "0"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "shippingMarks",
+                    "label": "Ženklai ir numeriai",
+                    "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.shippingMarks",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 402,
+                    "de": "18 06 054 000",
+                    "description": "Shipping marks                                                                                                               R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "512"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "harmonisedSystemSubheadingCode",
+                    "label": "harmonisedSystemSubheadingCode",
+                    "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.harmonisedSystemSubheadingCode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 402,
+                    "de": "18 09 056 000",
+                    "description": "Harmonized System sub-heading code",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "6"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "CustomsData",
+                    "label": "CustomsData",
+                    "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.CustomsData",
+                    "min": 1,
+                    "max": 99999,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "R",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.CustomsData.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R589LT"
+                        ],
+                        "source_page": 402,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "mrn",
+                        "label": "mrn",
+                        "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.CustomsData.mrn",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 402,
+                        "de": null,
+                        "description": "MRN                                                                                                                         R588LT",
+                        "status": "R",
+                        "system": true,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "35",
+                          "pattern": [
+                            "\\S(.|\\r|\\n)*\\S|\\S"
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "goodsItemNumber",
+                        "label": "Prekės eilės numeris",
+                        "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.CustomsData.goodsItemNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [
+                          "R581LT"
+                        ],
+                        "source_page": 402,
+                        "de": "11 03 000 000",
+                        "description": "Goods item number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5",
+                          "minExclusive": "0"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "netMass",
+                        "label": "Neto svoris",
+                        "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.CustomsData.netMass",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R581LT"
+                        ],
+                        "source_page": 402,
+                        "de": "18 01 000 000",
+                        "description": "Net mass                                                                                                                    R1151LT",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "decimal",
+                          "totalDigits": "16",
+                          "fractionDigits": "6",
+                          "minExclusive": "0"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "grossMass",
+                        "label": "Bruto svoris",
+                        "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.CustomsData.grossMass",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R581LT"
+                        ],
+                        "source_page": 402,
+                        "de": "18 04 000 000",
+                        "description": "Gross mass                                                                                                                  R1151LT",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "decimal",
+                          "totalDigits": "16",
+                          "fractionDigits": "6",
+                          "minExclusive": "0"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "numberOfPackages",
+                        "label": "Pakuočių skaičius",
+                        "path": "IEMX13.Declaration.ManifestItem.TransportDocumentData.CustomsData.numberOfPackages",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R581LT",
+                          "R1151LT"
+                        ],
+                        "source_page": 402,
+                        "de": "18 06 004 000",
+                        "description": "Number of packages                                                                                                          R982LT",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "8",
+                          "minInclusive": "0",
+                          "minExclusive": "0"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IEMX13.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R1147LT": "IEMX47/IEMX13.Declaration.CustomsOfficeOfExitActual.referenceNumber must be equal to\nactual exit customs offices of all declarations pointed by\nIEMX47/IEMX13.Declaration.ManifestItem.TransportDocumentData.CustomsData.mrn\nActual exit customs offices are stated in:\n- goods presentation message: IE507.Declaration.CustomsOfficeOfExitActual.referenceNumber\n- exit summary declaration: IE615.Declaration.CustomsOfficeOfExit.referenceNumber\n- re-export notification: IE570.Declaration.CustomsOfficeOfExit.referenceNumber\nActual exit customs office of manifest must be equal to actual exit customs offices of all declarations pointed\nby manifest.",
+    "R1151LT": "At least one: netMass, grossMass or numberOfPackages of CustomsData is required.\nAt least one data item of Customs Data: net mass or gross mass or number of packages is required.",
+    "R1189LT": "phoneNumber must much pattern: \\+370[0-9]{8}\nOnly Lithuanian phone number: +370 plus 8 digits, without spaces i.e. +370xxxxxxxx is acceptable.",
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R581LT": "Value of this data item must be greater than 0.\nValue of this data item must be greater than zero.",
+    "R582LT": "Value of this data item must be greater than or equal to zero.\nValue of this data item must be greater than or equal to zero.",
+    "R589LT": "Each sequenceNumber is unique for the Data group it belongs to. The sequence numbers shall be sequential,\nstarting from \"1\" for the first iteration of the Data group and increasing by \"1\" for each iteration.\nSequence numbers must be unique sequential numbers in collection starting from 1.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R597LT": "Value of eMailAddress must match pattern: \\P{Z}[^@]*@[^\\.]+\\..*\\P{Z}\nOnly correct email address format is acceptable.",
+    "R900LT": "IF Consignment.modeOfTransportAtBorder = \"1\", \"2\", \"3\", \"4\", \"8\" THEN\nfirst char of Consignment.modeOfTransportAtBorder and\neach declared ActiveBorderTransportMeans.typeOfIdentification must be the same\nMode of transport at border and type of identification of active border transport means must correspond to each\nother.",
+    "R976LT": "Each manifestItemNumber is unique for the Data group it belongs to. The manifest item numbers shall be\nsequential,\nstarting from '1' for the first iteration of the Data group and increasing by '1' for each iteration.\nManifest item numbers must be sequential numbers.",
+    "R980LT": "IF ManifestItem.TransportDocumentData.numberOfPackages = 0 THEN\nat least on the one other ManifestItem must exists TransportDocumentData\nwith the same shippingMarks AND numberOfPackages > 0\nWhen for some manifest item number of packages of 'Transport Document Data' data group is declared as 0 then\non at least one other manifest item 'Transport Document Data' data group with the same shipping marks and\nnumber of packages > 0 should be declared. This is situation when different types of manifest items are packed\ntogether in such a way that it is impossible to determine the gross mass for each individual item. Real mass and\nnumber of packages are reported on one manifest item and on the rest related items 0 packages and gross mass\nis\nreported.",
+    "R981LT": "IF ManifestItem.TransportDocumentData.numberOfPackages = 0 THEN\ngrossMass must be 0\nWhen number of packages is declared as 0 then gross mass should be 0 as well. This is situation when different\ntypes of manifest items are packed together in such a way that it is impossible to determine the gross mass for\neach individual item. Real mass and number of packages are reported on one manifest item and on the rest\nrelated\nitems 0 packages and gross mass is reported.",
+    "R985LT": "Declaration.mrx must point to existing and not finalised export manifest\nManifest cannot wait for acceptance/rejection of previous amendment or invalidation request, if any.\nThe following message data must be exactly the same as in pointed manifest:\n- messageSender,\n- Declaration.mrx\n- Declaration.ExitCarrier.identificationNumber,\n- Declaration.CustomsOfficeOfExitActual.referenceNumber.\nMRX must point to existing and not finalised manifest.\nManifest cannot be invalidated when previous amendment still waits for acceptance/rejection.\nManifest cannot be invalidated when previous invalidation request still waits for acceptance/rejection.\nThe following message data must be exactly the same as in pointed manifest:\n- message sender,\n- MRX,\n- identification number of exit carrier,\n- reference number of actual exit customs office."
+  },
+  "deferred_rules": [
+    "R745LT",
+    "R771LT",
+    "R906LT",
+    "R0972LT",
+    "R972LT",
+    "R1028LT"
+  ],
+  "deferred_until": "2026-10-01T02:59:59 Europe/Vilnius",
+  "direction_source": "iMDAS volume message introduction"
+}

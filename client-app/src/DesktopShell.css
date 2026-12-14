@@ -1,0 +1,53 @@
+.assessor-desktop {min-height:100vh;display:flex;flex-direction:column;background:#ababab;color:#202020;font:13px/1.35 "Segoe UI",Arial,sans-serif;color-scheme:light;}
+.desktop-chrome {position:sticky;top:0;z-index:60;background:#f3f3f3;border-bottom:1px solid #777;box-shadow:0 1px 2px #0003;}
+.desktop-title {height:27px;display:flex;align-items:center;gap:7px;padding:0 7px;color:#777;background:#f1f1f1;}
+.desktop-mark {background:#315941;color:white;font-weight:bold;font-size:12px;width:17px;height:17px;text-align:center;}
+.desktop-account {margin-left:auto;font-size:11px;}
+.desktop-title button,.desktop-title a {font-size:11px!important;padding:2px 6px!important;}
+.desktop-menu {display:flex;align-items:center;flex-wrap:wrap;min-height:29px;padding:0 2px;}
+.desktop-menu-group {position:relative;}
+.desktop-chrome button,.desktop-chrome a,.desktop-window-strip button {font:13px "Segoe UI",Arial,sans-serif;color:#202020;background:transparent;border:1px solid transparent;border-radius:0;box-shadow:none;padding:5px 8px;cursor:pointer;text-decoration:none;}
+.desktop-chrome button:hover:not(:disabled),.desktop-chrome a:hover,.desktop-chrome button[aria-expanded="true"] {background:#dfebf5;border-color:#8baac2;}
+.desktop-chrome :focus-visible,.desktop-window-strip :focus-visible {outline:2px solid #2474a8;outline-offset:-2px;}
+.desktop-chrome button:disabled {color:#929292;cursor:default;}
+.desktop-menu-popup {position:absolute;top:100%;left:0;min-width:250px;max-width:90vw;padding:4px;background:#f5f5f5;border:1px solid #999;box-shadow:3px 4px 8px #0003;z-index:65;}
+.desktop-menu-popup a,.desktop-menu-popup button,.desktop-menu-popup span {display:block;text-align:left;padding:7px 14px;width:100%;box-sizing:border-box;white-space:normal;}
+.desktop-tools {min-height:30px;display:flex;align-items:center;gap:2px;padding:2px 4px;background:linear-gradient(#fafafa,#e4e4e4);border-top:1px solid #ddd;}
+.desktop-tools a,.desktop-tools button {min-width:27px;height:25px;display:inline-flex;align-items:center;justify-content:center;padding:1px 5px;font-size:17px;}
+.desktop-tools a[aria-label="Peržiūrėti XML"] {font-size:10px;font-weight:bold;}
+.desktop-tool-divider {height:21px;border-left:1px solid #bbb;border-right:1px solid white;margin:0 4px;}
+.desktop-canvas {flex:1;min-height:calc(100vh - 111px);background:#ababab;}
+.desktop-window-strip {display:flex;align-items:center;background:#e1e1e1;border-bottom:1px solid #aaa;min-height:29px;padding-left:12px;font-weight:600;}
+.desktop-window-strip span {background:#f6f6f6;padding:5px 12px;border:1px solid #aaa;border-bottom:0;}
+.desktop-window-strip button {background:#f6f6f6;padding:5px 10px;}
+/* Existing pages keep their own contrast until individually migrated. */
+.desktop-page {flex:1;background:#0b1220;color:#e5e7eb;padding:16px 20px;min-width:0;}
+.desktop-status {display:flex;justify-content:space-between;gap:12px;padding:3px 8px;background:#eee;border-top:1px solid #888;color:#555;font-size:11px;}
+.assessor-desktop .declaration-workspace {top:90px;bottom:22px;z-index:50;}
+@media(max-width:700px){.desktop-account {max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.desktop-page {padding:10px;}.desktop-menu-popup {position:fixed;top:auto;left:5px;right:5px;max-width:calc(100vw - 10px);}.assessor-desktop .declaration-workspace {top:120px;}}
+
+/* Retained work areas: one active command/focus scope, no cached auth. */
+.desktop-work-header{position:sticky;top:0;z-index:70;flex:none;}
+.desktop-work-header .desktop-chrome{position:relative;top:auto;}
+.desktop-work-tabs{display:flex;align-items:stretch;flex-wrap:wrap;background:#dedede;border-bottom:1px solid #888;gap:2px;padding:3px 4px 0;}
+.desktop-work-tabs a,.desktop-work-tabs button{font:12px "Segoe UI",Arial,sans-serif;color:#202020;background:#ededed;border:1px solid #aaa;border-radius:0;text-decoration:none;cursor:pointer;padding:6px 9px;}
+.desktop-work-tabs a{display:flex;align-items:center;}
+.desktop-work-tab{display:flex;max-width:280px;}
+.desktop-work-tab button:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-right:0;}
+.desktop-work-tab.active button,.desktop-work-tabs>a.active{background:#fff;border-top:3px solid #287849;font-weight:600;padding-top:4px;}
+.desktop-work-tab .desktop-tab-close{padding:4px 8px;flex:none;font-size:17px;}
+.desktop-work-tabs button:hover,.desktop-work-tabs a:hover{background:#d9ebf7;}
+.desktop-work-tabs :focus-visible{outline:2px solid #246aa2;outline-offset:-2px;}
+.desktop-window-count{margin-left:auto;padding:6px;color:#4b4b4b;font-size:12px;}
+.desktop-work-panel{position:relative;isolation:isolate;min-width:0;}
+.desktop-work-panel[hidden]{display:none!important;}
+.desktop-tools .desktop-save{color:#19753c;}
+.desktop-tools .desktop-save:disabled{color:#758178;}
+.desktop-work-error{position:sticky;top:var(--workspace-top,130px);z-index:69;background:#fff1c4;color:#522c00;padding:10px 14px;border:1px solid #ad7400;}
+.desktop-work-error button{float:right;color:#522c00;background:#fff;border:1px solid #ad7400;cursor:pointer;}
+.assessor-desktop .desktop-work-panel .declaration-workspace{top:var(--workspace-top,130px);bottom:22px;z-index:50;}
+.desktop-status{position:sticky;bottom:0;z-index:65;}
+@media print{.desktop-work-header,.desktop-status,.desktop-work-error{display:none!important;}.desktop-work-panel[hidden]{display:none!important;}}
+
+/* Page-specific :has() styles must inspect only their own retained panel. */
+.desktop-work-main{display:flex;flex-direction:column;flex:1;min-width:0;}

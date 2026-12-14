@@ -1,0 +1,1037 @@
+{
+  "id": "ie444-3.10",
+  "record_type": "IM",
+  "message": "IE444",
+  "label": "CONTROL RESULT",
+  "description": "The message notifies about control results collected by SCI or/and PCI office. This message is used only in case of\ncontrol under CCI. It is sent to Declarant or Representative by Customs Office of Import.",
+  "mode": "related_message",
+  "direction": "incoming",
+  "version": "3.10",
+  "volume": "IV",
+  "effective_date": "2026-09-10",
+  "source_url": "https://mano.muitine.lt/lt/ziniu-bankas/programines-irangos-gamintojams/ismanioji-muitines-deklaraciju-apdorojimo-sistema-imdas",
+  "source_files": {
+    "IE444.xsd": "c2803e312ec77c57ac35a460084081a9437f61cbaceeef5953c7f5536ad1186b",
+    "cdmSTypes.xsd": "4f5b1959a138fcc3c9a6b3fdaf467e15b509034f7c9588734af85845859eebd4",
+    "cdmSupplementarySTypes.xsd": "68ae50db1bf4a25032fcafa30fdab7bf087cb2e8ceda95064f4b632a29196bef",
+    "xmldsig-core-schema.xsd": "46d7cb32897efe63a32fcd00341fabf1f4ab7d9cdfaefb76e8568f6d8674a263"
+  },
+  "tree": {
+    "tag": "Declaration",
+    "label": "Pranešimo duomenys",
+    "path": "IE444",
+    "min": 1,
+    "max": 1,
+    "rules": [],
+    "source_page": null,
+    "de": null,
+    "description": "",
+    "status": "R",
+    "system": false,
+    "children": [
+      {
+        "tag": "preparationDateAndTime",
+        "label": "preparationDateAndTime",
+        "path": "IE444.preparationDateAndTime",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "dateTime"
+        },
+        "children": []
+      },
+      {
+        "tag": "messageIdentification",
+        "label": "messageIdentification",
+        "path": "IE444.messageIdentification",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": null,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": true,
+        "facets": {
+          "base": "string",
+          "maxLength": "40",
+          "pattern": [
+            "[0-9A-Za-z\\-]{1,}"
+          ]
+        },
+        "children": []
+      },
+      {
+        "tag": "Declaration",
+        "label": "Deklaracija",
+        "path": "IE444.Declaration",
+        "min": 1,
+        "max": 1,
+        "rules": [],
+        "source_page": 283,
+        "de": null,
+        "description": "",
+        "status": "R",
+        "system": false,
+        "children": [
+          {
+            "tag": "lrn",
+            "label": "lrn",
+            "path": "IE444.Declaration.lrn",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 283,
+            "de": "12 09 000 000",
+            "description": "LRN",
+            "status": "R",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "22",
+              "pattern": [
+                "[0-9A-Za-z_:/\\-\\.\\\\]{1,}"
+              ]
+            },
+            "children": []
+          },
+          {
+            "tag": "mrn",
+            "label": "mrn",
+            "path": "IE444.Declaration.mrn",
+            "min": 1,
+            "max": 1,
+            "rules": [
+              "R580LT"
+            ],
+            "source_page": 283,
+            "de": null,
+            "description": "MRN",
+            "status": "R",
+            "system": true,
+            "facets": {
+              "base": "string",
+              "maxLength": "35",
+              "pattern": [
+                "\\S(.|\\r|\\n)*\\S|\\S"
+              ],
+              "length": "18"
+            },
+            "children": []
+          },
+          {
+            "tag": "ClearanceAtSCI",
+            "label": "ClearanceAtSCI",
+            "path": "IE444.Declaration.ClearanceAtSCI",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "ControlResult",
+                "label": "ControlResult",
+                "path": "IE444.Declaration.ClearanceAtSCI.ControlResult",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 283,
+                "de": null,
+                "description": "",
+                "status": "R",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "code",
+                    "label": "Kodas",
+                    "path": "IE444.Declaration.ClearanceAtSCI.ControlResult.code",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 283,
+                    "de": null,
+                    "description": "Code",
+                    "status": "O",
+                    "system": false,
+                    "codelist": "571COM",
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "date",
+                    "label": "date",
+                    "path": "IE444.Declaration.ClearanceAtSCI.ControlResult.date",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 283,
+                    "de": null,
+                    "description": "Date",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "date"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "text",
+                    "label": "Paaiškinimas",
+                    "path": "IE444.Declaration.ClearanceAtSCI.ControlResult.text",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 284,
+                    "de": null,
+                    "description": "Text",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "512",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "ControlResults",
+                "label": "ControlResults",
+                "path": "IE444.Declaration.ClearanceAtSCI.ControlResults",
+                "min": 0,
+                "max": 999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE444.Declaration.ClearanceAtSCI.ControlResults.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 284,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "goodsShipmentSequenceNumber",
+                    "label": "goodsShipmentSequenceNumber",
+                    "path": "IE444.Declaration.ClearanceAtSCI.ControlResults.goodsShipmentSequenceNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 284,
+                    "de": null,
+                    "description": "Goods shipment sequence number",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "declarationGoodsItemNumber",
+                    "label": "Deklaracijos prekės numeris",
+                    "path": "IE444.Declaration.ClearanceAtSCI.ControlResults.declarationGoodsItemNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 284,
+                    "de": null,
+                    "description": "Goods item number",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "controlResultCode",
+                    "label": "controlResultCode",
+                    "path": "IE444.Declaration.ClearanceAtSCI.ControlResults.controlResultCode",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 284,
+                    "de": null,
+                    "description": "Control Result Code",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "ResultsOfControl",
+                    "label": "ResultsOfControl",
+                    "path": "IE444.Declaration.ClearanceAtSCI.ControlResults.ResultsOfControl",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IE444.Declaration.ClearanceAtSCI.ControlResults.ResultsOfControl.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 284,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "riskAreaCode",
+                        "label": "riskAreaCode",
+                        "path": "IE444.Declaration.ClearanceAtSCI.ControlResults.ResultsOfControl.riskAreaCode",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 284,
+                        "de": null,
+                        "description": "Risk Area Code",
+                        "status": "R",
+                        "system": false,
+                        "codelist": "598COM",
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "7"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "controlType",
+                        "label": "controlType",
+                        "path": "IE444.Declaration.ClearanceAtSCI.ControlResults.ResultsOfControl.controlType",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 284,
+                        "de": null,
+                        "description": "Control Type",
+                        "status": "R",
+                        "system": false,
+                        "codelist": "572COM",
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "3"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "controlDate",
+                        "label": "controlDate",
+                        "path": "IE444.Declaration.ClearanceAtSCI.ControlResults.ResultsOfControl.controlDate",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 285,
+                        "de": null,
+                        "description": "Control Date",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "date"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "remarks",
+                        "label": "remarks",
+                        "path": "IE444.Declaration.ClearanceAtSCI.ControlResults.ResultsOfControl.remarks",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 285,
+                        "de": null,
+                        "description": "Remarks",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "512"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "ClearanceAtPCI",
+            "label": "ClearanceAtPCI",
+            "path": "IE444.Declaration.ClearanceAtPCI",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "ControlResult",
+                "label": "ControlResult",
+                "path": "IE444.Declaration.ClearanceAtPCI.ControlResult",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 285,
+                "de": null,
+                "description": "",
+                "status": "R",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "code",
+                    "label": "Kodas",
+                    "path": "IE444.Declaration.ClearanceAtPCI.ControlResult.code",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 285,
+                    "de": null,
+                    "description": "Code",
+                    "status": "O",
+                    "system": false,
+                    "codelist": "571COM",
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "date",
+                    "label": "date",
+                    "path": "IE444.Declaration.ClearanceAtPCI.ControlResult.date",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 285,
+                    "de": null,
+                    "description": "Date",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "date"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "text",
+                    "label": "Paaiškinimas",
+                    "path": "IE444.Declaration.ClearanceAtPCI.ControlResult.text",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 285,
+                    "de": null,
+                    "description": "Text",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "512",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "pendingSamplingResults",
+                    "label": "pendingSamplingResults",
+                    "path": "IE444.Declaration.ClearanceAtPCI.ControlResult.pendingSamplingResults",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 285,
+                    "de": null,
+                    "description": "Pending sampling results",
+                    "status": "O",
+                    "system": false,
+                    "codelist": "625COM",
+                    "facets": {
+                      "base": "string",
+                      "length": "1"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "tag": "ControlResults",
+                "label": "ControlResults",
+                "path": "IE444.Declaration.ClearanceAtPCI.ControlResults",
+                "min": 0,
+                "max": 999,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "sequenceNumber",
+                    "label": "Eilės numeris",
+                    "path": "IE444.Declaration.ClearanceAtPCI.ControlResults.sequenceNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 285,
+                    "de": null,
+                    "description": "Sequence number",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "declarationGoodsItemNumber",
+                    "label": "Deklaracijos prekės numeris",
+                    "path": "IE444.Declaration.ClearanceAtPCI.ControlResults.declarationGoodsItemNumber",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 285,
+                    "de": "11 03 000 000",
+                    "description": "Goods item number",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "integer",
+                      "totalDigits": "5"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "controlResultCode",
+                    "label": "controlResultCode",
+                    "path": "IE444.Declaration.ClearanceAtPCI.ControlResults.controlResultCode",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 285,
+                    "de": null,
+                    "description": "Control Result Code",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "ResultsOfControl",
+                    "label": "ResultsOfControl",
+                    "path": "IE444.Declaration.ClearanceAtPCI.ControlResults.ResultsOfControl",
+                    "min": 0,
+                    "max": 99,
+                    "rules": [],
+                    "source_page": null,
+                    "de": null,
+                    "description": "",
+                    "status": "O",
+                    "system": false,
+                    "children": [
+                      {
+                        "tag": "sequenceNumber",
+                        "label": "Eilės numeris",
+                        "path": "IE444.Declaration.ClearanceAtPCI.ControlResults.ResultsOfControl.sequenceNumber",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 286,
+                        "de": null,
+                        "description": "Sequence number",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "integer",
+                          "totalDigits": "5"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "riskAreaCode",
+                        "label": "riskAreaCode",
+                        "path": "IE444.Declaration.ClearanceAtPCI.ControlResults.ResultsOfControl.riskAreaCode",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 286,
+                        "de": null,
+                        "description": "Risk Area Code",
+                        "status": "R",
+                        "system": false,
+                        "codelist": "598COM",
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "7"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "controlType",
+                        "label": "controlType",
+                        "path": "IE444.Declaration.ClearanceAtPCI.ControlResults.ResultsOfControl.controlType",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 286,
+                        "de": null,
+                        "description": "Control Type",
+                        "status": "R",
+                        "system": false,
+                        "codelist": "572COM",
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "3"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "controlDate",
+                        "label": "controlDate",
+                        "path": "IE444.Declaration.ClearanceAtPCI.ControlResults.ResultsOfControl.controlDate",
+                        "min": 1,
+                        "max": 1,
+                        "rules": [],
+                        "source_page": 286,
+                        "de": null,
+                        "description": "Control Date",
+                        "status": "R",
+                        "system": false,
+                        "facets": {
+                          "base": "date"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "remarks",
+                        "label": "remarks",
+                        "path": "IE444.Declaration.ClearanceAtPCI.ControlResults.ResultsOfControl.remarks",
+                        "min": 0,
+                        "max": 1,
+                        "rules": [
+                          "R580LT"
+                        ],
+                        "source_page": 286,
+                        "de": null,
+                        "description": "Remarks",
+                        "status": "O",
+                        "system": false,
+                        "facets": {
+                          "base": "string",
+                          "maxLength": "512"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "OtherThingsToReport",
+            "label": "OtherThingsToReport",
+            "path": "IE444.Declaration.OtherThingsToReport",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "controlInfo",
+                "label": "controlInfo",
+                "path": "IE444.Declaration.OtherThingsToReport.controlInfo",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": 286,
+                "de": null,
+                "description": "Control, additional info",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "512",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "controlAtPCIInfo",
+                "label": "controlAtPCIInfo",
+                "path": "IE444.Declaration.OtherThingsToReport.controlAtPCIInfo",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": 286,
+                "de": null,
+                "description": "Other things to report",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "512",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "Declarant",
+            "label": "Deklarantas",
+            "path": "IE444.Declaration.Declarant",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": 286,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "name",
+                "label": "Pavadinimas",
+                "path": "IE444.Declaration.Declarant.name",
+                "min": 0,
+                "max": 1,
+                "rules": [
+                  "R580LT",
+                  "R645LT"
+                ],
+                "source_page": 286,
+                "de": "13 05 016 000",
+                "description": "Name                                                                                                                        R596LT",
+                "status": "O",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "70",
+                  "pattern": [
+                    "\\S(.|\\r|\\n)*\\S|\\S"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE444.Declaration.Declarant.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT"
+                ],
+                "source_page": 286,
+                "de": "13 05 017 000",
+                "description": "Identification number                                                                                                       R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "Address",
+                "label": "Adresas",
+                "path": "IE444.Declaration.Declarant.Address",
+                "min": 0,
+                "max": 1,
+                "rules": [],
+                "source_page": null,
+                "de": null,
+                "description": "",
+                "status": "O",
+                "system": false,
+                "children": [
+                  {
+                    "tag": "streetAndNumber",
+                    "label": "Gatvė ir namo numeris",
+                    "path": "IE444.Declaration.Declarant.Address.streetAndNumber",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R580LT"
+                    ],
+                    "source_page": 287,
+                    "de": "13 05 018 019",
+                    "description": "Street and number                                                                                                             R596LT",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "70",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "postcode",
+                    "label": "Pašto kodas",
+                    "path": "IE444.Declaration.Declarant.Address.postcode",
+                    "min": 0,
+                    "max": 1,
+                    "rules": [
+                      "R580LT",
+                      "R1058LT"
+                    ],
+                    "source_page": 287,
+                    "de": "13 05 018 021",
+                    "description": "Postcode                                                                                                                      R596LT",
+                    "status": "O",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "17",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "city",
+                    "label": "Miestas",
+                    "path": "IE444.Declaration.Declarant.Address.city",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [
+                      "R596LT"
+                    ],
+                    "source_page": 287,
+                    "de": "13 05 018 022",
+                    "description": "City",
+                    "status": "R",
+                    "system": false,
+                    "facets": {
+                      "base": "string",
+                      "maxLength": "35",
+                      "pattern": [
+                        "\\S(.|\\r|\\n)*\\S|\\S"
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "tag": "country",
+                    "label": "Šalis",
+                    "path": "IE444.Declaration.Declarant.Address.country",
+                    "min": 1,
+                    "max": 1,
+                    "rules": [],
+                    "source_page": 287,
+                    "de": "13 05 018 020",
+                    "description": "Country code",
+                    "status": "R",
+                    "system": false,
+                    "codelist": "620COM",
+                    "facets": {
+                      "base": "string",
+                      "length": "2"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "Representative",
+            "label": "Atstovas",
+            "path": "IE444.Declaration.Representative",
+            "min": 0,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "O",
+            "system": false,
+            "children": [
+              {
+                "tag": "identificationNumber",
+                "label": "Identifikavimo numeris / EORI",
+                "path": "IE444.Declaration.Representative.identificationNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [
+                  "R590LT",
+                  "R675LT"
+                ],
+                "source_page": 287,
+                "de": "13 06 017 000",
+                "description": "Identification number                                                                                                         R647LT",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "maxLength": "17",
+                  "pattern": [
+                    "[A-Z]{2}[!-~]{1,15}"
+                  ]
+                },
+                "children": []
+              },
+              {
+                "tag": "status",
+                "label": "Statuso kodas",
+                "path": "IE444.Declaration.Representative.status",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 287,
+                "de": "13 06 030 000",
+                "description": "Status",
+                "status": "R",
+                "system": false,
+                "codelist": "596COM",
+                "facets": {
+                  "base": "string",
+                  "length": "1"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "CustomsOfficeOfImport",
+            "label": "Importo muitinės įstaiga",
+            "path": "IE444.Declaration.CustomsOfficeOfImport",
+            "min": 1,
+            "max": 1,
+            "rules": [],
+            "source_page": null,
+            "de": null,
+            "description": "",
+            "status": "R",
+            "system": false,
+            "children": [
+              {
+                "tag": "referenceNumber",
+                "label": "Nuorodos numeris",
+                "path": "IE444.Declaration.CustomsOfficeOfImport.referenceNumber",
+                "min": 1,
+                "max": 1,
+                "rules": [],
+                "source_page": 287,
+                "de": null,
+                "description": "Reference number",
+                "status": "R",
+                "system": false,
+                "facets": {
+                  "base": "string",
+                  "length": "8"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Signature",
+        "label": "Parašas",
+        "path": "IE444.Signature",
+        "min": 0,
+        "max": 1,
+        "rules": [],
+        "status": "O",
+        "system": true,
+        "children": []
+      }
+    ]
+  },
+  "rules": {
+    "R1058LT": "IF Address.country does not exist in code list 574COM (countries without zip code) THEN\nAddress.postcode is required\nPost code of the address can be skipped only for countries put into code list 574COM (countries without zip code).",
+    "R580LT": "Value of this data item (free text item) cannot:\n- be empty,\n- contain only white spaces (like spaces, tabulators),\n- contain white spaces at the beginning or at the end of the text.\nValue of this data item cannot be empty.",
+    "R590LT": "Value of <trader>.identificationNumber must match pattern: [A-Z]{2}[!-~]{1,15}\nEORI/TCUIN value should comply with the following pattern: first two chars in the range from \"A\" to \"Z\",\nnext chars (at least 1, maximum 15) in the range from \"!\" to \"~\".",
+    "R596LT": "Only space and the following characters are permitted in free                    -text data items:\n! \" # $ % & ' ( ) * + , - . / 0 1 2 3 4 5 6 7 8 9 : ; < = > ? @\nA B C D E F G H I J K L M N O P Q R S T U V W X Y Z\n[ \\ ] ^ _ `\na b c d e f g h i j k l m n o p q r s t u v w x y z\n{ | } ~\nĄ ą Č č Ę ę Ė ė Į į Š š Ų ų Ū ū Ž ž\n„ (Double Low Quotation Mark U+201E)\n” (Right Double Quotation Mark U+201D)\n€ (Euro Sign U+20AC)\n— (Em/Long Dash U+2014)\nPermitted characters, except digits, shown above cannot be repeated more than 7 times in a sequence\n(e.g. AAAAAAAA)\nOnly Lithuanian and Latin alphabet letters, digits, space and characters:\n# $ % & ' ( ) * + , - . / : ; < \" > @ [ \\ ] _ `{ | } ? ! „ ” € — = ^ ~\nare permitted in free-text fields.\nCharacters, except digits, cannot be repeated more than 7 times in a sequence.",
+    "R645LT": "IF identificationNumber = 'LT999999999999999' THEN\nname and Address are required\nELSE\nname and Address cannot be used\nIn case when declaration is made on behalf of natural person  (EORI code \"LT999999999999999\" is indicated)\nthe name and address are required.\nIn case EORI code of trader is indicated, the name and address cannot be used.",
+    "R675LT": "Representative.identificationNumber cannot be the same as Declarant.identificationNumber\nRemarks\n- This rule is not applied for IEH* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\n\"C08\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure.additionalProcedure =\n\"F48\", \"F49\", \"F53\",\nAND GoodsItem.preference = \"500\" AND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists GoodsItem.AdditionalProcedure \"C01\", \"C08\"\nAND Representative.status = \"3\"\n- This rule is not applied for IE4* messages when exists on this GoodsItem or GoodsShipment\nAdditionalReference.type = \"Y128\"\nAND Representative.status = \"3\"\nRepresentative shall not be equal to Declarant."
+  },
+  "deferred_rules": [],
+  "deferred_until": null,
+  "direction_source": "iMDAS volume message introduction"
+}

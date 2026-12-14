@@ -1,0 +1,28 @@
+.customs-dialog.ex-kn-dialog{width:max(800px,calc(100vw - 100px));height:max(600px,calc(100vh - 100px));max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:#f0f0f0;color:#111;font:14px Arial,sans-serif;padding:0}
+.ex-kn-dialog>header,.ex-kn-dialog>footer{flex:none;padding:8px 12px}
+.ex-kn-dialog>footer{display:flex;align-items:center;gap:8px}.ex-kn-dialog>footer>span{margin-right:auto}
+.ex-kn-body{min-height:0;display:flex;flex-direction:column;flex:1;overflow:hidden}
+.ex-kn-toolbar{display:flex;gap:16px;align-items:center;flex:none;background:linear-gradient(#eff6f8,#c9d0d4);border:1px solid #aaa;padding:7px;min-height:60px}
+.ex-kn-toolbar>div{display:flex;flex-wrap:wrap;gap:5px;width:260px}.ex-kn-toolbar small{flex:0 0 100%;text-align:center;color:#444}
+.ex-kn-toolbar form{display:flex;align-items:center;gap:7px;flex:1}.ex-kn-toolbar label{display:flex;gap:7px;align-items:center;flex:1}
+.ex-kn-toolbar input{width:100%;min-width:100px;border:1px solid #999;padding:4px;color:#111;background:white;font:14px Arial,sans-serif}
+.ex-kn-dialog button{border:1px solid #999;border-radius:0;background:linear-gradient(#fff,#e4e4e4);color:#111;padding:4px 9px;font:14px Arial,sans-serif;min-height:27px}
+.ex-kn-dialog button:disabled{color:#777;background:#e5e5e5}
+.ex-kn-breadcrumb{display:flex;gap:3px;flex-wrap:wrap;padding:4px;flex:none}.ex-kn-breadcrumb button{font-size:12px;padding:2px 5px;min-height:23px}
+.ex-kn-source{font-size:12px;margin:3px 8px 7px;color:#444;flex:none}.ex-kn-body>[role=alert]{color:#a11;margin:6px 10px;flex:none}.ex-kn-body>[role=status]{margin:6px 10px;flex:none}
+.ex-kn-grid{min-height:80px;flex:1;overflow:auto;border:1px solid #aaa;background:#fff}
+.ex-kn-grid table{width:100%;table-layout:fixed;border-collapse:collapse;font:14px Arial,sans-serif}
+.ex-kn-grid th{position:sticky;top:0;background:linear-gradient(#eee,#ccc);z-index:1;text-align:left;font-weight:normal}
+.ex-kn-grid td,.ex-kn-grid th{border:1px solid #ddd;padding:5px 6px;vertical-align:top;overflow-wrap:anywhere}
+.ex-kn-grid tr[aria-selected=true]{background:#b5d9ef;outline:1px solid #111;outline-offset:-1px}
+.ex-kn-grid tr:focus{outline:2px solid #111;outline-offset:-2px}.ex-kn-heading{font-weight:bold}.ex-kn-grid .ex-kn-drill{float:right;padding:0 6px;min-height:20px}
+.ex-kn-pagination{display:flex;align-items:center;gap:9px;padding:5px 8px;flex:none}.ex-kn-pagination button:last-child{margin-left:auto}
+.ex-kn-preview{border-top:1px solid #999;flex:none;max-height:230px;overflow:auto;padding:7px 10px;background:#fff}.ex-kn-preview p{margin:4px 0;line-height:1.3}
+.ex-kn-full-description{white-space:pre-wrap;font-size:13px}.ex-kn-changes{border-top:1px solid #aaa;margin-top:7px;padding-top:5px}
+.ex-kn-changes label{display:inline-flex;align-items:center;gap:5px;margin:4px 14px 4px 0}.ex-kn-changes input{width:16px;height:16px}
+.ex-kn-preview-tabs{display:flex;gap:2px;border-bottom:1px solid #999;margin-bottom:5px}.ex-kn-preview-tabs button[aria-selected=true]{background:#fff;font-weight:bold;border-bottom-color:#fff}
+.ex-kn-preview-panel{max-height:180px;overflow:auto;min-height:48px}.ex-kn-note-text{white-space:pre-wrap;font:13px/1.4 Arial,sans-serif;overflow-wrap:anywhere}.ex-kn-notes-source{font-size:11px;color:#555;border-bottom:1px solid #ddd;padding-bottom:5px}
+
+/* Portal dialog must not inherit the old global pale table text. */
+.customs-dialog.ex-kn-dialog .ex-kn-grid table,.customs-dialog.ex-kn-dialog .ex-kn-grid td{color:#202a30;}
+.customs-dialog.ex-kn-dialog .ex-kn-grid th{color:#26343c;}

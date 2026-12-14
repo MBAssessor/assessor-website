@@ -1,0 +1,293 @@
+.customs-form { --form-border: #496376; }
+.customs-form .customs-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:10px; align-items:start; }
+.customs-form .customs-field { border:1px solid var(--form-border); border-radius:6px; padding:10px; min-width:0; background:#111e30; }
+.customs-form .customs-field input,.customs-form .customs-field select { width:100%; min-width:0; box-sizing:border-box; }
+.customs-form .customs-group { grid-column:1 / -1; min-width:0; }
+.customs-form .customs-section-title { grid-column:1 / -1; margin:16px 0 0; padding:8px 10px; border-left:3px solid #38bdf8; background:#142b3b; color:#bae6fd; }
+.customs-form .customs-group > summary { padding:8px; background:#1a3042; border-radius:4px; }
+.customs-form .customs-toolbar { position:sticky; top:0; z-index:3; background:#17243c; border:1px solid #64748b; border-radius:8px; padding:12px; }
+.customs-form .customs-actions,.customs-form .customs-section-nav,.customs-form .customs-goods-nav { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.customs-form .customs-section-nav { margin:12px 0; }
+.customs-form .customs-section-nav button { padding:6px 10px; font-size:13px; }
+.customs-form .customs-goods-nav { margin:12px 0; padding:10px; border:1px solid #64748b; border-radius:6px; }
+.customs-form [id^="field-"] { scroll-margin-top:190px; }
+.customs-form [hidden] { display:none !important; }
+@media(max-width:600px) { .customs-form .customs-toolbar { position:static; } .customs-form [id^="field-"] { scroll-margin-top:20px; } }
+
+.customs-box-reference{display:inline-block;margin-right:7px;padding:2px 6px;border:1px solid #5c91a3;border-radius:3px;background:#163746;color:#bceaff;font-size:12px;font-weight:700;vertical-align:middle}
+
+.customs-field-search {margin:12px 0;padding:12px;border:1px solid #496376;border-radius:6px}
+.customs-field-search input {display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:8px}
+.customs-field-search ul {list-style:none;padding:0;max-height:320px;overflow:auto}
+.customs-field-search li button {text-align:left;width:100%;margin-bottom:5px;padding:8px}
+.customs-field-search small {display:block;color:#b6c6d8;margin-top:4px}
+
+.customs-goods-list {border:1px solid #496376;border-radius:6px;padding:10px;margin:10px 0}
+.customs-goods-list > summary {cursor:pointer;font-weight:700}
+.customs-goods-list input {display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:8px}
+.customs-goods-table {overflow:auto;max-height:360px}
+.customs-goods-table table {width:100%;border-collapse:collapse;text-align:left}
+.customs-goods-table th,.customs-goods-table td {padding:8px;border-bottom:1px solid #496376;vertical-align:top}
+.customs-goods-table td:nth-child(3) {min-width:160px;max-width:350px;overflow-wrap:anywhere}
+.customs-goods-table th {background:#17243c;position:sticky;top:0}
+.customs-goods-table .is-selected {background:#163746}
+/* Compact declaration blank. Scope never changes stored schema or XML order. */
+.customs-paper { --form-border:#65927e; background:#fff; color:#163f2e; max-width:1120px; margin:12px auto!important; border-radius:0!important; font-size:13px; }
+.customs-paper .customs-fields {grid-template-columns:repeat(12,minmax(0,1fr));gap:0;align-items:stretch;}
+.customs-paper .customs-field {grid-column:span 3; background:#fff;border-radius:0;padding:5px 7px;}
+.customs-paper .customs-field input,.customs-paper .customs-field select {background:#f0f2f1;color:#17261e;border:0;border-bottom:1px solid #9aac9f;border-radius:0;padding:5px!important;margin:3px 0!important;font-size:14px;}
+.customs-paper .customs-field label {font-size:12px;}
+.customs-paper .customs-group {grid-column:span 6;border:1px solid var(--form-border);padding:0;margin:0;min-width:0;}
+.customs-paper .customs-group > summary {border-radius:0;padding:6px 8px;background:#edf4ef;color:#22573d;font-size:13px;}
+.customs-paper .customs-group > section {padding:4px!important;}
+.customs-paper .customs-group .customs-field {grid-column:span 6;}
+.customs-paper .customs-group .customs-group {grid-column:1/-1;}
+.customs-paper [data-tag="GoodsShipment"],.customs-paper [data-tag="Consignment"],.customs-paper [data-tag="HouseConsignment"],.customs-paper [data-tag="GoodsItem"],.customs-paper [data-tag="ConsignmentItem"],.customs-paper [data-tag="HouseConsignmentItem"] {grid-column:1/-1;}
+.customs-paper [data-tag="descriptionOfGoods"],.customs-paper [data-tag="AdditionalInformation"],.customs-paper [data-tag="SupportingDocument"] {grid-column:span 6;}
+.customs-paper .customs-section-title {margin:0;padding:6px 8px;border:1px solid var(--form-border);background:#e3ede6;color:#1f573c;font-size:12px;}
+.customs-paper .customs-box-reference {background:transparent;color:#1d6240;border:0;padding:0;margin-right:5px;font-size:12px;}
+.customs-paper button {background:#eaf0ed;color:#214d38;border:1px solid #9aad9f;border-radius:3px;padding:5px 9px;font-size:12px;}
+.customs-paper button:hover {background:#d2e5d9;}
+.customs-paper button:disabled {opacity:.55;}
+.customs-paper .customs-toolbar {background:#edf4ef;border:1px solid #90ad9b;border-radius:0;padding:8px;top:64px;}
+.customs-paper .customs-toolbar p {font-size:12px;margin:4px 0;}
+.customs-paper .customs-toolbar > button {background:#286846;color:#fff;}
+.customs-paper .customs-field-help {font-size:11px;color:#4e665a;margin:4px 0;}
+.customs-paper .customs-field-help summary {cursor:pointer;}
+.customs-paper .customs-field-help small {color:#4e665a!important;}
+.customs-paper .customs-field-help button {font-size:11px;}
+.customs-paper [role="alert"] {color:#a11d20!important;}
+.customs-paper .customs-form-guide {margin:8px 0;font-size:12px;}
+.customs-paper .customs-field-search {padding:6px;border-radius:0;margin:8px 0;}
+.customs-paper .customs-field-search input {background:#f2f5f3;color:#17261e;}
+.customs-paper .customs-field-search small {color:#486454;}
+.customs-paper .customs-section-nav {gap:3px;}
+.customs-paper .customs-goods-nav {border-radius:0;background:#eaf1ed;padding:6px;}
+.customs-paper .customs-goods-table th {background:#dfece4;color:#214d38;}
+.customs-paper .customs-goods-table .is-selected {background:#dceee3;}
+.customs-paper .customs-code-trigger {text-align:right;margin-top:3px;}
+.customs-dialog {width:min(780px,90vw);max-height:82vh;overflow:auto;background:#fff;color:#17261e;border:1px solid #789887;border-radius:4px;padding:16px;box-shadow:0 12px 60px #0005;text-align:left;}
+.customs-dialog::backdrop {background:#10251c66;}
+.customs-dialog.customs-goods-overview {width:min(1250px,94vw);}
+.customs-dialog footer {display:flex;justify-content:flex-end;padding-top:12px;}
+.customs-overview-table {overflow-x:auto;}
+.customs-overview-table table {width:100%;border-collapse:collapse;font-size:13px;}
+.customs-overview-table th,.customs-overview-table td {border:1px solid #a4b7aa;padding:6px;text-align:left;vertical-align:top;}
+.customs-overview-table th {background:#e5ece7;}
+.customs-dialog header {display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #a4b7aa;margin-bottom:12px;}
+.customs-dialog h3 {margin:0 0 10px;font-size:17px;}
+.customs-dialog select {background:#eef3f0;color:#17261e;padding:8px;}
+.customs-dialog input {background:#f2f5f3;color:#17261e;padding:8px;}
+@media(max-width:700px){.customs-paper .customs-field,.customs-paper .customs-group,.customs-paper [data-tag="descriptionOfGoods"] {grid-column:1/-1;} .customs-paper .customs-toolbar {position:static;} }
+.customs-code-table {max-height:45vh;overflow:auto;margin:12px 0;}
+.customs-code-table table {width:100%;border-collapse:collapse;font-size:13px;}
+.customs-code-table th,.customs-code-table td {padding:8px;border-bottom:1px solid #a4b7aa;text-align:left;}
+.customs-code-table th {background:#e3ede6;position:sticky;top:0;}
+.customs-code-table tr[aria-selected="true"] {background:#d6e9dd;}
+.import-blank-header {display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"exporter identity" "exporter offices" "importer declarant" "representative declarant";align-items:start;border:1px solid var(--form-border);margin:10px 0;}
+.import-header-exporter {grid-area:exporter;}
+.import-header-identity {grid-area:identity;}
+.import-header-offices {grid-area:offices;}
+.import-header-importer {grid-area:importer;}
+.import-header-declarant {grid-area:declarant;}
+.import-header-representative {grid-area:representative;}
+.import-header-block {min-width:0;}
+.import-header-block > .customs-fields > .customs-section-title {display:none;}
+.customs-paper .import-header-block > .customs-fields > .customs-group {grid-column:1/-1;}
+.customs-paper .import-header-identity > .customs-fields > .customs-field {grid-column:span 6;}
+.customs-paper .import-header-block [data-tag="name"],.customs-paper .import-header-block [data-tag="identificationNumber"] {grid-column:1/-1;}
+@media(max-width:700px){.import-blank-header{display:flex;flex-direction:column;}.import-header-block{width:100%;}}
+
+.customs-paper .import-header-offices .customs-field {grid-column:1/-1;}
+
+/* Keep field dictionaries legible in the compact blank and on small screens. */
+.customs-paper,.customs-dialog { color-scheme:light; }
+.customs-dialog { box-sizing:border-box; }
+.customs-code-table table { table-layout:auto; min-width:480px; }
+.customs-code-table th:first-child,.customs-code-table td:first-child { width:90px; white-space:nowrap; word-break:normal; }
+.customs-code-table th:last-child,.customs-code-table td:last-child { width:125px; white-space:nowrap; word-break:normal; }
+.customs-code-table td:last-child button { white-space:nowrap; }
+.customs-code-table td:nth-child(2) { word-break:normal; overflow-wrap:anywhere; }
+.customs-paper [role="alert"] { padding:5px 7px; border-left:3px solid #a11d20; background:#fff0f0; }
+.customs-paper :focus-visible { outline:2px solid #17659b; outline-offset:2px; }
+
+.customs-party-picker {margin:6px 0;}
+.customs-party-dialog {width:min(1000px,94vw);}
+.customs-party-dialog label > input {display:block;width:100%;box-sizing:border-box;margin:6px 0;}
+.customs-party-table {overflow:auto;max-height:45vh;margin:12px 0;}
+.customs-party-table table {min-width:570px;width:100%;border-collapse:collapse;}
+.customs-party-table th,.customs-party-table td {padding:8px;border:1px solid #a4b7aa;text-align:left;vertical-align:top;overflow-wrap:anywhere;}
+.customs-party-table th {position:sticky;top:0;background:#e3ede6;}
+.customs-party-table td:last-child button {white-space:nowrap;}
+
+.customs-party-create-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;}
+
+/* IM item view: one editor for every original field, no duplicate storage. */
+.customs-goods-layout {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:stretch;}
+.customs-goods-block {min-width:0;border:1px solid var(--form-border);}
+.customs-goods-block > h4,.customs-goods-other > h4 {margin:0;padding:7px 9px;background:#e3ede6;font-size:13px;}
+.customs-goods-block > .customs-fields > .customs-section-title {display:none;}
+.customs-paper .customs-goods-block > .customs-fields > .customs-field {grid-column:span 6;}
+.customs-paper .customs-goods-block > .customs-fields > .customs-group,
+.customs-paper .customs-goods-block [data-tag="descriptionOfGoods"] {grid-column:1/-1;}
+.goods-block-description {grid-row:span 2;}
+.goods-block-documents,.goods-block-taxes {grid-column:1/-1;}
+.customs-goods-other {margin-top:12px;}
+@media(max-width:700px){.customs-goods-layout {grid-template-columns:minmax(0,1fr);} .goods-block-description {grid-row:auto;}}
+
+.customs-paper .goods-block-description > .customs-fields > .customs-field[data-tag="descriptionOfGoods"] {grid-column:1/-1;}
+
+.customs-document-window > button {width:100%;text-align:left;padding:9px!important;}
+.customs-document-dialog {width:min(1050px,94vw);}
+.customs-document-dialog > section {border:1px solid #a4b7aa;margin:10px 0;}
+.customs-document-dialog .customs-fields > .customs-field {grid-column:span 6;}
+@media(max-width:700px){.customs-document-dialog .customs-fields > .customs-field {grid-column:1/-1;}}
+
+.customs-document-search {display:flex;gap:8px;align-items:center;margin:12px 0;}
+.customs-document-table {max-width:100%;overflow-x:auto;margin-bottom:16px;}
+.customs-document-table table {width:100%;border-collapse:collapse;font-size:13px;}
+.customs-document-table caption {text-align:left;padding:6px 0;}
+.customs-document-table th,.customs-document-table td {border:1px solid #a4b7aa;padding:6px;text-align:left;overflow-wrap:anywhere;min-width:70px;}
+.customs-document-table thead {background:#e2eae4;color:#213e33;}
+.customs-document-dialog section:focus {outline:2px solid #287553;outline-offset:2px;}
+
+.customs-document-dialog > header {position:sticky;top:-16px;z-index:3;background:#fff;padding:10px 0;}
+.customs-document-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.customs-document-table .is-selected {background:#dceee1;}
+.customs-document-table:focus {outline:2px solid #287553;outline-offset:2px;}
+.customs-document-table {scroll-margin-top:70px;}
+.customs-document-actions {position:sticky;top:38px;z-index:2;background:#fff;padding:6px 0;}
+
+.customs-goods-editors > div > section:focus {outline:2px solid #287553;outline-offset:2px;}
+
+.customs-validation {background:#fff;border:1px solid #a4b7aa;padding:14px;margin-top:16px;color:#17261e;}
+.customs-validation li {border-bottom:1px solid #d0dcd3;padding:10px 0;}
+.customs-validation button small {display:block;font-weight:normal;margin-top:4px;}
+.customs-validation input {display:block;width:min(600px,100%);box-sizing:border-box;}
+.customs-validation nav {display:flex;align-items:center;gap:12px;}
+.customs-validation details {font-size:12px;overflow-wrap:anywhere;}
+.customs-form [data-navigation-target] {outline:2px solid #a04b00;outline-offset:2px;}
+
+.export-blank-header {display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"exporter identity" "consignor offices" "consignee carrier" "declarant representative";align-items:start;border:1px solid var(--form-border);margin:10px 0;}
+.export-header-exporter{grid-area:exporter}.export-header-identity{grid-area:identity}.export-header-offices{grid-area:offices}.export-header-consignor{grid-area:consignor}.export-header-consignee{grid-area:consignee}.export-header-carrier{grid-area:carrier;padding:10px}.export-header-declarant{grid-area:declarant}.export-header-representative{grid-area:representative}
+.customs-paper .export-header-identity > .customs-fields > .customs-field {grid-column:span 6;}
+.customs-paper .export-header-offices .customs-field {grid-column:1/-1;}
+@media(max-width:700px){.export-blank-header{display:flex;flex-direction:column;}.export-blank-header > section{width:100%;box-sizing:border-box;}}
+
+.customs-paper .export-carrier-dialog > .customs-fields > .customs-group {grid-column:1/-1;}
+.customs-paper .export-carrier-dialog > .customs-fields > .customs-section-title {display:none;}
+
+/* EX transport fields project existing singleton parents; all values keep their XML paths. */
+.export-blank-header {grid-template-areas:"exporter identity" "consignor offices" "consignee carrier" "declarant representative" "countries countries" "departure delivery" "border invoice" "modes transaction" "location equipment";}
+.export-header-countries{grid-area:countries}.export-header-departure{grid-area:departure}.export-header-delivery{grid-area:delivery}.export-header-border{grid-area:border}.export-header-invoice{grid-area:invoice}.export-header-modes{grid-area:modes}.export-header-transaction{grid-area:transaction}.export-header-location{grid-area:location}.export-header-equipment{grid-area:equipment}
+.export-block-title {margin:0;padding:7px 9px;background:#e3ede6;color:#234c3a;font-size:13px;}
+.customs-paper .export-blank-header > section > .customs-fields > .customs-section-title {display:none;}
+.customs-paper .export-blank-header > section > .customs-fields > .customs-field {grid-column:span 6;}
+.customs-paper .export-blank-header > section > .customs-fields > .customs-group {grid-column:1/-1;}
+@media(max-width:700px){.customs-paper .export-blank-header > section > .customs-fields > .customs-field{grid-column:1/-1;}}
+
+/* EX general data stays at its original schema paths, inside one MDAS window. */
+.export-general-dialog {width:min(920px,94vw);}
+.export-general-dialog > header {position:sticky;top:-16px;z-index:3;background:#fff;padding:10px 0;}
+.export-general-section {margin:12px 0;border:1px solid var(--form-border);}
+.export-general-section > h4 {margin:0;padding:7px 9px;background:#e3ede6;font-size:13px;}
+.customs-paper .export-general-section > .customs-fields > .customs-section-title {display:none;}
+.customs-paper .export-general-section > .customs-fields > .customs-field {grid-column:span 6;}
+.customs-paper .export-general-section > .customs-fields > .customs-group {grid-column:1/-1;}
+@media(max-width:700px){.customs-paper .export-general-section > .customs-fields > .customs-field{grid-column:1/-1;}}
+
+/* Conditional status is explanatory; it never disables or clears a draft field. */
+.customs-condition {margin:6px 0;padding:7px 9px;border-left:3px solid #476e8a;background:#edf4fa;color:#213648;font-size:12px;overflow-wrap:anywhere;}
+.customs-condition p {margin:4px 0;}
+.customs-condition small {display:block;}
+.customs-condition.condition-required {border-color:#987000;background:#fff8df;color:#554000;}
+.customs-condition.condition-prohibited {border-color:#93464c;background:#fff0f1;color:#66282d;}
+.customs-condition.condition-pending {border-color:#64716b;background:#eef1ef;color:#34463d;}
+.customs-conditional-coverage {padding:9px;border:1px solid #a4b7aa;margin:10px 0;}
+
+/* Shared declaration workspace: one navigation/check panel and a paper blank. */
+.customs-paper.customs-shared-layout {max-width:1500px;box-sizing:border-box;}
+.customs-workspace {display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start;}
+.customs-workspace-main {min-width:0;}
+.customs-workspace-sidebar {position:sticky;top:190px;max-height:calc(100vh - 210px);overflow:auto;border:1px solid var(--form-border);background:#f6f8f6;padding:10px;box-sizing:border-box;}
+.customs-workspace-sidebar > h4 {margin:0 0 10px;font-size:14px;}
+.customs-workspace-sidebar .customs-field-search {border:0;padding:0;margin:12px 0;}
+.customs-workspace-sidebar .customs-validation {border:0;border-top:1px solid var(--form-border);padding:0;padding-top:10px;margin-top:12px;background:transparent;}
+.customs-workspace-sidebar .customs-validation h4 {margin:0 0 8px;}
+.customs-workspace-sidebar .customs-validation ol {padding-left:22px;}
+.customs-workspace-sidebar .customs-validation button {text-align:left;overflow-wrap:anywhere;}
+.customs-workspace-sidebar .customs-validation nav {flex-wrap:wrap;gap:5px;}
+.customs-block-index > summary {cursor:pointer;font-weight:600;padding:6px 0;}
+.customs-block-index nav {display:grid;gap:3px;}
+.customs-block-index button {text-align:left;}
+.customs-check-placeholder {color:#4e665a;line-height:1.5;border-top:1px solid #a4b7aa;padding-top:10px;}
+.customs-shared-layout .declaration-blank-header {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;}
+.customs-shared-layout .declaration-blank-header {grid-template-areas:"exporter identity" "exporter offices" "recipient carrier" "declarant representative" "consignor countries" "departure delivery" "border invoice" "modes transaction" "location equipment";}
+.customs-shared-layout .customs-field-inactive {background:repeating-linear-gradient(135deg,#f0f1f0,#f0f1f0 5px,#e9ece9 5px,#e9ece9 6px);color:#5c665f;}
+.customs-shared-layout .customs-field-inactive label {display:block;font-weight:600;}
+.customs-shared-layout .customs-field-inactive input {display:block;width:100%;box-sizing:border-box;cursor:not-allowed;background:#e3e7e3;border-bottom:1px solid #b7bfb8;}
+.customs-shared-layout .customs-field-inactive small {display:block;font-size:11px;margin-top:4px;}
+.customs-shared-layout .declaration-blank-header > section {border:1px solid var(--form-border);}
+.customs-shared-layout .declaration-blank-header > section > .customs-fields > .customs-field {grid-column:span 6;}
+.customs-shared-layout .export-block-title {background:#fff;border-bottom:1px solid var(--form-border);font-size:12px;padding:5px 7px;}
+.customs-shared-layout .customs-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:8px;top:96px;}
+.customs-shared-layout .customs-toolbar > p:first-child {margin-right:auto;}
+.customs-shared-layout .customs-toolbar > p:last-child {flex-basis:100%;}
+.customs-shared-layout .customs-section-nav {margin:8px 0;}
+.customs-shared-layout .declaration-blank-header > [data-area="invoice"] > .customs-fields > .customs-field {grid-column:span 4;}
+.customs-shared-layout .declaration-blank-header > [data-area="transaction"] > .customs-fields > .customs-field {grid-column:1/-1;}
+.customs-shared-layout .customs-goods-layout {grid-template-areas:"description code" "description origin" "description mass" "documents value" "taxes taxes";}
+.customs-shared-layout .goods-block-description {grid-area:description;}
+.customs-shared-layout .goods-block-code {grid-area:code;}
+.customs-shared-layout .goods-block-origin {grid-area:origin;}
+.customs-shared-layout .goods-block-mass {grid-area:mass;}
+.customs-shared-layout .goods-block-value {grid-area:value;}
+.customs-shared-layout .goods-block-documents {grid-area:documents;}
+.customs-shared-layout .goods-block-taxes {grid-area:taxes;}
+@media(max-width:1100px){
+ .customs-workspace {grid-template-columns:minmax(0,1fr);}
+ .customs-workspace-sidebar {position:static;max-height:320px;}
+}
+@media(max-width:700px){
+ .customs-paper.customs-shared-layout {padding:8px!important;}
+ .customs-shared-layout .declaration-blank-header {display:flex;flex-direction:column;}
+ .customs-shared-layout .declaration-blank-header > section {width:100%;box-sizing:border-box;}
+ .customs-shared-layout .declaration-blank-header > section > .customs-fields > .customs-field {grid-column:1/-1;}
+ .customs-shared-layout .declaration-blank-header > [data-area="invoice"] > .customs-fields > .customs-field {grid-column:1/-1;}
+ .customs-shared-layout .customs-goods-layout {display:flex;flex-direction:column;}
+ .customs-workspace-sidebar {max-height:260px;}
+}
+
+
+/* Existing XML preview is a light workspace, including outside archive scope.
+   These variables affect display only; source data and message handling stay unchanged. */
+.declaration-xml-preview {--declaration-panel:#f8faf9;--declaration-text:#17261e;--declaration-muted:#4c6256;--declaration-notice:#674e00;color-scheme:light;}
+.declaration-xml-preview .declaration-source-purpose {padding:10px;border:1px solid #9aad9f;background:#edf4ef;color:#17261e;line-height:1.5;}
+.declaration-xml-preview [role="alert"] {color:#a11d20!important;}
+.declaration-xml-preview a {color:#155f3a;text-decoration:underline;}
+.declaration-xml-preview .customs-party-table th {color:#214d38;}
+.declaration-xml-preview button,.customs-dialog button {background:#eaf0ed;color:#214d38;border:1px solid #9aad9f;border-radius:3px;padding:5px 9px;}
+.declaration-xml-preview button:hover:not(:disabled),.customs-dialog button:hover:not(:disabled) {background:#d2e5d9;}
+.declaration-xml-preview button:focus-visible,.customs-dialog button:focus-visible {outline:2px solid #155f3a;outline-offset:2px;}
+.declaration-xml-preview button:disabled,.customs-dialog button:disabled {background:#edf0ee;color:#5d6c63;opacity:.65;cursor:not-allowed;}
+.ex-signature-certificate {display:flex;align-items:center;gap:3px;}
+.ex-signature-certificate > span {white-space:nowrap;font-size:12px;line-height:1.1;color:#17261e;}
+.ex-signature-certificate > input {flex:1;min-width:0;}
+
+/* Preserved document-table and transfer presentation. */
+.customs-document-table thead th {background:#e2eae4;color:#213e33;}
+.customs-document-table tbody th {background:inherit;color:inherit;}
+.customs-document-table .customs-fields {display:block;}
+.customs-document-table .customs-grid-field {min-width:130px;padding:0;border:0;background:transparent;}
+.customs-document-table .customs-grid-field label {font-size:11px;}
+.customs-document-table .customs-grid-field input,.customs-document-table .customs-grid-field select {font-size:13px;}
+.customs-document-table .customs-grid-field [role=alert] {color:#8a2633!important;font-size:12px;}
+.customs-grid-help {font-size:11px;margin:5px 0;}
+.customs-transfer-dialog {width:min(650px,94vw);}
+.customs-transfer-dialog label {display:block;margin:12px 0;}
+.customs-transfer-dialog label > input,.customs-transfer-dialog label > select {display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:8px;}
+/* Duplicate diagnostics and selection are independent; the text remains visible without color. */
+.customs-document-table .has-duplicate-warning:not(.is-selected) {background:#fff8df;}
+.customs-document-table .has-duplicate-warning > th {border-left:4px solid #987000;}
+.customs-document-duplicate-label {display:block;font-size:12px;font-weight:600;color:#554000;}
+.customs-document-duplicate-notice {padding:7px 9px;border-left:3px solid #987000;background:#fff8df;color:#554000;}
