@@ -72,13 +72,14 @@ def _validate_storage_key(storage_key: str) -> None:
         raise DraftStoragePathError("invalid_upload_path")
 
 
-async def save_upload(draft_id: int, upload_file: UploadFile) -> dict:
+async def save_upload(draft_id: int, upload_file: UploadFile, *, authorized_client_id: int) -> dict:
     filename = _safe_filename(upload_file.filename)
     _validate_file_type(filename, upload_file.content_type)
 
     from app.services.document_pipeline import store_upload
     try:
-        meta = await store_upload(upload_file, max_bytes=settings.DRAFT_UPLOAD_MAX_BYTES)
+        meta = await store_upload(upload_file, max_bytes=settings.DRAFT_UPLOAD_MAX_BYTES,
+                                  quota_context={'client_id': authorized_client_id})
     except ValueError as exc:
         if str(exc) == "file_size_limit":
             raise DraftUploadTooLarge("file_too_large") from exc

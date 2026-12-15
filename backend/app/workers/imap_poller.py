@@ -118,13 +118,14 @@ def run_one_mailbox(
             use_ssl=not use_starttls,
             use_starttls=use_starttls,
             timeout_seconds=timeout_seconds,
+            mailbox_id=mb.id,
         )
         stats = ingest.ingest(db=db, since_uid=since_uid)
         duration_ms = int((time.monotonic() - t0) * 1000)
 
         last_uid_after = stats.get("last_uid")
-        if last_uid_after is not None:
-            mb.last_uid = last_uid_after
+        # The ingest lease commits each UID atomically with its receipt. A
+        # stale poller object must not lower a cursor after that lease ends.
         mb.last_sync_at = datetime.now(timezone.utc)
         db.commit()
 

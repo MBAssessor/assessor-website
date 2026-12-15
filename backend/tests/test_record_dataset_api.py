@@ -372,9 +372,11 @@ class TestRecordDatasetApi(unittest.TestCase):
 
     def test_freeze_from_validated_returns_200_and_frozen(self) -> None:
         with self.SessionLocal() as db:
+            # This tests the freeze state transition, not EX exporter approval.
+            db.execute(text("UPDATE records SET record_type='IM' WHERE id=1"))
             created = create_record_dataset(
                 record_id=1,
-                payload=RecordDatasetCreateIn(dataset_json=_dataset(record_type="EX")),
+                payload=RecordDatasetCreateIn(dataset_json=_dataset(record_type="IM")),
                 request=_request("/api/records/1/dataset"),
                 db=db,
                 current_user=_User(id=10, client_id=1, role=_Role("manager")),
@@ -395,11 +397,28 @@ class TestRecordDatasetApi(unittest.TestCase):
             )
             self.assertEqual(frozen.status, "frozen")
 
+    def test_ex_freeze_still_requires_verified_exporter(self) -> None:
+        with self.SessionLocal() as db:
+            actor = _User(id=10, client_id=1, role=_Role("manager"))
+            created = create_record_dataset(record_id=1,
+                payload=RecordDatasetCreateIn(dataset_json=_dataset(record_type="EX")),
+                request=_request(), db=db, current_user=actor)
+            validate_record_dataset(record_id=1, dataset_id=created.id,
+                request=_request(), db=db, current_user=actor)
+            with self.assertRaises(HTTPException) as ctx:
+                freeze_record_dataset(record_id=1, dataset_id=created.id,
+                    request=_request(), db=db, current_user=actor)
+            self.assertEqual(ctx.exception.status_code, 409)
+            self.assertIn('exporter_not_identified', ctx.exception.detail['blockers'])
+            self.assertEqual(db.execute(text('SELECT status FROM record_datasets WHERE id=:id'),
+                                       {'id':created.id}).scalar_one(), 'validated')
+
     def test_freeze_idempotent_returns_200(self) -> None:
         with self.SessionLocal() as db:
+            db.execute(text("UPDATE records SET record_type='IM' WHERE id=1"))
             created = create_record_dataset(
                 record_id=1,
-                payload=RecordDatasetCreateIn(dataset_json=_dataset(record_type="EX")),
+                payload=RecordDatasetCreateIn(dataset_json=_dataset(record_type="IM")),
                 request=_request("/api/records/1/dataset"),
                 db=db,
                 current_user=_User(id=10, client_id=1, role=_Role("admin")),

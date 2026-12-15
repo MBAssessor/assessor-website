@@ -227,7 +227,7 @@ async def add_uploaded_document(
         if draft.status != "draft":
             raise DraftConflictError("draft_not_uploadable")
     try:
-        file_meta = await save_upload(draft_id, upload_file)
+        file_meta = await save_upload(draft_id, upload_file, authorized_client_id=authorized_client_id)
     except DraftUploadStorageError as exc:
         raise DraftUploadError(str(exc)) from exc
     with SessionLocal() as db:
@@ -334,7 +334,7 @@ def _create_draft_from_inbound(
                             extracted_fields={}, status="pending")
         db.add(doc)
         db.flush()
-        request_reprocess(db, doc)
+        request_reprocess(db, doc, authorized_client_id=authorized_client_id)
 
     log_event_system(
         db,
@@ -662,7 +662,7 @@ def _reprocess_draft_document(
 
     from app.services.document_pipeline import request_reprocess
     try:
-        request_reprocess(db, doc)
+        request_reprocess(db, doc, authorized_client_id=authorized_client_id)
     except (ValueError, OSError) as exc:
         raise DraftPreconditionError("document_reprocess_blocked") from exc
     db.commit()

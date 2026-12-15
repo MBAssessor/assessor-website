@@ -131,7 +131,7 @@ async def upload_order_document(
         raise HTTPException(status_code=404, detail="Order not found")
     from app.services.document_pipeline import store_upload, enqueue
     try:
-        metadata = await store_upload(file)
+        metadata = await store_upload(file, quota_context={'client_id': order.client_id})
     except ValueError as exc:
         raise HTTPException(status_code=413 if str(exc) == "file_size_limit" else 422, detail=str(exc)) from exc
     job = enqueue(db, metadata, source="order_upload", order_id=order.id, client_id=order.client_id,

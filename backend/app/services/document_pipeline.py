@@ -19,6 +19,7 @@ from app.services.audit import log_event_system
 MAX_FILE_BYTES = 25 * 1024 * 1024
 MAX_MESSAGE_BYTES = 40 * 1024 * 1024
 MAX_ATTACHMENTS = 30
+MAX_NORMALIZED_ARTIFACT_BYTES = 25 * 1024 * 1024
 ALLOWED_EXTENSIONS = {".pdf", ".txt", ".json", ".csv", ".png", ".jpg", ".jpeg", ".docx", ".doc", ".xlsx", ".xls"}
 _REPROCESS_PRESERVE_SUMMARY = "_reprocess_preserve_summary_v1"
 
@@ -59,7 +60,7 @@ def sync_storage_path(path, *, root):
         current = current.parent
 
 
-def store_bytes(data: bytes, filename: str, mime: str | None, *, root: Path | None = None) -> dict:
+def store_bytes(data: bytes, filename: str, mime: str | None, *, root: Path | None = None, quota_context=None) -> dict:
     filename = safe_filename(filename)
     if not data or len(data) > MAX_FILE_BYTES:
         raise ValueError("file_size_limit")
@@ -68,17 +69,21 @@ def store_bytes(data: bytes, filename: str, mime: str | None, *, root: Path | No
     if not storage_root.is_dir():
         raise ValueError("storage_root_not_initialized")
     folder = storage_root / "document_pipeline" / "TEMP" / token
-    folder.mkdir(parents=True, exist_ok=False, mode=0o700)
     path = folder / "original"
+    from app.services import storage_budget
+    reservation = storage_budget.reserve(storage_root, path, len(data), jobs=1,
+                                         context=quota_context, publication_bytes=len(data))
+    folder.mkdir(parents=True, exist_ok=False, mode=0o700)
     with path.open("xb") as destination:
         destination.write(data)
     os.chmod(path, 0o600)
     sync_storage_path(path, root=storage_root)
+    storage_budget.written(reservation)
     return {"token": token, "filename": filename, "mime": mime or "application/octet-stream",
             "storage_path": str(path), "sha256": hashlib.sha256(data).hexdigest(), "size_bytes": len(data)}
 
 
-async def store_upload(upload, *, root=None, max_bytes=MAX_FILE_BYTES):
+async def store_upload(upload, *, root=None, max_bytes=MAX_FILE_BYTES, quota_context=None):
     max_bytes = min(MAX_FILE_BYTES, max(1, int(max_bytes)))
     chunks = bytearray()
     while True:
@@ -88,10 +93,12 @@ async def store_upload(upload, *, root=None, max_bytes=MAX_FILE_BYTES):
         chunks.extend(data)
         if len(chunks) > max_bytes:
             raise ValueError("file_size_limit")
-    return store_bytes(bytes(chunks), upload.filename, upload.content_type, root=root)
+    return store_bytes(bytes(chunks), upload.filename, upload.content_type, root=root, quota_context=quota_context)
 
 
 def enqueue(db, metadata, *, source, **links):
+    from app.services.storage_budget import require_job_allocation
+    require_job_allocation(metadata['storage_path'], metadata['size_bytes'])
     job = DocumentIngest(**metadata, source=source, **links)
     if Path(job.filename).suffix.lower() not in ALLOWED_EXTENSIONS:
         job.scan_status = "FAILED"
@@ -122,15 +129,20 @@ def _promote(job, data):
     if not get_imap_storage_dir().resolve().is_dir():
         raise ValueError("storage_root_not_initialized")
     folder = get_imap_storage_dir().resolve() / "document_pipeline" / stage / job.token
-    folder.mkdir(parents=True, exist_ok=True, mode=0o700)
     target = folder / "original"
     if target.exists():
         if target.read_bytes() != data:
             raise ValueError("promotion_digest_mismatch")
     else:
+        from app.services import storage_budget
+        reservation = storage_budget.claim_publication(job.storage_path, target, len(data))
+        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
         with target.open("xb") as destination:
             destination.write(data)
         os.chmod(target, 0o600)
+        sync_storage_path(target, root=get_imap_storage_dir().resolve())
+        if reservation is not None:
+            storage_budget.written(reservation)
     sync_storage_path(target, root=get_imap_storage_dir().resolve())
     # Retain the inert TEMP original for crash recovery; publication is DB gated.
     job.storage_path = str(target)
@@ -184,7 +196,9 @@ def verify_clean_package(path, sources):
         raise ValueError("document_package_scan_required")
 
 
-def request_reprocess(db, doc):
+def request_reprocess(db, doc, *, authorized_client_id):
+    if type(authorized_client_id) is not int or authorized_client_id <= 0:
+        raise ValueError('document_reprocess_client_required')
     job = db.scalar(select(DocumentIngest).where(DocumentIngest.draft_document_id == doc.id))
     if job is None and doc.inbound_message_attachment_id:
         job = db.scalar(select(DocumentIngest).where(DocumentIngest.inbound_attachment_id == doc.inbound_message_attachment_id))
@@ -197,10 +211,12 @@ def request_reprocess(db, doc):
         path.relative_to(get_imap_storage_dir().resolve())
         with path.open("rb") as source:
             data = source.read(MAX_FILE_BYTES + 1)
-        meta = store_bytes(data, doc.filename, doc.mime_type)
+        meta = store_bytes(data, doc.filename, doc.mime_type,
+                           quota_context={'client_id': authorized_client_id})
         if doc.sha256 and meta["sha256"] != doc.sha256:
             raise ValueError("source_digest_mismatch")
-        job = enqueue(db, meta, source="draft_upload", draft_document_id=doc.id)
+        job = enqueue(db, meta, source="draft_upload", draft_document_id=doc.id,
+                      client_id=authorized_client_id)
         doc.storage_key = Path(job.storage_path).relative_to(get_imap_storage_dir().resolve()).as_posix()
     elif job.work_status == "RUNNING":
         return job
@@ -283,9 +299,30 @@ def run_one(db, scanner, *, extractor=None):
                 raise ValueError("source_digest_mismatch")
             _promote(job, data)
             from app.domain.drafts.text_extract import extract_clean_document
+            artifact_directory, artifact_reservation = None, None
+            if extractor is None and Path(job.filename).suffix.lower() in {'.png','.jpg','.jpeg'}:
+                from app.services import storage_budget
+                artifact_directory = Path(job.storage_path).parent / 'artifacts' / uuid4().hex
+                artifact_path = artifact_directory / 'normalized.pdf'
+                artifact_reservation = storage_budget.reserve_artifact(
+                    job.storage_path, artifact_path, MAX_NORMALIZED_ARTIFACT_BYTES,
+                    client_id=job.client_id)
+                artifact_directory.mkdir(parents=True, exist_ok=False, mode=0o700)
             result = extractor(data, job.filename, job.mime) if extractor else extract_clean_document(
-                data, job.filename, job.mime, artifact_directory=Path(job.storage_path).parent / "artifacts")
+                data, job.filename, job.mime, artifact_directory=artifact_directory)
             result = dict(result)
+            if artifact_reservation is not None and result.get('normalized_artifact') is not None:
+                artifact = result['normalized_artifact']
+                with artifact_path.open('rb') as source:
+                    encoded = source.read(MAX_NORMALIZED_ARTIFACT_BYTES + 1)
+                if (not encoded or len(encoded) > MAX_NORMALIZED_ARTIFACT_BYTES
+                        or artifact.get('filename') != 'normalized.pdf'
+                        or artifact.get('size_bytes') != len(encoded)
+                        or artifact.get('sha256') != hashlib.sha256(encoded).hexdigest()):
+                    raise ValueError('normalized_artifact_binding_invalid')
+                sync_storage_path(artifact_path, root=get_imap_storage_dir().resolve())
+                storage_budget.written(artifact_reservation)
+                artifact['storage_key'] = artifact_path.relative_to(get_imap_storage_dir().resolve()).as_posix()
             result.pop(_REPROCESS_PRESERVE_SUMMARY, None)
             if preserve_summary:
                 result[_REPROCESS_PRESERVE_SUMMARY] = True

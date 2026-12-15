@@ -5,7 +5,7 @@ import json
 import os
 import email
 from pathlib import Path
-from threading import Lock
+from threading import RLock
 from uuid import uuid4
 from datetime import datetime, timezone
 
@@ -29,7 +29,7 @@ class IngestRecoveryError(ValueError):
     pass
 
 
-_LOCAL_LOCK = Lock()  # SQLite isolated fixtures only; Linux PG uses session locks.
+_LOCAL_LOCK = RLock()  # Nested mailbox/UID locks in SQLite-only unit fixtures.
 PREPARED = "admin.inbound_message.originals_prepared"
 FINAL = "admin.inbound_message.ingested"
 
@@ -39,7 +39,7 @@ def provider_lock(db, identity):
     key = int.from_bytes(hashlib.sha256(("imap-originals-v1:"+identity).encode()).digest()[:8],"big",signed=True)
     if db.get_bind().dialect.name == "sqlite":
         if not _LOCAL_LOCK.acquire(blocking=False):raise IngestRecoveryError("provider_busy")
-        try:yield
+        try:yield lambda: None
         finally:_LOCAL_LOCK.release()
         return
     if db.get_bind().dialect.name != "postgresql":raise IngestRecoveryError("provider_lock_unavailable")
@@ -49,7 +49,14 @@ def provider_lock(db, identity):
         try:
             acquired=connection.execute(text("SELECT pg_catalog.pg_try_advisory_lock(:key)"),{"key":key}).scalar_one()
             if acquired is not True:raise IngestRecoveryError("provider_busy")
-            yield
+            pid=connection.execute(text("SELECT pg_backend_pid()")).scalar_one()
+            def check_lease():
+                # Never silently reconnect to a different pooled backend after
+                # losing the physical session that owns this advisory lock.
+                if (connection.invalidated or connection.closed
+                        or connection.execute(text("SELECT pg_backend_pid()")).scalar_one()!=pid):
+                    raise IngestRecoveryError("provider_lease_lost")
+            yield check_lease
         finally:
             if acquired:
                 try:
@@ -146,14 +153,24 @@ def ingest_message(db,service,msg,raw,parts,provider_id):
             from_email=(msg.get("From") or "").strip(),subject=(msg.get("Subject") or "").strip() or None,
             received_at=service._parse_date(msg.get("Date")),status="new")
         db.add(inbound);db.flush()
-        rawdir=service.storage_root/"imap"/"raw";rawdir.mkdir(parents=True,exist_ok=True,mode=0o700)
+        from app.services import storage_budget
+        # UIDVALIDITY changes never reset the physical mailbox storage bucket.
+        mailbox_key=':'.join(service._normalize_key_part(v) for v in
+                             (service.host,service.username,service.mailbox))
+        quota_context={'mailbox':mailbox_key,
+                       'sender':service._normalize_sender_email(inbound.from_email)}
+        rawdir=service.storage_root/"imap"/"raw"
         rawpath=rawdir/(uuid4().hex+".eml")
+        reservation=storage_budget.reserve(service.storage_root,rawpath,len(raw),jobs=1,context=quota_context)
+        rawdir.mkdir(parents=True,exist_ok=True,mode=0o700)
         with rawpath.open("xb") as destination:destination.write(raw);destination.flush();os.fsync(destination.fileno())
         os.chmod(rawpath,0o600);inbound.raw_storage_path=str(rawpath)
+        _sync_original(rawpath,service.storage_root)
+        storage_budget.written(reservation)
         for part in parts:
             data=part.get_payload(decode=True) or b""
             filename=attachment_filename(part)
-            meta=pipeline.store_bytes(data,filename,part.get_content_type(),root=service.storage_root)
+            meta=pipeline.store_bytes(data,filename,part.get_content_type(),root=service.storage_root,quota_context=quota_context)
             attachment=InboundMessageAttachment(inbound_message_id=inbound.id,filename=filename,
                 content_type=part.get_content_type(),size=len(data),sha256=meta["sha256"],storage_path=meta["storage_path"])
             db.add(attachment);db.flush()
@@ -178,11 +195,10 @@ def ingest_message(db,service,msg,raw,parts,provider_id):
     service._maybe_auto_assign_client(db,inbound=inbound)
     if inbound.client_id is not None:
         if type(inbound.client_id) is not int:raise IngestRecoveryError("ingest_client_invalid")
-        # Reject any rebind to a tenant other than the sender's deterministic
-        # known match. Manual unknown-client assignment is deliberately TODO.
-        if service._resolve_suggested_client_id(db,inbound.from_email)!=inbound.client_id:
-            raise IngestRecoveryError("manual_source_client_binding_required")
-        for job in jobs:job.client_id=inbound.client_id
+        # A legacy From-derived association is not a trusted intake identity.
+        # Complete/operator-assigned mail uses the protected operator workflow;
+        # an unfinished tenant-bound automatic intake requires review.
+        raise IngestRecoveryError("manual_source_client_binding_required")
     service._maybe_auto_create_order(db,inbound=inbound,attachments_count=len(attachments))
     if inbound.order_id is not None:
         order=db.get(Order,inbound.order_id)

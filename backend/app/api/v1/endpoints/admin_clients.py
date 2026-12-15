@@ -4,8 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
-from app.core.deps import get_db, require_roles
-from app.core.client_account_access import require_mb_assessor_account_administrator
+from app.core.deps import get_db, require_roles, require_designated_global_mb_admin
 from app.core.security import get_password_hash
 from app.models.client import Client
 from app.models.user import User
@@ -142,7 +141,7 @@ def admin_create_client_user(
     payload: AdminCreateClientUser,
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_mb_assessor_account_administrator),
+    current_user: User = Depends(require_designated_global_mb_admin),
 ) -> dict:
     c = db.execute(select(Client).where(Client.id == client_id)).scalar_one_or_none()
     if not c:
@@ -197,7 +196,7 @@ def admin_list_client_users(
     client_id: int,
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_mb_assessor_account_administrator),
+    current_user: User = Depends(require_designated_global_mb_admin),
 ) -> list[UserOut]:
     c = db.execute(select(Client).where(Client.id == client_id)).scalar_one_or_none()
     if not c:
@@ -238,22 +237,28 @@ def admin_reset_user_password(
     payload: AdminResetPasswordIn,
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_mb_assessor_account_administrator),
+    current_user: User = Depends(require_designated_global_mb_admin),
 ) -> dict:
     u = db.execute(select(User).where(User.id == user_id)).scalar_one_or_none()
     if not u:
         raise HTTPException(status_code=404, detail="User not found")
+    if not can_administer_client_accounts(db, current_user, u.client_id):
+        raise HTTPException(status_code=403, detail="Client account administration forbidden")
 
-    u.password_hash = get_password_hash(payload.new_password)
-    db.commit()
-
-    log_event(
-        db=db,
-        event_type="admin.user.reset_password",
-        client_id=current_user.client_id,
-        user_id=current_user.id,
-        request=request,
-        meta_dict={"target_user_id": u.id, "target_client_id": u.client_id},
-    )
+    try:
+        u.password_hash = get_password_hash(payload.new_password)
+        log_event(
+            db=db,
+            event_type="admin.user.reset_password",
+            client_id=u.client_id,
+            user_id=current_user.id,
+            request=request,
+            meta_dict={"target_user_id": u.id, "target_client_id": u.client_id},
+            commit=False,
+        )
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
 
     return {"ok": True, "user_id": u.id}
