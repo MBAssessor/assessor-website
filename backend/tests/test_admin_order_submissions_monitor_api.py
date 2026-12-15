@@ -5,7 +5,9 @@ import unittest
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
@@ -15,8 +17,11 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
+from app.api.admin import order_submissions
 from app.core import deps as core_deps
-from app.main import app
+
+app = FastAPI()
+app.include_router(order_submissions.router, prefix="/api")
 
 
 @dataclass
@@ -29,6 +34,7 @@ class _User:
     id: int
     client_id: int
     role: _Role
+    is_active: bool = True
 
 
 class TestAdminOrderSubmissionsMonitorApi(unittest.TestCase):
@@ -57,13 +63,34 @@ class TestAdminOrderSubmissionsMonitorApi(unittest.TestCase):
                     """
                 )
             )
-            conn.execute(text("CREATE TABLE orders (id INTEGER PRIMARY KEY)"))
+            conn.execute(text("CREATE TABLE orders (id INTEGER PRIMARY KEY, client_id INTEGER NOT NULL)"))
+            conn.execute(text("CREATE TABLE records (id INTEGER PRIMARY KEY, client_id INTEGER NOT NULL)"))
+            conn.execute(text(
+                "CREATE TABLE order_submission_attempts (order_submission_id INTEGER, "
+                "attempt_no INTEGER, mode TEXT, provider TEXT, provider_ok BOOLEAN, "
+                "provider_error_code TEXT, created_at DATETIME)"
+            ))
+            conn.execute(
+                text(
+                    """
+                    CREATE TABLE record_submissions (
+                        id INTEGER PRIMARY KEY,
+                        record_id INTEGER NOT NULL,
+                        dataset_id INTEGER
+                    )
+                    """
+                )
+            )
             conn.execute(
                 text(
                     """
                     CREATE TABLE order_submissions (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        order_id INTEGER NOT NULL,
+                        order_id INTEGER,
+                        record_submission_id INTEGER,
+                        manual_root_submission_id INTEGER,
+                        manual_previous_submission_id INTEGER,
+                        manual_sequence INTEGER,
                         transport VARCHAR(32) NOT NULL,
                         status VARCHAR(64) NOT NULL,
                         lrn VARCHAR(64),
@@ -100,31 +127,43 @@ class TestAdminOrderSubmissionsMonitorApi(unittest.TestCase):
 
     def setUp(self) -> None:
         with self.engine.begin() as conn:
-            for table in ("audit_log", "order_submissions", "orders"):
+            for table in ("audit_log", "order_submissions", "record_submissions", "records", "orders"):
                 conn.execute(text(f"DELETE FROM {table}"))
-            conn.execute(text("INSERT INTO orders(id) VALUES (1), (2), (3)"))
+            conn.execute(text("INSERT INTO orders(id, client_id) VALUES (1, 1), (2, 2), (3, 1)"))
+            conn.execute(text("INSERT INTO records(id, client_id) VALUES (10, 1), (20, 2)"))
+            conn.execute(text("INSERT INTO record_submissions(id, record_id, dataset_id) VALUES (10, 10, 100), (20, 20, 200)"))
             now = datetime.now(timezone.utc)
             conn.execute(
                 text(
                     """
                     INSERT INTO order_submissions (
-                        id, order_id, transport, status, sha256,
+                        id, order_id, record_submission_id, transport, status, sha256,
                         last_error_code, retry_count, max_retries, next_retry_at,
                         created_at, updated_at, last_attempt_at
                     ) VALUES
                     (
-                        1, 1, 'direct_emvartai', 'queued', :sha,
+                        1, 1, NULL, 'direct_emvartai', 'queued', :sha,
                         'TIMEOUT', 1, 5, :next_retry,
                         :now, :now, :now
                     ),
                     (
-                        2, 2, 'direct_emvartai', 'failed', :sha,
+                        2, 2, NULL, 'direct_emvartai', 'failed', :sha,
                         'NETWORK_DISABLED', 1, 5, NULL,
                         :now, :now, :now
                     ),
                     (
-                        3, 3, 'direct_emvartai', 'submitted', :sha,
-                        NULL, 0, 5, NULL,
+                        3, 3, NULL, 'direct_emvartai', 'submitted', :sha,
+                        'NETWORK_DISABLED', 0, 5, NULL,
+                        :now, :now, :now
+                    ),
+                    (
+                        4, NULL, 10, 'direct_emvartai', 'submitted', :sha,
+                        NULL, 0, 0, NULL,
+                        :now, :now, :now
+                    ),
+                    (
+                        5, NULL, 20, 'direct_emvartai', 'submitted', :sha,
+                        NULL, 0, 0, NULL,
                         :now, :now, :now
                     )
                     """
@@ -148,16 +187,28 @@ class TestAdminOrderSubmissionsMonitorApi(unittest.TestCase):
 
         app.dependency_overrides[core_deps.get_db] = _override_db
         app.dependency_overrides[core_deps.get_current_user] = _override_user
+        self.access_patch = patch(
+            "app.api.admin.order_submissions.can_access_client",
+            side_effect=lambda actor, client_id, **_: actor.is_active and actor.client_id == client_id,
+        )
+        self.global_patch = patch(
+            "app.api.admin.order_submissions.is_designated_global_mb_admin",
+            return_value=False,
+        )
+        self.access_patch.start()
+        self.global_patch.start()
         self.client = TestClient(app)
 
     def tearDown(self) -> None:
+        self.global_patch.stop()
+        self.access_patch.stop()
         app.dependency_overrides.clear()
 
     def test_list_returns_expected_fields(self) -> None:
         res = self.client.get("/api/v1/admin/order_submissions")
         self.assertEqual(res.status_code, 200)
         payload = res.json()
-        self.assertGreaterEqual(len(payload), 3)
+        self.assertEqual({item["id"] for item in payload}, {1, 3, 4})
         row = payload[0]
         self.assertIn("id", row)
         self.assertIn("order_id", row)
@@ -181,7 +232,27 @@ class TestAdminOrderSubmissionsMonitorApi(unittest.TestCase):
         res_false = self.client.get("/api/v1/admin/order_submissions?retryable=false")
         self.assertEqual(res_false.status_code, 200)
         data_false = res_false.json()
-        self.assertTrue(any(str(item.get("last_error_code")) == "NETWORK_DISABLED" for item in data_false))
+        self.assertTrue(any(
+            item["id"] == 3 and str(item.get("last_error_code")) == "NETWORK_DISABLED"
+            for item in data_false
+        ))
+
+    def test_foreign_order_and_record_submissions_are_omitted(self) -> None:
+        res = self.client.get("/api/v1/admin/order_submissions")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual({item["id"] for item in res.json()}, {1, 3, 4})
+        self.assertTrue({2, 5}.isdisjoint({item["id"] for item in res.json()}))
+
+    def test_designated_global_admin_preserves_cross_client_monitoring(self) -> None:
+        with patch(
+            "app.api.admin.order_submissions.can_access_client", return_value=True
+        ), patch(
+            "app.api.admin.order_submissions.is_designated_global_mb_admin", return_value=True
+        ):
+            res = self.client.get("/api/v1/admin/order_submissions")
+
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual({item["id"] for item in res.json()}, {1, 2, 3, 4, 5})
 
 
 if __name__ == "__main__":

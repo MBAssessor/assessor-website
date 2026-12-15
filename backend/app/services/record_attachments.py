@@ -15,12 +15,18 @@ from uuid import uuid4
 from fastapi import HTTPException
 from sqlalchemy import text
 
+from app.core.client_resource_access import can_access_client
+
 
 MAX_ATTACHMENTS = 9
 MAX_BYTES = 3_000_000
 ALLOWED_TYPES = {'.pdf': 'application/pdf', '.bmp': 'image/bmp', '.gif': 'image/gif',
                  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}
 STORAGE_PREFIX = 'uploads/record-attachments'
+TENANT_ATTACHMENT_EXISTS = '''EXISTS (
+    SELECT 1 FROM records r JOIN documents d ON d.id=:did
+    WHERE r.id=:rid AND r.client_id=:cid AND d.client_id=:cid
+)'''
 
 
 def _now():
@@ -37,11 +43,17 @@ def attachment_scope(db, user, record_id, *, mutate=False):
         raise HTTPException(403, 'Neturite teisės peržiūrėti deklaracijos failų.')
     if mutate and role not in {'admin', 'manager'}:
         raise HTTPException(403, 'Failus tvarko deklaracijos darbuotojas.')
-    suffix = ' FOR UPDATE' if mutate and _postgres(db) else ''
-    record = db.execute(text('SELECT id,client_id,record_type,status,is_archived,mrn FROM records WHERE id=:rid' + suffix),
+    record_sql = 'SELECT id,client_id,record_type,status,is_archived,mrn FROM records WHERE id=:rid'
+    record = db.execute(text(record_sql),
                         {'rid': record_id}).mappings().first()
-    if not record or (role == 'client' and record['client_id'] != getattr(user, 'client_id', None)):
+    if not record or not can_access_client(user, record['client_id'], db=db):
         raise HTTPException(404, 'Deklaracija nerasta.')
+    suffix = ' FOR UPDATE' if mutate and _postgres(db) else ''
+    if suffix:
+        record = db.execute(text(record_sql + ' AND client_id=:cid' + suffix),
+                            {'rid': record_id, 'cid': record['client_id']}).mappings().first()
+        if not record:
+            raise HTTPException(404, 'Deklaracija nerasta.')
     if record['record_type'] != 'EX':
         raise HTTPException(422, 'Šis failų langas skirtas EX deklaracijai.')
     # Validation changes dataset.status independently of records. Lock both rows
@@ -60,7 +72,10 @@ def attachment_scope(db, user, record_id, *, mutate=False):
         raise HTTPException(409, 'Galima keisti tik aktyvaus EX juodraščio failus; deklaracija turi būti išsaugota be MRN.')
     if mutate and not _postgres(db):
         # SQLite has no row lock. Acquire its write lock before checking the limit.
-        db.execute(text('UPDATE records SET id=id WHERE id=:rid'), {'rid': record_id})
+        result = db.execute(text('UPDATE records SET id=id WHERE id=:rid AND client_id=:cid'),
+                            {'rid': record_id, 'cid': record['client_id']})
+        if result.rowcount != 1:
+            raise HTTPException(404, 'Deklaracija nerasta.')
     return dict(record), can_edit
 
 
@@ -192,11 +207,17 @@ async def upload_attachment(db, user, record_id, upload, root, *, document_type_
             {'cid': record['client_id'], 'name': name, 'mime': ALLOWED_TYPES[ext], 'size': total,
              'sha': digest.hexdigest(), 'key': key, 'uid': user.id, 'now': now})
         did = result.scalar_one() if returning else db.execute(text('SELECT last_insert_rowid()')).scalar_one()
-        db.execute(text('''INSERT INTO record_file_attachments(record_id,document_id,document_type_code,description,is_detached,version,created_by_user_id,updated_by_user_id,created_at,updated_at)
-            VALUES(:rid,:did,:code,:description,false,1,:uid,:uid,:now,:now)'''),
-            {'rid': record_id, 'did': did, 'code': code, 'description': description, 'uid': user.id, 'now': now})
-        db.execute(text("INSERT INTO record_documents(record_id,document_id,link_type,linked_at) VALUES(:rid,:did,'ex-form-attachment',:now)"),
-                   {'rid': record_id, 'did': did, 'now': now})
+        params = {'rid': record_id, 'did': did, 'cid': record['client_id'], 'code': code,
+                  'description': description, 'uid': user.id, 'now': now}
+        result = db.execute(text(f'''INSERT INTO record_file_attachments(record_id,document_id,document_type_code,description,is_detached,version,created_by_user_id,updated_by_user_id,created_at,updated_at)
+            SELECT :rid,:did,:code,:description,false,1,:uid,:uid,:now,:now
+            WHERE {TENANT_ATTACHMENT_EXISTS}'''), params)
+        if result.rowcount != 1:
+            raise HTTPException(404, 'Deklaracija nerasta.')
+        result = db.execute(text(f'''INSERT INTO record_documents(record_id,document_id,link_type,linked_at)
+            SELECT :rid,:did,'ex-form-attachment',:now WHERE {TENANT_ATTACHMENT_EXISTS}'''), params)
+        if result.rowcount != 1:
+            raise HTTPException(404, 'Deklaracija nerasta.')
         _finish(db, audit, 'record.attachment_uploaded', record, did, {'size_bytes': total, 'sha256': digest.hexdigest()})
     except BaseException:
         db.rollback()
@@ -212,9 +233,13 @@ def update_attachment(db, user, record_id, document_id, *, version, document_typ
     if row['is_detached']:
         raise HTTPException(409, 'Pirmiausia atkurkite atsietą failą.')
     code, description = metadata_values(document_type_code, description)
-    db.execute(text('''UPDATE record_file_attachments SET document_type_code=:code,description=:description,
-        version=version+1,updated_at=:now,updated_by_user_id=:uid WHERE record_id=:rid AND document_id=:did'''),
-        {'code': code, 'description': description, 'now': _now(), 'uid': user.id, 'rid': record_id, 'did': document_id})
+    result = db.execute(text(f'''UPDATE record_file_attachments SET document_type_code=:code,description=:description,
+        version=version+1,updated_at=:now,updated_by_user_id=:uid
+        WHERE record_id=:rid AND document_id=:did AND {TENANT_ATTACHMENT_EXISTS}'''),
+        {'code': code, 'description': description, 'now': _now(), 'uid': user.id,
+         'rid': record_id, 'did': document_id, 'cid': record['client_id']})
+    if result.rowcount != 1:
+        raise HTTPException(404, 'Failas nerastas.')
     _finish(db, audit, 'record.attachment_metadata_changed', record, document_id,
             {'before': {'document_type_code': row['document_type_code'], 'description': row['description']},
              'after': {'document_type_code': code, 'description': description}})
@@ -227,18 +252,25 @@ def detach_attachment(db, user, record_id, document_id, *, version, restore=Fals
     _check_version(row, version)
     if bool(row['is_detached']) == (not restore):
         return next(r for r in _rows(db, record) if r['document_id'] == document_id)
+    params = {'rid': record_id, 'did': document_id, 'cid': record['client_id'], 'now': _now(),
+              'uid': user.id, 'detached': not restore}
     if restore:
         _check_capacity(db, record)
-        db.execute(text("INSERT INTO record_documents(record_id,document_id,link_type,linked_at) VALUES(:rid,:did,'ex-form-attachment',:now) ON CONFLICT(record_id,document_id) DO UPDATE SET link_type='ex-form-attachment',linked_at=excluded.linked_at"),
-                   {'rid': record_id, 'did': document_id, 'now': _now()})
+        result = db.execute(text(f'''INSERT INTO record_documents(record_id,document_id,link_type,linked_at)
+            SELECT :rid,:did,'ex-form-attachment',:now WHERE {TENANT_ATTACHMENT_EXISTS}
+            ON CONFLICT(record_id,document_id) DO UPDATE SET link_type='ex-form-attachment',linked_at=excluded.linked_at'''), params)
+        if result.rowcount != 1:
+            raise HTTPException(404, 'Failas nerastas.')
     else:
         # The metadata row establishes this module's ownership. Remove even a
         # stale generic link for this same record/document, preserving the file.
-        db.execute(text("DELETE FROM record_documents WHERE record_id=:rid AND document_id=:did"),
-                   {'rid': record_id, 'did': document_id})
-    db.execute(text('''UPDATE record_file_attachments SET is_detached=:detached,version=version+1,
-        updated_at=:now,updated_by_user_id=:uid WHERE record_id=:rid AND document_id=:did'''),
-        {'detached': not restore, 'now': _now(), 'uid': user.id, 'rid': record_id, 'did': document_id})
+        db.execute(text(f'''DELETE FROM record_documents WHERE record_id=:rid AND document_id=:did
+            AND {TENANT_ATTACHMENT_EXISTS}'''), params)
+    result = db.execute(text(f'''UPDATE record_file_attachments SET is_detached=:detached,version=version+1,
+        updated_at=:now,updated_by_user_id=:uid
+        WHERE record_id=:rid AND document_id=:did AND {TENANT_ATTACHMENT_EXISTS}'''), params)
+    if result.rowcount != 1:
+        raise HTTPException(404, 'Failas nerastas.')
     _finish(db, audit, 'record.attachment_restored' if restore else 'record.attachment_detached', record, document_id)
     return next(r for r in _rows(db, record) if r['document_id'] == document_id)
 

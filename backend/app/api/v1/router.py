@@ -23,7 +23,6 @@ from app.api.v1.endpoints import (
     admin_imap_poller,
     admin_imap_mailboxes,
     ops,
-    validation_reports,
     submissions,
     submissions_admin,
     imdas_admin,
@@ -47,7 +46,6 @@ api_router.include_router(order_document_coverages.router, tags=["order_document
 api_router.include_router(order_drafts.router, tags=["order_drafts"])
 api_router.include_router(order_drafts.draft_documents_router, tags=["draft_documents"])
 api_router.include_router(ai_assist.router, tags=["ai_assist"])
-api_router.include_router(validation_reports.router)
 api_router.include_router(submissions.router, tags=["submissions"])
 api_router.include_router(submissions_admin.router, tags=["submissions_admin"])
 api_router.include_router(imdas_admin.router, tags=["imdas_admin"])

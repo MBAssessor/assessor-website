@@ -8,6 +8,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.client_resource_access import can_access_client
 from app.core.deps import get_db, require_roles
 from app.domain.submissions.lifecycle import decide_export_bundle, decide_generate_xml
 from app.domain.submissions.providers.registry import get_provider
@@ -23,11 +24,27 @@ from app.services.submission_providers import ProviderError
 router = APIRouter()
 
 
-def _ensure_order(db: Session, order_id: int) -> Order:
+def _ensure_order(db: Session, order_id: int, current_user: User) -> Order:
     order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
+    if not order or not can_access_client(current_user, order.client_id, staff_only=True, db=db):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
     return order
+
+
+def _get_submission_or_404(db: Session, provider, submission_id: int, current_user: User):
+    submission = provider.get_submission(submission_id)
+    if not submission:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Submission not found")
+    try:
+        _ensure_order(db, submission.order_id, current_user)
+    except HTTPException as exc:
+        if exc.status_code == status.HTTP_404_NOT_FOUND:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Submission not found",
+            ) from exc
+        raise
+    return submission
 
 
 def _default_drop_path() -> str:
@@ -120,7 +137,7 @@ def create_submission_endpoint(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> SubmissionOut:
-    _ensure_order(db, order_id)
+    _ensure_order(db, order_id, current_user)
     provider = get_provider("file")
 
     provider_name = (payload.provider or "file").strip() or "file"
@@ -185,7 +202,7 @@ def list_order_submissions(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> list[SubmissionSummaryOut]:
-    _ensure_order(db, order_id)
+    _ensure_order(db, order_id, current_user)
     provider = get_provider("file")
     submissions = provider.list_submissions(order_id)
 
@@ -209,9 +226,7 @@ def get_submission_detail(
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> SubmissionOut:
     provider = get_provider("file")
-    submission = provider.get_submission(submission_id)
-    if not submission:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Submission not found")
+    submission = _get_submission_or_404(db, provider, submission_id, current_user)
 
     log_event(
         db=db,
@@ -233,9 +248,7 @@ def generate_submission_xml(
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> SubmissionOut:
     provider = get_provider("file")
-    submission = provider.get_submission(submission_id)
-    if not submission:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Submission not found")
+    submission = _get_submission_or_404(db, provider, submission_id, current_user)
     from app.services.exporter_gate import reject_unbound_export
     reject_unbound_export()
 
@@ -305,9 +318,7 @@ def export_submission_bundle(
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> SubmissionOut:
     provider = get_provider("file")
-    submission = provider.get_submission(submission_id)
-    if not submission:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Submission not found")
+    submission = _get_submission_or_404(db, provider, submission_id, current_user)
     from app.services.exporter_gate import reject_unbound_export
     reject_unbound_export()
 
@@ -378,9 +389,7 @@ def download_submission_artifact(
     current_user: User = Depends(require_roles("admin", "manager")),
 ):
     provider = get_provider("file")
-    submission = provider.get_submission(submission_id)
-    if not submission:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Submission not found")
+    submission = _get_submission_or_404(db, provider, submission_id, current_user)
 
     if artifact not in submission.artifacts:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Artifact not found")
@@ -420,9 +429,7 @@ def download_submission_bundle_zip(
     current_user: User = Depends(require_roles("admin", "manager")),
 ):
     provider = get_provider("file")
-    submission = provider.get_submission(submission_id)
-    if not submission:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Submission not found")
+    submission = _get_submission_or_404(db, provider, submission_id, current_user)
 
     try:
         buf, filename = provider.get_bundle_zip_stream(submission_id)

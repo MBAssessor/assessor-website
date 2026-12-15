@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import APIRouter, Depends
+from fastapi.responses import JSONResponse
 from sqlalchemy import text, select
 from sqlalchemy.orm import Session
 
@@ -17,6 +18,16 @@ from app.services.ops_runtime import get_workers_heartbeat
 from app.services.audit import build_audit_hash_v2
 
 router = APIRouter()
+
+
+def public_readiness():
+    from app.db.session import SessionLocal
+
+    with SessionLocal() as db:
+        ok, _ = run_readiness_checks(db)
+    if ok:
+        return {"status": "ready"}
+    return JSONResponse(status_code=503, content={"status": "not_ready"})
 
 
 @router.get("/ops/version")

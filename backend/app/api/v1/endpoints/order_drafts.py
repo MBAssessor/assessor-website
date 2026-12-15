@@ -1,6 +1,11 @@
-from app.core.client_resource_access import validated_draft_document_job
 from app.core.global_mb_policy import is_designated_global_mb_admin
-from app.core.client_resource_access import can_access_client, require_draft_resource, ResourceOwnershipError
+from app.core.client_resource_access import (
+    ResourceOwnershipError,
+    can_access_client,
+    require_draft_resource,
+    require_inbound_resource,
+    validated_draft_document_job,
+)
 from app.domain.preparation.contracts import GoodsProjectionIn, GoodsProjectionRefreshIn, DraftReviewIn, Ie515PreviewIn, ReferenceProposalIn, ReferenceApplyIn, BusinessAssessmentIn, FormReviewCompletionIn
 from app.domain.preparation.contracts import ManualClarificationAnswerIn
 from app.domain.preparation.final_authority import AuthorityChangeIn, FinalApprovalRequestIn
@@ -57,7 +62,9 @@ from app.domain.drafts.storage import (
     DraftUnsupportedFileType,
     DraftUploadTooLarge,
 )
+from app.models.client import Client
 from app.models.draft_document import DraftDocument
+from app.models.inbound_message import InboundMessage
 from app.models.order_draft import OrderDraft
 from app.models.user import User
 from app.services.audit import log_event
@@ -179,6 +186,27 @@ class DraftDeclarationAttachmentsBuildOut(BaseModel):
     state: str
 
 
+def _require_owned_draft(
+    db: Session,
+    draft_id: int,
+    current_user: User,
+    *,
+    not_found_detail: str,
+    lock: bool = False,
+) -> tuple[OrderDraft, int]:
+    query = select(OrderDraft).where(OrderDraft.id == draft_id)
+    if lock:
+        query = query.with_for_update()
+    draft = db.scalar(query)
+    if draft is None:
+        raise HTTPException(status_code=404, detail=not_found_detail)
+    try:
+        client_id = require_draft_resource(db, draft, current_user)
+    except ResourceOwnershipError as exc:
+        raise HTTPException(status_code=404, detail=not_found_detail) from exc
+    return draft, client_id
+
+
 def _to_document_out(row: DraftDocument) -> DraftDocumentOut:
     return DraftDocumentOut(
         id=row.id,
@@ -282,17 +310,23 @@ def admin_create_empty_order_draft(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> CreateDraftOut:
+    if db.get(Client, payload.client_id) is None:
+        raise HTTPException(status_code=422, detail=f"client_not_found:{payload.client_id}")
+    if not can_access_client(current_user, payload.client_id, staff_only=True, db=db):
+        raise HTTPException(status_code=404, detail=f"client_not_found:{payload.client_id}")
     try:
         draft_id = create_empty_draft(client_id=payload.client_id, actor_user_id=current_user.id)
     except DraftPreconditionError as exc:
         detail = str(exc)
+        if detail == "client_resource_access_denied":
+            raise HTTPException(status_code=404, detail=f"client_not_found:{payload.client_id}") from exc
         if detail.startswith("client_not_found:"):
             raise HTTPException(status_code=422, detail=detail) from exc
         raise HTTPException(status_code=422, detail=detail) from exc
     log_event(
         db=db,
         event_type="admin.order_draft.create",
-        client_id=current_user.client_id,
+        client_id=payload.client_id,
         user_id=current_user.id,
         request=request,
         meta_dict={"draft_id": draft_id, "client_id": payload.client_id, "source": "upload"},
@@ -308,13 +342,30 @@ def admin_create_order_draft_from_inbound(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> OrderDraftOut:
+    inbound = db.get(InboundMessage, inbound_message_id)
     try:
-        created = create_draft_from_inbound(inbound_message_id, force_recreate=payload.force_recreate)
+        authorized_client_id = require_inbound_resource(db, inbound, current_user)
+    except ResourceOwnershipError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail=f"inbound_message_not_found:{inbound_message_id}",
+        ) from exc
+    try:
+        created = create_draft_from_inbound(
+            inbound_message_id,
+            force_recreate=payload.force_recreate,
+            actor_user_id=current_user.id,
+            authorized_client_id=authorized_client_id,
+        )
     except DraftAlreadyExistsError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except DraftPreconditionError as exc:
         detail = str(exc)
-        if detail.startswith("inbound_message_not_found:"):
+        if detail.startswith("inbound_message_not_found:") or detail in {
+            "client_resource_access_denied",
+            "inbound_resource_access_denied",
+            "inbound_draft_owner_mismatch",
+        }:
             raise HTTPException(status_code=404, detail=detail) from exc
         raise HTTPException(status_code=422, detail=detail) from exc
 
@@ -327,7 +378,7 @@ def admin_create_order_draft_from_inbound(
     log_event(
         db=db,
         event_type="admin.order_draft.create_from_inbound",
-        client_id=current_user.client_id,
+        client_id=authorized_client_id,
         user_id=current_user.id,
         request=request,
         meta_dict={"draft_id": out.id, "inbound_message_id": inbound_message_id, "force_recreate": payload.force_recreate},
@@ -346,6 +397,13 @@ async def admin_upload_order_draft_files(
     if not files:
         raise HTTPException(status_code=422, detail="files_required")
 
+    _, authorized_client_id = _require_owned_draft(
+        db,
+        draft_id,
+        current_user,
+        not_found_detail=f"draft_not_found:{draft_id}",
+    )
+
     uploaded: list[DraftUploadItemOut] = []
     for file in files:
         try:
@@ -353,6 +411,7 @@ async def admin_upload_order_draft_files(
                 draft_id=draft_id,
                 upload_file=file,
                 actor_user_id=current_user.id,
+                authorized_client_id=authorized_client_id,
             )
         except DraftUploadTooLarge as exc:
             raise HTTPException(status_code=413, detail="file_too_large") from exc
@@ -368,7 +427,7 @@ async def admin_upload_order_draft_files(
             raise HTTPException(status_code=409, detail=str(exc)) from exc
         except DraftPreconditionError as exc:
             detail = str(exc)
-            if detail.startswith("draft_not_found:"):
+            if detail.startswith("draft_not_found:") or detail == "draft_resource_access_denied":
                 raise HTTPException(status_code=404, detail=detail) from exc
             raise HTTPException(status_code=422, detail=detail) from exc
 
@@ -384,7 +443,7 @@ async def admin_upload_order_draft_files(
     log_event(
         db=db,
         event_type="admin.order_draft.upload",
-        client_id=current_user.client_id,
+        client_id=authorized_client_id,
         user_id=current_user.id,
         request=request,
         meta_dict={"draft_id": draft_id, "count": len(uploaded)},
@@ -399,23 +458,30 @@ def admin_reprocess_order_draft(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> DraftReprocessOut:
+    _, authorized_client_id = _require_owned_draft(
+        db,
+        draft_id,
+        current_user,
+        not_found_detail=f"draft_not_found:{draft_id}",
+    )
     try:
         result = reprocess_draft(
             draft_id=draft_id,
             actor_user_id=current_user.id,
+            authorized_client_id=authorized_client_id,
         )
     except DraftConflictError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except DraftPreconditionError as exc:
         detail = str(exc)
-        if detail.startswith("draft_not_found:"):
+        if detail.startswith("draft_not_found:") or detail == "draft_resource_access_denied":
             raise HTTPException(status_code=404, detail=detail) from exc
         raise HTTPException(status_code=422, detail=detail) from exc
 
     log_event(
         db=db,
         event_type="admin.order_draft.reprocess",
-        client_id=current_user.client_id,
+        client_id=authorized_client_id,
         user_id=current_user.id,
         request=request,
         meta_dict={"draft_id": result.get("draft_id"), "reprocessed": result.get("reprocessed")},
@@ -433,23 +499,30 @@ def admin_build_order_draft_summary(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> DraftSummaryOut:
+    _, authorized_client_id = _require_owned_draft(
+        db,
+        draft_id,
+        current_user,
+        not_found_detail=f"draft_not_found:{draft_id}",
+    )
     try:
         summary = build_draft_summary(
             draft_id=draft_id,
             actor_user_id=current_user.id,
+            authorized_client_id=authorized_client_id,
         )
     except DraftConflictError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except DraftPreconditionError as exc:
         detail = str(exc)
-        if detail.startswith("draft_not_found:"):
+        if detail.startswith("draft_not_found:") or detail == "draft_resource_access_denied":
             raise HTTPException(status_code=404, detail=detail) from exc
         raise HTTPException(status_code=422, detail=detail) from exc
 
     log_event(
         db=db,
         event_type="admin.order_draft.build_summary",
-        client_id=current_user.client_id,
+        client_id=authorized_client_id,
         user_id=current_user.id,
         request=request,
         meta_dict={"draft_id": draft_id},
@@ -990,9 +1063,13 @@ def admin_reject_order_draft(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> OrderDraftOut:
-    draft = db.query(OrderDraft).filter(OrderDraft.id == draft_id).first()
-    if draft is None:
-        raise HTTPException(status_code=404, detail="Draft not found")
+    draft, authorized_client_id = _require_owned_draft(
+        db,
+        draft_id,
+        current_user,
+        not_found_detail="Draft not found",
+        lock=True,
+    )
     from app.domain.drafts.working_sources import relation as working_relation
     if working_relation(db, draft.id) is not None:
         raise HTTPException(409, "working_version_originals_are_references")
@@ -1010,7 +1087,7 @@ def admin_reject_order_draft(
     log_event(
         db=db,
         event_type="draft_rejected",
-        client_id=current_user.client_id,
+        client_id=authorized_client_id,
         user_id=current_user.id,
         request=request,
         meta_dict={"draft_id": draft.id, "inbound_message_id": draft.inbound_message_id, "reason": payload.reason.strip()},
@@ -1089,23 +1166,30 @@ def admin_reprocess_draft_document(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> DraftDocumentReprocessOut:
+    doc = db.get(DraftDocument, draft_document_id)
+    draft = db.get(OrderDraft, doc.draft_id) if doc is not None else None
+    try:
+        authorized_client_id = require_draft_resource(db, draft, current_user, [doc] if doc else [])
+    except ResourceOwnershipError as exc:
+        raise HTTPException(status_code=404, detail=f"draft_document_not_found:{draft_document_id}") from exc
     try:
         result = reprocess_draft_document(
             draft_document_id=draft_document_id,
             actor_user_id=current_user.id,
+            authorized_client_id=authorized_client_id,
         )
     except DraftConflictError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except DraftPreconditionError as exc:
         detail = str(exc)
-        if detail.startswith("draft_document_not_found:"):
+        if detail.startswith("draft_document_not_found:") or detail == "draft_resource_access_denied":
             raise HTTPException(status_code=404, detail=detail) from exc
         raise HTTPException(status_code=422, detail=detail) from exc
 
     log_event(
         db=db,
         event_type="admin.draft_document.reprocess",
-        client_id=current_user.client_id,
+        client_id=authorized_client_id,
         user_id=current_user.id,
         request=request,
         meta_dict={

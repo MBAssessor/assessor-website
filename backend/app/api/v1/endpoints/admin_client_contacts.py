@@ -2,8 +2,9 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.client_resource_access import can_access_client
 from app.core.deps import get_db, require_roles
-from app.models.client import Client
+from app.core.global_mb_policy import is_designated_global_mb_admin
 from app.models.client_contact import ClientContact
 from app.models.user import User
 from app.schemas.client_contact import ClientContactCreate, ClientContactOut, ClientContactPatch
@@ -19,9 +20,16 @@ def admin_list_client_contacts(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> list[ClientContactOut]:
+    if not can_access_client(current_user, current_user.client_id, staff_only=True, db=db):
+        raise HTTPException(status_code=403, detail="Forbidden")
+
     stmt = select(ClientContact)
     if client_id is not None:
+        if not can_access_client(current_user, client_id, staff_only=True, db=db):
+            raise HTTPException(status_code=404, detail="Client not found")
         stmt = stmt.where(ClientContact.client_id == client_id)
+    elif not is_designated_global_mb_admin(current_user):
+        stmt = stmt.where(ClientContact.client_id == current_user.client_id)
 
     rows = db.execute(stmt.order_by(ClientContact.id.asc())).scalars().all()
 
@@ -44,9 +52,7 @@ def admin_create_client_contact(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> ClientContactOut:
-    # ensure client exists
-    c = db.execute(select(Client).where(Client.id == payload.client_id)).scalar_one_or_none()
-    if not c:
+    if not can_access_client(current_user, payload.client_id, staff_only=True, db=db):
         raise HTTPException(status_code=404, detail="Client not found")
 
     full_name = payload.full_name.strip()
@@ -91,8 +97,11 @@ def admin_patch_client_contact(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> ClientContactOut:
-    row = db.execute(select(ClientContact).where(ClientContact.id == contact_id)).scalar_one_or_none()
-    if not row:
+    stmt = select(ClientContact).where(ClientContact.id == contact_id)
+    if not is_designated_global_mb_admin(current_user):
+        stmt = stmt.where(ClientContact.client_id == current_user.client_id)
+    row = db.execute(stmt).scalar_one_or_none()
+    if not row or not can_access_client(current_user, row.client_id, staff_only=True, db=db):
         raise HTTPException(status_code=404, detail="Client contact not found")
 
     if payload.full_name is not None:

@@ -43,6 +43,7 @@ class _User:
     id: int
     client_id: int
     role: _Role
+    is_active: bool = True
 
 
 def _request(path: str = "/api/records/1/dataset") -> Request:
@@ -83,8 +84,12 @@ def _dataset(record_type: str = "EX", commodity_code: str = "123456") -> dict:
 class TestRecordDatasetApi(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        from app.models.client import Client
+
         cls.engine = create_engine("sqlite+pysqlite:///:memory:", future=True)
+        Client.__table__.create(cls.engine)
         with cls.engine.begin() as conn:
+            conn.execute(text("INSERT INTO clients (id, name) VALUES (1, 'Test client 1'), (2, 'Test client 2')"))
             conn.execute(
                 text(
                     """
@@ -504,7 +509,7 @@ class TestRecordDatasetApi(unittest.TestCase):
                 db=db,
                 current_user=_User(id=99, client_id=1, role=_Role("admin")),
             )
-            self.assertGreaterEqual(len(admin_rows), 2)
+            self.assertEqual([row.client_id for row in admin_rows], [1])
 
     def test_list_history_returns_versions(self) -> None:
         with self.SessionLocal() as db:

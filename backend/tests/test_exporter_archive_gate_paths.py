@@ -35,7 +35,9 @@ class LegacyExportGatePaths(unittest.TestCase):
     def setUp(self):
         self.db = MagicMock()
         self.db.execute.return_value.scalar_one_or_none.return_value = SimpleNamespace(id=1, client_id=1)
-        self.user = SimpleNamespace(id=1, client_id=1)
+        self.user = SimpleNamespace(id=1, client_id=1, is_active=True, role=SimpleNamespace(name='manager'))
+        self.order = SimpleNamespace(id=1, client_id=1)
+        self.declaration = SimpleNamespace(id=1, order_id=1, client_id=1)
         self.request = SimpleNamespace()
 
     def test_known_export_xml_cannot_hide_behind_nonexport_record_label(self):
@@ -53,12 +55,12 @@ class LegacyExportGatePaths(unittest.TestCase):
 
     def test_legacy_order_xml_create_rebuild_submit_upload_stop_before_effects(self):
         calls = [
-            lambda: orders.build_admin_order_declaration_xml_preview(1, self.request, self.db, self.user),
-            lambda: orders.create_admin_order_declaration(1, SimpleNamespace(message_type='IE513'), self.request, self.db, self.user),
-            lambda: orders.rebuild_admin_declaration_revision(1, self.request, None, self.db, self.user),
-            lambda: orders.submit_admin_declaration(1, self.request, self.db, self.user),
-            lambda: orders.generate_declaration_xml(1, self.request, self.db, self.user),
-            lambda: before_first_await(orders.avilda_upload_declaration_xml(1, self.request, None, self.db, self.user)),
+            lambda: orders.build_admin_order_declaration_xml_preview(1, self.request, self.db, self.user, self.order),
+            lambda: orders.create_admin_order_declaration(1, SimpleNamespace(message_type='IE513'), self.request, self.db, self.user, self.order),
+            lambda: orders.rebuild_admin_declaration_revision(1, self.request, None, self.db, self.user, self.declaration),
+            lambda: orders.submit_admin_declaration(1, self.request, self.db, self.user, self.declaration),
+            lambda: orders.generate_declaration_xml(1, self.request, self.db, self.user, self.order),
+            lambda: before_first_await(orders.avilda_upload_declaration_xml(1, self.request, None, self.db, self.user, self.order)),
         ]
         with patch.object(orders, 'load_declaration') as load, patch.object(orders, 'get_provider') as provider, \
                 patch.object(orders, 'build_declaration_xml_preview') as build, \

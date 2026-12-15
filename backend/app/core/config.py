@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Always load .env from backend/.env (independent of working directory)
@@ -99,6 +100,9 @@ class Settings(BaseSettings):
     RATE_LIMIT_DOWNLOAD_WINDOW_SECONDS: int = 300
     LOGIN_BRUTE_FORCE_LIMIT: int = 5
     LOGIN_BRUTE_FORCE_WINDOW_SECONDS: int = 600
+    # Environment overrides may lower these limits, but cannot weaken the hard ceilings.
+    REQUEST_BODY_MAX_BYTES: int = Field(default=32 * 1024 * 1024, gt=0, le=32 * 1024 * 1024)
+    LOGIN_REQUEST_BODY_MAX_BYTES: int = Field(default=8 * 1024, gt=0, le=8 * 1024)
 
     # Runtime storage
     IMAP_STORAGE_DIR: str = str(_REPO_ROOT / ".runtime" / "storage")

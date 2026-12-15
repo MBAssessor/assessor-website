@@ -191,7 +191,12 @@ def ingest_message(db,service,msg,raw,parts,provider_id):
         draft=_verify_draft(db,inbound,attachments,required=False)
         if draft is None:
             from app.domain.drafts.service import _create_draft_from_inbound
-            _create_draft_from_inbound(db,inbound_message_id=inbound.id,force_recreate=False)
+            _create_draft_from_inbound(
+                db,
+                inbound_message_id=inbound.id,
+                force_recreate=False,
+                authorized_client_id=inbound.client_id,
+            )
         _verify_draft(db,inbound,attachments,required=True)
     else:
         for job in jobs:job.work_status="BLOCKED";job.error_code="source_client_unassigned"

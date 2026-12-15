@@ -8,8 +8,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response,
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.core.client_resource_access import can_access_client
 from app.core.config import settings
 from app.core.deps import get_current_user, get_db
+from app.core.global_mb_policy import is_designated_global_mb_admin
 from app.core.security import hash_token
 from app.models.user import User
 from app.schemas.agent import (
@@ -165,9 +167,7 @@ def _ensure_device_scope_or_404(db: Session, *, device_id: int, current_user: Us
         ),
         {"device_id": int(device_id)},
     ).mappings().first()
-    if not row:
-        raise HTTPException(status_code=404, detail="agent_device_not_found")
-    if _is_client(current_user) and int(row["client_id"]) != int(current_user.client_id):
+    if not row or not can_access_client(current_user, row["client_id"], db=db):
         raise HTTPException(status_code=404, detail="agent_device_not_found")
     return dict(row)
 
@@ -327,12 +327,13 @@ def claim_next_agent_job(
                 claimed_by_device_id = :device_id,
                 claimed_at = :claimed_at,
                 updated_at = :updated_at
-            WHERE id = :job_id AND status = 'queued'
+            WHERE id = :job_id AND client_id = :client_id AND status = 'queued'
             RETURNING id, record_id, submission_id, dataset_id, client_id, status, payload_json, payload_hash, created_at, updated_at
             """
         ),
         {
             "job_id": int(job["id"]),
+            "client_id": int(device["client_id"]),
             "device_id": int(device["id"]),
             "claimed_at": now,
             "updated_at": now,
@@ -380,9 +381,7 @@ def submit_agent_job_result(
         ),
         {"job_id": int(job_id)},
     ).mappings().first()
-    if not job:
-        raise HTTPException(status_code=404, detail="agent_job_not_found")
-    if _is_client(current_user) and int(job["client_id"]) != int(current_user.client_id):
+    if not job or not can_access_client(current_user, job["client_id"], db=db):
         raise HTTPException(status_code=404, detail="agent_job_not_found")
 
     current_status = str(job["status"])
@@ -413,7 +412,7 @@ def submit_agent_job_result(
                 result_summary_json = :result_summary_json,
                 completed_at = :completed_at,
                 updated_at = :updated_at
-            WHERE id = :job_id
+            WHERE id = :job_id AND client_id = :client_id
             RETURNING id, status, error_class, completed_at
             """
         ),
@@ -424,6 +423,7 @@ def submit_agent_job_result(
             "completed_at": now,
             "updated_at": now,
             "job_id": int(job_id),
+            "client_id": int(job["client_id"]),
         },
     ).mappings().first()
     db.commit()
@@ -456,12 +456,15 @@ def list_agent_devices(
     _require_agent_access(current_user)
     params: dict[str, object] = {}
     where: list[str] = []
-    if _is_client(current_user):
+    if client_id is None and not is_designated_global_mb_admin(current_user):
+        client_id = current_user.client_id
+        if client_id is None:
+            return []
+    if client_id is not None:
+        if not can_access_client(current_user, client_id, db=db):
+            return []
         where.append("client_id = :client_id")
-        params["client_id"] = int(current_user.client_id)
-    elif client_id is not None:
-        where.append("client_id = :client_id")
-        params["client_id"] = int(client_id)
+        params["client_id"] = client_id
 
     sql = """
         SELECT id, user_id, client_id, device_name, is_active, last_seen_at, created_at

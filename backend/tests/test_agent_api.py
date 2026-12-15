@@ -34,6 +34,7 @@ class _User:
     id: int
     client_id: int
     role: _Role
+    is_active: bool = True
 
 
 def _request(path: str, method: str = "POST") -> Request:
@@ -51,8 +52,12 @@ def _request(path: str, method: str = "POST") -> Request:
 class TestAgentApi(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        from app.models.client import Client
+
         cls.engine = create_engine("sqlite+pysqlite:///:memory:", future=True)
+        Client.__table__.create(cls.engine)
         with cls.engine.begin() as conn:
+            conn.execute(text("INSERT INTO clients (id, name) VALUES (1, 'Test client')"))
             conn.execute(
                 text(
                     """
@@ -210,7 +215,7 @@ class TestAgentApi(unittest.TestCase):
                 text(
                     """
                     INSERT INTO records (id, client_id, record_type, status, created_at, updated_at)
-                    VALUES (1, 1, 'EX', 'draft', :now, :now)
+                    VALUES (1, 1, 'IM', 'draft', :now, :now)
                     """
                 ),
                 {"now": now},

@@ -8,10 +8,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import inspect, text
 
-from .api.v1.endpoints.ops import run_readiness_checks
+from .api.v1.endpoints.ops import public_readiness
 from .api.v1.router import api_router
 from .core.config import settings
 from .core.logging import clear_request_context, set_request_context, setup_logging
+from .core.request_body_limit import RequestBodyLimitMiddleware
 from .core.security_hardening import hit_rate_limit
 from .db.session import Base, engine
 from .db.startup_bootstrap import bootstrap_development_schema, require_preparation_review_only
@@ -38,6 +39,13 @@ def _cors_origins() -> list[str]:
     return []
 
 
+app.add_middleware(
+    RequestBodyLimitMiddleware,
+    max_bytes=settings.REQUEST_BODY_MAX_BYTES,
+    route_limits={
+        ("POST", "/api/auth/login"): settings.LOGIN_REQUEST_BODY_MAX_BYTES,
+    },
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_cors_origins(),
@@ -238,11 +246,4 @@ def health():
 
 @app.get("/api/readiness")
 def readiness():
-    from .db.session import SessionLocal
-
-    with SessionLocal() as db:
-        ok, details = run_readiness_checks(db)
-    payload = {"status": "ready" if ok else "not_ready", "checks": details}
-    if ok:
-        return payload
-    return JSONResponse(status_code=503, content=payload)
+    return public_readiness()

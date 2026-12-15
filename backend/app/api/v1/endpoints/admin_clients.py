@@ -1,4 +1,5 @@
-from app.core.client_resource_access import can_administer_client_accounts
+from app.core.client_resource_access import can_access_client, can_administer_client_accounts
+from app.core.global_mb_policy import is_designated_global_mb_admin
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
@@ -21,7 +22,13 @@ def admin_list_clients(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> list[ClientOut]:
-    rows = db.execute(select(Client).order_by(Client.id.asc())).scalars().all()
+    if not can_access_client(current_user, current_user.client_id, staff_only=True, db=db):
+        raise HTTPException(status_code=403, detail="Forbidden")
+
+    stmt = select(Client)
+    if not is_designated_global_mb_admin(current_user):
+        stmt = stmt.where(Client.id == current_user.client_id)
+    rows = db.execute(stmt.order_by(Client.id.asc())).scalars().all()
 
     log_event(
         db=db,
@@ -42,6 +49,10 @@ def admin_create_client(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> ClientOut:
+    if (not can_access_client(current_user, current_user.client_id, staff_only=True, db=db)
+            or not is_designated_global_mb_admin(current_user)):
+        raise HTTPException(status_code=403, detail="Forbidden")
+
     c = Client(
         name=payload.name.strip(),
         company_code=payload.company_code,
@@ -82,8 +93,11 @@ def admin_update_client(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> ClientOut:
-    c = db.execute(select(Client).where(Client.id == client_id)).scalar_one_or_none()
-    if not c:
+    stmt = select(Client).where(Client.id == client_id)
+    if not is_designated_global_mb_admin(current_user):
+        stmt = stmt.where(Client.id == current_user.client_id)
+    c = db.execute(stmt).scalar_one_or_none()
+    if not c or not can_access_client(current_user, c.id, staff_only=True, db=db):
         raise HTTPException(status_code=404, detail="Client not found")
 
     # patch fields if provided

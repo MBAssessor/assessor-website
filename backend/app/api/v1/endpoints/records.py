@@ -122,6 +122,28 @@ def _require_records_access(current_user: User) -> None:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
 
 
+def _authorized_client_filter(
+    db: Session,
+    *,
+    current_user: User,
+    requested_client_id: int | None,
+    not_found_detail: str,
+) -> int | None:
+    from app.core.client_resource_access import can_access_client
+    from app.core.global_mb_policy import is_designated_global_mb_admin
+
+    actor_client_id = getattr(current_user, "client_id", None)
+    if not can_access_client(current_user, actor_client_id, db=db):
+        raise HTTPException(status_code=403, detail="Forbidden")
+    if requested_client_id is None:
+        if is_designated_global_mb_admin(current_user):
+            return None
+        return int(actor_client_id)
+    if not can_access_client(current_user, requested_client_id, db=db):
+        raise HTTPException(status_code=404, detail=not_found_detail)
+    return int(requested_client_id)
+
+
 def _parse_date_or_422(value: str | None, field_name: str) -> date | None:
     if not value:
         return None
@@ -279,10 +301,10 @@ def _ensure_profile_scope_or_404(db: Session, *, profile_id: int, current_user: 
             """
             SELECT id, client_id, owner_user_id, name, is_shared, filters_json, created_at, updated_at
             FROM list_profiles
-            WHERE id = :profile_id
+            WHERE id = :profile_id AND client_id = :client_id
             """
         ),
-        {"profile_id": int(profile_id)},
+        {"profile_id": int(profile_id), "client_id": int(current_user.client_id)},
     ).mappings().first()
     if not row:
         raise HTTPException(status_code=404, detail="profile_not_found")
@@ -665,11 +687,11 @@ def list_record_profiles(
                 """
                 SELECT id, client_id, owner_user_id, name, is_shared, filters_json, created_at, updated_at
                 FROM list_profiles
-                WHERE owner_user_id = :owner_user_id AND name NOT IN ('__em_journal_columns_v1__','__em_journal_filters_v1__','__ex_goods_import_v1__')
+                WHERE client_id = :client_id AND owner_user_id = :owner_user_id AND name NOT IN ('__em_journal_columns_v1__','__em_journal_filters_v1__','__ex_goods_import_v1__')
                 ORDER BY updated_at DESC
                 """
             ),
-            {"owner_user_id": int(current_user.id)},
+            {"client_id": int(current_user.client_id), "owner_user_id": int(current_user.id)},
         ).mappings().all()
     else:
         rows = db.execute(
@@ -677,11 +699,11 @@ def list_record_profiles(
                 """
                 SELECT id, client_id, owner_user_id, name, is_shared, filters_json, created_at, updated_at
                 FROM list_profiles
-                WHERE (owner_user_id = :owner_user_id OR is_shared = TRUE) AND name NOT IN ('__em_journal_columns_v1__','__em_journal_filters_v1__','__ex_goods_import_v1__')
+                WHERE client_id = :client_id AND (owner_user_id = :owner_user_id OR is_shared = TRUE) AND name NOT IN ('__em_journal_columns_v1__','__em_journal_filters_v1__','__ex_goods_import_v1__')
                 ORDER BY updated_at DESC
                 """
             ),
-            {"owner_user_id": int(current_user.id)},
+            {"client_id": int(current_user.client_id), "owner_user_id": int(current_user.id)},
         ).mappings().all()
     return [_profile_row_to_out(dict(row)) for row in rows]
 
@@ -2011,14 +2033,15 @@ def list_guarantees(
     filters: list[str] = []
     params: dict[str, object] = {}
 
-    if _is_client(current_user):
-        if client_id_filter is not None and int(client_id_filter) != int(current_user.client_id):
-            raise HTTPException(status_code=404, detail="guarantee_not_found")
+    scoped_client_id = _authorized_client_filter(
+        db,
+        current_user=current_user,
+        requested_client_id=client_id_filter,
+        not_found_detail="guarantee_not_found",
+    )
+    if scoped_client_id is not None:
         filters.append("client_id = :client_id")
-        params["client_id"] = int(current_user.client_id)
-    elif client_id_filter is not None:
-        filters.append("client_id = :client_id")
-        params["client_id"] = int(client_id_filter)
+        params["client_id"] = scoped_client_id
 
     if active_only:
         filters.append("status = 'active'")
@@ -2309,14 +2332,15 @@ def list_stock_balances(
 
     where: list[str] = []
     params: dict[str, object] = {"limit": int(limit), "offset": int(offset)}
-    if _is_client(current_user):
-        if client_filter is not None and int(client_filter) != int(current_user.client_id):
-            raise HTTPException(status_code=404, detail="stock_not_found")
+    scoped_client_id = _authorized_client_filter(
+        db,
+        current_user=current_user,
+        requested_client_id=client_filter,
+        not_found_detail="stock_not_found",
+    )
+    if scoped_client_id is not None:
         where.append("sl.client_id = :client_id")
-        params["client_id"] = int(current_user.client_id)
-    elif client_filter is not None:
-        where.append("sl.client_id = :client_id")
-        params["client_id"] = int(client_filter)
+        params["client_id"] = scoped_client_id
     if location_filter:
         where.append("sl.location_type = :location_type")
         params["location_type"] = str(location_filter).lower()
@@ -2439,14 +2463,15 @@ def list_stock_ledger(
 
     where: list[str] = []
     params: dict[str, object] = {"limit": int(limit), "offset": int(offset)}
-    if _is_client(current_user):
-        if client_filter is not None and int(client_filter) != int(current_user.client_id):
-            raise HTTPException(status_code=404, detail="stock_not_found")
+    scoped_client_id = _authorized_client_filter(
+        db,
+        current_user=current_user,
+        requested_client_id=client_filter,
+        not_found_detail="stock_not_found",
+    )
+    if scoped_client_id is not None:
         where.append("sl.client_id = :client_id")
-        params["client_id"] = int(current_user.client_id)
-    elif client_filter is not None:
-        where.append("sl.client_id = :client_id")
-        params["client_id"] = int(client_filter)
+        params["client_id"] = scoped_client_id
     if record_filter is not None:
         where.append("sl.record_id = :record_id")
         params["record_id"] = int(record_filter)
@@ -2514,14 +2539,15 @@ def list_temporary_storage_overdue(
 
     where: list[str] = ["sl.location_type = 'temporary_storage'"]
     params: dict[str, object] = {}
-    if _is_client(current_user):
-        if client_filter is not None and int(client_filter) != int(current_user.client_id):
-            raise HTTPException(status_code=404, detail="overdue_not_found")
+    scoped_client_id = _authorized_client_filter(
+        db,
+        current_user=current_user,
+        requested_client_id=client_filter,
+        not_found_detail="overdue_not_found",
+    )
+    if scoped_client_id is not None:
         where.append("sl.client_id = :client_id")
-        params["client_id"] = int(current_user.client_id)
-    elif client_filter is not None:
-        where.append("sl.client_id = :client_id")
-        params["client_id"] = int(client_filter)
+        params["client_id"] = scoped_client_id
 
     where_clause = f"WHERE {' AND '.join(where)}"
     rows = db.execute(
@@ -2721,13 +2747,14 @@ def create_record(
     _require_records_access(current_user)
 
     target_client_id = int(current_user.client_id)
-    if _is_admin_or_manager(current_user) and payload.client_id is not None:
+    if payload.client_id is not None:
         target_client_id = int(payload.client_id)
-    if _is_client(current_user) and payload.client_id is not None and int(payload.client_id) != int(current_user.client_id):
-        raise HTTPException(status_code=403, detail="Forbidden")
 
     if not db.execute(text("SELECT id FROM clients WHERE id = :id"), {"id": target_client_id}).first():
         raise HTTPException(status_code=422, detail="client_not_found")
+    from app.core.client_resource_access import can_access_client
+    if not can_access_client(current_user, target_client_id, db=db):
+        raise HTTPException(status_code=403, detail="Forbidden")
     # Existing explicit LRN remains supported for legacy archive callers.
     # New records use the same transaction-bound sequence as order submissions.
     lrn_info = None

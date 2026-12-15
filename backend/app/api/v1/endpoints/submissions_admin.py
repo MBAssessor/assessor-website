@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from app.core.client_resource_access import require_draft_resource, ResourceOwnershipError
 from app.core.deps import get_db, require_roles
 from app.domain.submissions.orchestrator import (
     SubmissionOrchestratorConflictError,
@@ -32,10 +33,14 @@ class SubmissionActionOut(BaseModel):
     submission: SubmissionOut
 
 
-def _load_draft(db: Session, draft_id: int) -> OrderDraft:
+def _load_draft(db: Session, draft_id: int, current_user: User) -> OrderDraft:
     draft = db.query(OrderDraft).filter(OrderDraft.id == draft_id).first()
     if draft is None:
         raise HTTPException(status_code=404, detail="draft_not_found")
+    try:
+        require_draft_resource(db, draft, current_user)
+    except ResourceOwnershipError as exc:
+        raise HTTPException(status_code=404, detail="draft_not_found") from exc
     if draft.order_id is None:
         raise HTTPException(status_code=422, detail="draft_order_missing")
     return draft
@@ -167,7 +172,7 @@ def admin_get_draft_submission(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> SubmissionActionOut:
-    draft = _load_draft(db, draft_id)
+    draft = _load_draft(db, draft_id, current_user)
     submission = get_submission_for_draft(draft.order_id, draft_id)
     if submission is None:
         raise HTTPException(status_code=404, detail="submission_not_found")
@@ -192,7 +197,7 @@ def admin_orchestrate_submission(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> SubmissionActionOut:
-    draft = _load_draft(db, draft_id)
+    draft = _load_draft(db, draft_id, current_user)
     seed = get_submission_for_draft(draft.order_id, draft_id)
     if seed is not None:
         _log_submission_event(
@@ -296,7 +301,7 @@ def admin_approve_submission(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> SubmissionActionOut:
-    draft = _load_draft(db, draft_id)
+    draft = _load_draft(db, draft_id, current_user)
     submission = get_submission_for_draft(draft.order_id, draft_id)
     if submission is None:
         raise HTTPException(status_code=404, detail="submission_not_found")
@@ -335,7 +340,7 @@ def admin_reject_submission(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> SubmissionActionOut:
-    draft = _load_draft(db, draft_id)
+    draft = _load_draft(db, draft_id, current_user)
     submission = get_submission_for_draft(draft.order_id, draft_id)
     if submission is None:
         raise HTTPException(status_code=404, detail="submission_not_found")
@@ -374,7 +379,7 @@ def admin_retry_submission(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> SubmissionActionOut:
-    draft = _load_draft(db, draft_id)
+    draft = _load_draft(db, draft_id, current_user)
     submission = get_submission_for_draft(draft.order_id, draft_id)
     if submission is None:
         raise HTTPException(status_code=404, detail="submission_not_found")

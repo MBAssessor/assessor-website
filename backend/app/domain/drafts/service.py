@@ -1,6 +1,11 @@
-from app.core.client_resource_access import validated_draft_document_job
+from app.core.client_resource_access import (
+    ResourceOwnershipError,
+    can_access_client,
+    require_draft_resource,
+    require_inbound_resource,
+    validated_draft_document_job,
+)
 from app.models.user import User
-from app.core.client_resource_access import require_draft_resource, ResourceOwnershipError
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -64,9 +69,51 @@ class _ClassifiedAttachment:
     status: str
 
 
-def create_draft_from_inbound(inbound_message_id: int, *, force_recreate: bool = False) -> OrderDraft:
+def _require_authorized_client(
+    db: Session,
+    *,
+    actor_user_id: int,
+    authorized_client_id: int,
+) -> User:
+    actor = db.get(User, actor_user_id) if type(actor_user_id) is int else None
+    if not can_access_client(actor, authorized_client_id, staff_only=True, db=db):
+        raise DraftPreconditionError("client_resource_access_denied")
+    return actor
+
+
+def _require_authorized_draft(
+    db: Session,
+    *,
+    draft: OrderDraft | None,
+    actor_user_id: int,
+    authorized_client_id: int,
+    docs: list[DraftDocument] | None = None,
+) -> int:
+    actor = db.get(User, actor_user_id) if type(actor_user_id) is int else None
+    try:
+        client_id = require_draft_resource(db, draft, actor, docs)
+    except ResourceOwnershipError as exc:
+        raise DraftPreconditionError("draft_resource_access_denied") from exc
+    if client_id != authorized_client_id:
+        raise DraftPreconditionError("draft_resource_access_denied")
+    return client_id
+
+
+def create_draft_from_inbound(
+    inbound_message_id: int,
+    *,
+    actor_user_id: int,
+    authorized_client_id: int,
+    force_recreate: bool = False,
+) -> OrderDraft:
     with SessionLocal() as db:
-        return _create_draft_from_inbound(db, inbound_message_id=inbound_message_id, force_recreate=force_recreate)
+        return _create_draft_from_inbound(
+            db,
+            inbound_message_id=inbound_message_id,
+            force_recreate=force_recreate,
+            actor_user_id=actor_user_id,
+            authorized_client_id=authorized_client_id,
+        )
 
 
 def confirm_draft(
@@ -94,25 +141,42 @@ def create_empty_draft(client_id: int, *, actor_user_id: int) -> int:
         return _create_empty_draft(db, client_id=client_id, actor_user_id=actor_user_id)
 
 
-def reprocess_draft_document(draft_document_id: int, *, actor_user_id: int) -> dict:
+def reprocess_draft_document(
+    draft_document_id: int,
+    *,
+    actor_user_id: int,
+    authorized_client_id: int,
+) -> dict:
     with SessionLocal() as db:
         return _reprocess_draft_document(
             db,
             draft_document_id=draft_document_id,
             actor_user_id=actor_user_id,
+            authorized_client_id=authorized_client_id,
         )
 
 
-def reprocess_draft(draft_id: int, *, actor_user_id: int) -> dict:
+def reprocess_draft(
+    draft_id: int,
+    *,
+    actor_user_id: int,
+    authorized_client_id: int,
+) -> dict:
     with SessionLocal() as db:
         return _reprocess_draft(
             db,
             draft_id=draft_id,
             actor_user_id=actor_user_id,
+            authorized_client_id=authorized_client_id,
         )
 
 
-def build_draft_summary(draft_id: int, *, actor_user_id: int) -> dict:
+def build_draft_summary(
+    draft_id: int,
+    *,
+    actor_user_id: int,
+    authorized_client_id: int,
+) -> dict:
     """
     Deterministic, no-guess summary builder.
     - Reads draft + documents
@@ -126,6 +190,7 @@ def build_draft_summary(draft_id: int, *, actor_user_id: int) -> dict:
             db,
             draft_id=draft_id,
             actor_user_id=actor_user_id,
+            authorized_client_id=authorized_client_id,
         )
 
 
@@ -144,11 +209,18 @@ async def add_uploaded_document(
     *,
     upload_file,
     actor_user_id: int,
+    authorized_client_id: int,
 ) -> dict:
     with SessionLocal() as check_db:
         draft = check_db.get(OrderDraft, draft_id)
         if draft is None:
             raise DraftPreconditionError(f"draft_not_found:{draft_id}")
+        _require_authorized_draft(
+            check_db,
+            draft=draft,
+            actor_user_id=actor_user_id,
+            authorized_client_id=authorized_client_id,
+        )
         from app.domain.drafts.working_sources import relation as working_relation
         if working_relation(check_db, draft.id) is not None:
             raise DraftConflictError("working_version_originals_are_references")
@@ -164,18 +236,69 @@ async def add_uploaded_document(
             draft_id=draft_id,
             file_meta=file_meta,
             actor_user_id=actor_user_id,
+            authorized_client_id=authorized_client_id,
         )
 
 
-def _create_draft_from_inbound(db: Session, *, inbound_message_id: int, force_recreate: bool) -> OrderDraft:
-    inbound = db.query(InboundMessage).filter(InboundMessage.id == inbound_message_id).first()
+def _create_draft_from_inbound(
+    db: Session,
+    *,
+    inbound_message_id: int,
+    force_recreate: bool,
+    authorized_client_id: int,
+    actor_user_id: int | None = None,
+) -> OrderDraft:
+    actor = None
+    if actor_user_id is not None:
+        actor = _require_authorized_client(
+            db,
+            actor_user_id=actor_user_id,
+            authorized_client_id=authorized_client_id,
+        )
+    inbound = (
+        db.query(InboundMessage)
+        .filter(
+            InboundMessage.id == inbound_message_id,
+            InboundMessage.client_id == authorized_client_id,
+        )
+        .with_for_update()
+        .first()
+    )
     if inbound is None:
         raise DraftPreconditionError(f"inbound_message_not_found:{inbound_message_id}")
+    if actor is not None:
+        try:
+            if require_inbound_resource(db, inbound, actor) != authorized_client_id:
+                raise ResourceOwnershipError("inbound_resource_owner_mismatch")
+        except ResourceOwnershipError as exc:
+            raise DraftPreconditionError("inbound_resource_access_denied") from exc
 
-    existing = db.query(OrderDraft).filter(OrderDraft.inbound_message_id == inbound_message_id).first()
+    existing_rows = (
+        db.query(OrderDraft)
+        .filter(OrderDraft.inbound_message_id == inbound_message_id)
+        .with_for_update()
+        .limit(2)
+        .all()
+    )
+    if len(existing_rows) > 1:
+        raise DraftPreconditionError("inbound_draft_owner_mismatch")
+    existing = existing_rows[0] if existing_rows else None
+    if existing is not None:
+        data = existing.extracted_data if isinstance(existing.extracted_data, dict) else None
+        if data is None or data.get("client_id") != authorized_client_id:
+            raise DraftPreconditionError("inbound_draft_owner_mismatch")
+        if actor_user_id is not None:
+            _require_authorized_draft(
+                db,
+                draft=existing,
+                actor_user_id=actor_user_id,
+                authorized_client_id=authorized_client_id,
+            )
     if existing is not None and not force_recreate:
         raise DraftAlreadyExistsError(f"draft_already_exists_for_inbound:{inbound_message_id}")
     if existing is not None and force_recreate:
+        if actor_user_id is None:
+            raise DraftPreconditionError("inbound_resource_access_denied")
         db.delete(existing)
         db.flush()
 
@@ -382,6 +505,11 @@ def _create_empty_draft(db: Session, *, client_id: int, actor_user_id: int) -> i
     exists = db.query(Client.id).filter(Client.id == int(client_id)).first()
     if not exists:
         raise DraftPreconditionError(f"client_not_found:{client_id}")
+    _require_authorized_client(
+        db,
+        actor_user_id=actor_user_id,
+        authorized_client_id=client_id,
+    )
 
     draft = OrderDraft(
         order_id=None,
@@ -411,10 +539,17 @@ def _add_uploaded_document(
     draft_id: int,
     file_meta: dict,
     actor_user_id: int,
+    authorized_client_id: int,
 ) -> dict:
     draft = db.query(OrderDraft).filter(OrderDraft.id == draft_id).with_for_update().first()
     if draft is None:
         raise DraftPreconditionError(f"draft_not_found:{draft_id}")
+    _require_authorized_draft(
+        db,
+        draft=draft,
+        actor_user_id=actor_user_id,
+        authorized_client_id=authorized_client_id,
+    )
     from app.domain.drafts.working_sources import relation as working_relation
     if working_relation(db, draft.id) is not None:
         raise DraftConflictError("working_version_originals_are_references")
@@ -480,6 +615,7 @@ def _reprocess_draft_document(
     *,
     draft_document_id: int,
     actor_user_id: int,
+    authorized_client_id: int,
 ) -> dict:
     doc = (
         db.execute(
@@ -497,6 +633,13 @@ def _reprocess_draft_document(
     if draft is None:
         raise DraftPreconditionError(f"draft_not_found:{doc.draft_id}")
     db.refresh(draft, with_for_update=True)
+    _require_authorized_draft(
+        db,
+        draft=draft,
+        actor_user_id=actor_user_id,
+        authorized_client_id=authorized_client_id,
+        docs=[doc],
+    )
     from app.domain.drafts.working_sources import relation as working_relation
     if working_relation(db, draft.id) is not None:
         raise DraftConflictError("working_version_originals_are_references")
@@ -547,18 +690,27 @@ def _reprocess_draft(
     *,
     draft_id: int,
     actor_user_id: int,
+    authorized_client_id: int,
 ) -> dict:
     draft = (
         db.execute(
             select(OrderDraft)
             .options(selectinload(OrderDraft.documents))
             .where(OrderDraft.id == draft_id)
+            .with_for_update()
         )
         .scalars()
         .first()
     )
     if draft is None:
         raise DraftPreconditionError(f"draft_not_found:{draft_id}")
+    _require_authorized_draft(
+        db,
+        draft=draft,
+        actor_user_id=actor_user_id,
+        authorized_client_id=authorized_client_id,
+        docs=list(draft.documents or []),
+    )
     from app.domain.drafts.working_sources import relation as working_relation
     if working_relation(db, draft.id) is not None:
         raise DraftConflictError("working_version_originals_are_references")
@@ -571,6 +723,7 @@ def _reprocess_draft(
             db,
             draft_document_id=document_id,
             actor_user_id=actor_user_id,
+            authorized_client_id=authorized_client_id,
         )
 
     source_client_id = None
@@ -588,6 +741,7 @@ def _reprocess_draft(
         db,
         draft_id=int(draft.id),
         actor_user_id=actor_user_id,
+        authorized_client_id=authorized_client_id,
     )
     return {"draft_id": int(draft.id), "reprocessed": len(document_ids)}
 
@@ -636,6 +790,7 @@ def _build_draft_summary(
     *,
     draft_id: int,
     actor_user_id: int | None,
+    authorized_client_id: int | None = None,
 ) -> dict:
     draft = (
         db.execute(
@@ -650,6 +805,16 @@ def _build_draft_summary(
     )
     if draft is None:
         raise DraftPreconditionError(f"draft_not_found:{draft_id}")
+    if authorized_client_id is not None:
+        if actor_user_id is None:
+            raise DraftPreconditionError("draft_resource_access_denied")
+        _require_authorized_draft(
+            db,
+            draft=draft,
+            actor_user_id=actor_user_id,
+            authorized_client_id=authorized_client_id,
+            docs=list(draft.documents or []),
+        )
 
     docs = list(draft.documents or [])
     docs_by_code: dict[str, list[DraftDocument]] = {}

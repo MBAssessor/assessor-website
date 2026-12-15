@@ -19,6 +19,8 @@ from app.services.audit import log_event
 router = APIRouter()
 
 _CSV_COLUMNS = ["id", "ts_utc", "event_type", "client_id", "user_id", "ip", "user_agent", "meta_json"]
+_CSV_FORMULA_MARKERS = ("=", "+", "-", "@")
+_CSV_LEADING_CONTROL_CHARACTERS = "".join(chr(codepoint) for codepoint in range(32)) + "\x7f"
 _SENSITIVE_META_KEYS = {
     "email_body",
     "raw_email",
@@ -30,6 +32,16 @@ _SENSITIVE_META_KEYS = {
     "attachment_content",
     "attachment_bytes",
 }
+
+
+def _neutralize_csv_formula(value: Any) -> Any:
+    if not isinstance(value, str) or not value:
+        return value
+
+    without_leading_controls = value.lstrip(_CSV_LEADING_CONTROL_CHARACTERS)
+    if without_leading_controls != value or without_leading_controls.startswith(_CSV_FORMULA_MARKERS):
+        return "'" + value
+    return value
 
 
 def _is_sensitive_meta_key(key: str) -> bool:
@@ -102,6 +114,10 @@ def _csv_iterator(rows: list[AuditLog]):
             if record["meta_json"] is not None
             else ""
         )
+        csv_record = {
+            column: _neutralize_csv_formula(csv_record[column])
+            for column in _CSV_COLUMNS
+        }
         writer.writerow(csv_record)
         yield buf.getvalue().encode("utf-8")
         buf.seek(0)

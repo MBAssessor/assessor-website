@@ -38,6 +38,7 @@ class _User:
     id: int
     client_id: int
     role: _Role
+    is_active: bool = True
 
 
 def _request(path: str) -> Request:
@@ -70,8 +71,12 @@ def _dataset() -> dict:
 class TestStockApi(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        from app.models.client import Client
+
         cls.engine = create_engine("sqlite+pysqlite:///:memory:", future=True)
+        Client.__table__.create(cls.engine)
         with cls.engine.begin() as conn:
+            conn.execute(text("INSERT INTO clients (id, name) VALUES (1, 'Test client 1'), (2, 'Test client 2')"))
             conn.execute(
                 text(
                     """

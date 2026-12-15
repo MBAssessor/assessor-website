@@ -5,6 +5,7 @@ from fastapi import Cookie, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 
+from app.core.global_mb_policy import is_designated_global_mb_admin
 from app.core.logging import set_request_context
 from app.db.session import SessionLocal
 from app.models.session import Session
@@ -59,3 +60,11 @@ def require_roles(*allowed_role_names: str):
         return current_user
 
     return _dep
+
+
+def require_designated_global_mb_admin(
+    current_user: User = Depends(get_current_user),
+) -> User:
+    if not is_designated_global_mb_admin(current_user):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
+    return current_user

@@ -44,6 +44,43 @@ from app.utils.email_parse import build_body_preview, decode_mime_header, extrac
 router = APIRouter()
 
 
+def _load_inbound_for_mutation(db: Session, message_id: int, actor: User) -> InboundMessage:
+    """Lock and authorize the current owner before an inbound-message write."""
+    message = db.execute(
+        select(InboundMessage)
+        .where(InboundMessage.id == message_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    ).scalar_one_or_none()
+    if message is None:
+        raise HTTPException(status_code=404, detail="Inbound message not found")
+
+    if message.client_id is None:
+        # Unassigned mail has no tenant that can authorize a claim. Only the
+        # explicitly designated global operator may perform its first binding.
+        if message.order_id is not None or not is_designated_global_mb_admin(actor):
+            raise HTTPException(status_code=404, detail="Inbound message not found")
+        return message
+
+    try:
+        require_inbound_resource(db, message, actor)
+    except ResourceOwnershipError as exc:
+        raise HTTPException(status_code=404, detail="Inbound message not found") from exc
+    return message
+
+
+def _require_inbound_destination(db: Session, actor: User, client_id: int, detail: str) -> None:
+    if not can_access_client(actor, client_id, staff_only=True, db=db):
+        raise HTTPException(status_code=404, detail=detail)
+
+
+def _require_stable_inbound_client(message: InboundMessage, client_id: int) -> None:
+    # Private source bytes keep their first tenant binding. Mutable workflow
+    # fields must never turn reassignment into authorization for those bytes.
+    if message.client_id is not None and message.client_id != client_id:
+        raise HTTPException(status_code=409, detail="inbound_client_conflict")
+
+
 def _verified_inbound_receipt(db, message):
     # Read-only reuse of the prepared/final protocol; no system-link audit or
     # hidden COMMIT may replace the explicit human operation below.
@@ -607,9 +644,7 @@ def admin_update_inbound_message_status(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> InboundMessageOut:
-    msg = db.execute(select(InboundMessage).where(InboundMessage.id == message_id)).scalar_one_or_none()
-    if not msg:
-        raise HTTPException(status_code=404, detail="Inbound message not found")
+    msg = _load_inbound_for_mutation(db, message_id, current_user)
 
     from_status = msg.status
     to_status = payload.status
@@ -689,9 +724,7 @@ def admin_assign_suggested_contact(
     Phase 2.7 (confirm): DB write is allowed ONLY because it's explicit admin click.
     Uses suggestion logic and assigns ONLY when suggested_contact is present (strict exact_email single match).
     """
-    msg = db.execute(select(InboundMessage).where(InboundMessage.id == message_id)).scalar_one_or_none()
-    if not msg:
-        raise HTTPException(status_code=404, detail="Inbound message not found")
+    msg = _load_inbound_for_mutation(db, message_id, current_user)
 
     suggestion = _suggest_contact_for_inbound_message(db=db, msg=msg)
     suggested = suggestion["suggested_contact"]
@@ -703,11 +736,10 @@ def admin_assign_suggested_contact(
         )
 
     new_client_id = int(suggested["client_id"])
-
-    # Validate client exists
-    c = db.execute(select(Client).where(Client.id == new_client_id)).scalar_one_or_none()
-    if not c:
-        raise HTTPException(status_code=404, detail="Client not found for suggested_contact")
+    _require_inbound_destination(
+        db, current_user, new_client_id, "Client not found for suggested_contact"
+    )
+    _require_stable_inbound_client(msg, new_client_id)
 
     old_client_id = msg.client_id
     msg.client_id = new_client_id
@@ -763,9 +795,7 @@ def admin_create_order_from_inbound(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> OrderOut:
-    msg = db.execute(select(InboundMessage).where(InboundMessage.id == message_id)).scalar_one_or_none()
-    if not msg:
-        raise HTTPException(status_code=404, detail="Inbound message not found")
+    msg = _load_inbound_for_mutation(db, message_id, current_user)
 
     if msg.order_id is not None:
         raise HTTPException(status_code=409, detail="already_linked")
@@ -844,9 +874,7 @@ def admin_assign_inbound_message(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> InboundMessageOut:
-    msg = db.execute(select(InboundMessage).where(InboundMessage.id == message_id)).scalar_one_or_none()
-    if not msg:
-        raise HTTPException(status_code=404, detail="Inbound message not found")
+    msg = _load_inbound_for_mutation(db, message_id, current_user)
 
     if not payload.client_id and not payload.order_id and not payload.create_new_order:
         raise HTTPException(status_code=400, detail="Provide client_id or order_id or create_new_order")
@@ -856,19 +884,21 @@ def admin_assign_inbound_message(
 
     if order_id is not None:
         order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-        if not order:
+        if not order or not can_access_client(
+            current_user, order.client_id, staff_only=True, db=db
+        ):
             raise HTTPException(status_code=404, detail="Order not found")
         if client_id is not None and order.client_id != client_id:
             raise HTTPException(status_code=400, detail="client_id does not match order.client_id")
         client_id = order.client_id
 
+    if client_id is not None:
+        _require_inbound_destination(db, current_user, client_id, "Client not found")
+        _require_stable_inbound_client(msg, client_id)
+
     if payload.create_new_order:
         if not client_id:
             raise HTTPException(status_code=400, detail="client_id is required to create new order")
-
-        c = db.execute(select(Client).where(Client.id == client_id)).scalar_one_or_none()
-        if not c:
-            raise HTTPException(status_code=404, detail="Client not found")
 
         title = decode_rfc2047_subject(msg.subject) or "Email order"
         new_order = Order(
@@ -881,11 +911,6 @@ def admin_assign_inbound_message(
         db.add(new_order)
         db.flush()
         order_id = new_order.id
-
-    if client_id is not None:
-        c = db.execute(select(Client).where(Client.id == client_id)).scalar_one_or_none()
-        if not c:
-            raise HTTPException(status_code=404, detail="Client not found")
 
     msg.client_id = client_id
     msg.order_id = order_id
@@ -1144,9 +1169,7 @@ def admin_auto_assign_inbound_message_by_email(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> InboundMessageOut:
-    msg = db.execute(select(InboundMessage).where(InboundMessage.id == message_id)).scalar_one_or_none()
-    if not msg:
-        raise HTTPException(status_code=404, detail="Inbound message not found")
+    msg = _load_inbound_for_mutation(db, message_id, current_user)
 
     from_email = _normalize_email(msg.from_email)
     if not from_email or "@" not in from_email:
@@ -1170,7 +1193,10 @@ def admin_auto_assign_inbound_message_by_email(
     if len(unique_client_ids) != 1:
         raise HTTPException(status_code=409, detail="Ambiguous from_email: multiple client matches")
 
-    msg.client_id = unique_client_ids[0]
+    new_client_id = unique_client_ids[0]
+    _require_inbound_destination(db, current_user, new_client_id, "Client not found")
+    _require_stable_inbound_client(msg, new_client_id)
+    msg.client_id = new_client_id
     status_changed = False
     from_status = msg.status
     if msg.status == "unassigned":

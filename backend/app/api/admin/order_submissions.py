@@ -10,7 +10,9 @@ from sqlalchemy import desc, select, or_, text, bindparam
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.client_resource_access import can_access_client
 from app.core.deps import get_db, require_roles
+from app.core.global_mb_policy import is_designated_global_mb_admin
 from app.db.order_submissions_repo import create_submission, get_submission
 from app.domain.submissions.error_policy import map_error
 from app.domain.submissions.state_machine import is_manual_test
@@ -150,14 +152,25 @@ def _to_monitor_item(row: OrderSubmission, source: dict | None = None, summary: 
     )
 
 
+def _submission_owner_client_id(db: Session, row: OrderSubmission) -> int | None:
+    if (row.order_id is None) == (row.record_submission_id is None):
+        return None
+    if row.order_id is not None:
+        return db.execute(select(Order.client_id).where(Order.id == row.order_id)).scalar_one_or_none()
+    return db.execute(
+        text("SELECT r.client_id FROM record_submissions rs JOIN records r ON r.id=rs.record_id WHERE rs.id=:id"),
+        {"id": row.record_submission_id},
+    ).scalar_one_or_none()
+
+
 def _get_submission_or_404(db: Session, submission_id: int, current_user: User, *, allow_archive: bool = False) -> OrderSubmission:
     row = get_submission(db, submission_id)
     if row is None:
         raise HTTPException(status_code=404, detail="submission_not_found")
+    owner_client_id = _submission_owner_client_id(db, row)
+    if not can_access_client(current_user, owner_client_id, staff_only=True, db=db):
+        raise HTTPException(status_code=404, detail="submission_not_found")
     if row.record_submission_id is not None:
-        owner = db.execute(text("SELECT r.client_id FROM record_submissions rs JOIN records r ON r.id=rs.record_id WHERE rs.id=:id"), {"id": row.record_submission_id}).scalar_one_or_none()
-        if owner != current_user.client_id:
-            raise HTTPException(404, "submission_not_found")
         if not allow_archive:
             raise HTTPException(409, "archive_transport_read_only_here")
     return row
@@ -184,9 +197,20 @@ def list_order_submissions_monitor(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> list[SubmissionMonitorItemOut]:
+    if not can_access_client(current_user, current_user.client_id, staff_only=True, db=db):
+        raise HTTPException(status_code=403, detail="Forbidden")
+
+    order_ids = select(Order.id)
+    record_ids = text("SELECT rs.id FROM record_submissions rs JOIN records r ON r.id=rs.record_id")
+    if not is_designated_global_mb_admin(current_user):
+        order_ids = order_ids.where(Order.client_id == current_user.client_id)
+        record_ids = text(
+            "SELECT rs.id FROM record_submissions rs JOIN records r ON r.id=rs.record_id "
+            "WHERE r.client_id=:owner_client"
+        ).bindparams(owner_client=current_user.client_id)
     stmt = select(OrderSubmission).where(or_(
-        OrderSubmission.order_id.is_not(None),
-        OrderSubmission.record_submission_id.in_(text("SELECT rs.id FROM record_submissions rs JOIN records r ON r.id=rs.record_id WHERE r.client_id=:owner_client").bindparams(owner_client=current_user.client_id))))
+        OrderSubmission.order_id.in_(order_ids),
+        OrderSubmission.record_submission_id.in_(record_ids)))
     if status and str(status).strip():
         stmt = stmt.where(manual_summary.expressions()['status'] == str(status).strip())
     if has_error is True:
@@ -196,6 +220,13 @@ def list_order_submissions_monitor(
 
     stmt = stmt.order_by(desc(OrderSubmission.updated_at), desc(OrderSubmission.id)).limit(limit).offset(offset)
     rows = list(db.execute(stmt).scalars().all())
+    if any(not can_access_client(
+        current_user,
+        _submission_owner_client_id(db, row),
+        staff_only=True,
+        db=db,
+    ) for row in rows):
+        raise HTTPException(status_code=404, detail="submission_owner_mismatch")
 
     record_sources = {}
     owned_ids = [row.record_submission_id for row in rows if row.record_submission_id is not None]
@@ -234,7 +265,7 @@ def create_order_submission_attempt(
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> SubmissionOut:
     order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if order is None:
+    if order is None or not can_access_client(current_user, order.client_id, staff_only=True, db=db):
         raise HTTPException(status_code=404, detail="order_not_found")
 
     transport = (payload.transport or "").strip().lower()
@@ -310,7 +341,12 @@ def get_order_submission_message(
     message = get_submission_message(db, message_id=message_id)
     if message is None:
         raise HTTPException(status_code=404, detail="submission_message_not_found")
-    submission = _get_submission_or_404(db, message.order_submission_id, current_user, allow_archive=True)
+    try:
+        submission = _get_submission_or_404(db, message.order_submission_id, current_user, allow_archive=True)
+    except HTTPException as exc:
+        if exc.status_code == 404:
+            raise HTTPException(status_code=404, detail="submission_message_not_found") from exc
+        raise
     payload = get_message_payload_bytes(db, message_id=message_id)
     if payload is None:
         raise HTTPException(status_code=404, detail="submission_message_payload_not_found")

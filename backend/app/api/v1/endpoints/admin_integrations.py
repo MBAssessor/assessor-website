@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from app.core.deps import get_db, require_roles
+from app.core.deps import get_db, require_designated_global_mb_admin
 from app.domain.integrations.integration_modules_repo import (
     IntegrationModuleState,
     get_module,
@@ -53,7 +53,7 @@ def _to_out(row: IntegrationModuleState) -> IntegrationModuleStateOut:
 def admin_list_integration_modules(
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles("admin", "manager")),
+    current_user: User = Depends(require_designated_global_mb_admin),
 ) -> list[IntegrationModuleStateOut]:
     rows = list_modules(db)
     log_event(
@@ -72,7 +72,7 @@ def admin_get_integration_module(
     module_name: str,
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles("admin", "manager")),
+    current_user: User = Depends(require_designated_global_mb_admin),
 ) -> IntegrationModuleStateOut:
     row = get_module(db, module_name=module_name)
     if row is None:
@@ -94,7 +94,7 @@ def admin_update_integration_module(
     payload: IntegrationModuleUpdateIn,
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles("admin", "manager")),
+    current_user: User = Depends(require_designated_global_mb_admin),
 ) -> IntegrationModuleStateOut:
     actor = getattr(current_user, "email", None) or f"user:{current_user.id}"
     try:

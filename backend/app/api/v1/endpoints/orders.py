@@ -209,6 +209,52 @@ class PollRemoteOut(BaseModel):
 _SYSTEM_CLIENT_ID = 1
 
 
+def require_accessible_order(
+    order_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> Order:
+    stmt = select(Order).where(Order.id == order_id)
+    if not is_designated_global_mb_admin(current_user):
+        stmt = stmt.where(Order.client_id == current_user.client_id)
+    order = db.execute(stmt).scalar_one_or_none()
+    if order is None or not can_access_client(current_user, order.client_id, db=db):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
+    return order
+
+
+def require_accessible_declaration(
+    declaration_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> Declaration:
+    stmt = (
+        select(Declaration)
+        .join(Order, Order.id == Declaration.order_id)
+        .where(
+            Declaration.id == declaration_id,
+            Declaration.client_id == Order.client_id,
+        )
+    )
+    if not is_designated_global_mb_admin(current_user):
+        stmt = stmt.where(
+            Declaration.client_id == current_user.client_id,
+            Order.client_id == current_user.client_id,
+        )
+    declaration = db.execute(stmt).scalar_one_or_none()
+    if declaration is None or not can_access_client(current_user, declaration.client_id, db=db):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Declaration not found")
+    return declaration
+
+
+def require_designated_global_admin(
+    current_user: User = Depends(require_roles("admin")),
+) -> User:
+    if not is_designated_global_mb_admin(current_user):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
+    return current_user
+
+
 def _generate_order_no(db: Session) -> str:
     year = datetime.utcnow().year
     last_id = db.execute(select(Order.id).order_by(Order.id.desc())).scalars().first()
@@ -376,10 +422,8 @@ def list_submission_attempts(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> list[SubmissionAttemptOut]:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=404, detail="order_not_found")
     attempts = list_by_order_id(db, order_id)
     log_event(
         db=db,
@@ -496,13 +540,10 @@ def update_order_status(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> OrderOut:
     if payload.status not in ALLOWED_STATUSES:
         raise HTTPException(status_code=422, detail=f"Invalid status: {payload.status}")
-
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
 
     from_status = order.status
     to_status = payload.status
@@ -695,17 +736,8 @@ def get_order(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    order: Order = Depends(require_accessible_order),
 ) -> OrderOut:
-    order = db.execute(
-        select(Order).where(
-            Order.id == order_id,
-
-        )
-    ).scalar_one_or_none()
-
-    if not order or not can_access_client(current_user, order.client_id, db=db):
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
     log_event(
         db=db,
         event_type="order.get",
@@ -732,11 +764,8 @@ def get_admin_order_draft(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> OrderDraftResponse:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
     row = db.execute(select(OrderDraftField).where(OrderDraftField.order_id == order_id)).scalar_one_or_none()
     data = row.data_json if row and isinstance(row.data_json, dict) else {}
 
@@ -763,11 +792,8 @@ def put_admin_order_draft(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> OrderDraftResponse:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
     row, changed_keys = upsert_order_draft_fields(
         db,
         order_id=order_id,
@@ -803,11 +829,8 @@ def build_admin_order_declaration_dataset_preview(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> DeclarationDatasetPreviewOut:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
     draft_row = db.execute(select(OrderDraftField).where(OrderDraftField.order_id == order_id)).scalar_one_or_none()
     draft_data = draft_row.data_json if draft_row and isinstance(draft_row.data_json, dict) else {}
 
@@ -842,10 +865,8 @@ def build_admin_order_declaration_xml_preview(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> DeclarationXmlPreviewOut:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
     from app.services.exporter_gate import reject_unbound_export
     reject_unbound_export()
 
@@ -895,10 +916,8 @@ def create_admin_order_declaration(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> DeclarationOut:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
     from app.services.exporter_gate import reject_unbound_export
     reject_unbound_export()
 
@@ -952,10 +971,8 @@ def rebuild_admin_declaration_revision(
     payload: DeclarationRebuildRequest | None = None,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    source: Declaration = Depends(require_accessible_declaration),
 ) -> DeclarationOut:
-    source = db.execute(select(Declaration).where(Declaration.id == declaration_id)).scalar_one_or_none()
-    if not source:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Declaration not found")
     from app.services.exporter_gate import reject_unbound_export
     reject_unbound_export()
 
@@ -963,7 +980,12 @@ def rebuild_admin_declaration_revision(
     requested_type = payload.message_type if payload is not None else None
     message_type = _resolve_message_type(requested_type, str(source.message_type or "IE513"))
 
-    order = db.execute(select(Order).where(Order.id == source.order_id)).scalar_one_or_none()
+    order = db.execute(
+        select(Order).where(
+            Order.id == source.order_id,
+            Order.client_id == source.client_id,
+        )
+    ).scalar_one_or_none()
     if not order:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
 
@@ -971,7 +993,15 @@ def rebuild_admin_declaration_revision(
     draft_data = draft_row.data_json if draft_row and isinstance(draft_row.data_json, dict) else {}
     dataset, missing_fields, xml_text, validation = _build_declaration_snapshot(order, draft_data)
 
-    db.execute(select(Declaration.id).where(Declaration.id == root_id).with_for_update())
+    db.execute(
+        select(Declaration.id)
+        .where(
+            Declaration.id == root_id,
+            Declaration.order_id == source.order_id,
+            Declaration.client_id == source.client_id,
+        )
+        .with_for_update()
+    )
     max_revision = (
         db.execute(
             select(Declaration.revision_no)
@@ -979,7 +1009,9 @@ def rebuild_admin_declaration_revision(
                 or_(
                     Declaration.id == root_id,
                     Declaration.parent_declaration_id == root_id,
-                )
+                ),
+                Declaration.order_id == source.order_id,
+                Declaration.client_id == source.client_id,
             )
             .order_by(Declaration.revision_no.desc())
             .limit(1)
@@ -1034,15 +1066,15 @@ def list_admin_order_declarations(
     order_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> list[DeclarationOut]:
-    _ = current_user
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
     rows = (
         db.execute(
             select(Declaration)
-            .where(Declaration.order_id == order_id)
+            .where(
+                Declaration.order_id == order_id,
+                Declaration.client_id == order.client_id,
+            )
             .order_by(Declaration.id.desc())
         )
         .scalars()
@@ -1056,12 +1088,8 @@ def get_admin_declaration(
     declaration_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    item: Declaration = Depends(require_accessible_declaration),
 ) -> DeclarationDetailOut:
-    _ = current_user
-    item = db.execute(select(Declaration).where(Declaration.id == declaration_id)).scalar_one_or_none()
-    if not item:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Declaration not found")
-
     out = _declaration_out(item)
     return DeclarationDetailOut(
         **out.model_dump(),
@@ -1086,12 +1114,8 @@ def list_admin_declaration_revisions(
     declaration_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    source: Declaration = Depends(require_accessible_declaration),
 ) -> list[DeclarationOut]:
-    _ = current_user
-    source = db.execute(select(Declaration).where(Declaration.id == declaration_id)).scalar_one_or_none()
-    if not source:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Declaration not found")
-
     root_id = int(source.parent_declaration_id or source.id)
     rows = (
         db.execute(
@@ -1100,7 +1124,9 @@ def list_admin_declaration_revisions(
                 or_(
                     Declaration.id == root_id,
                     Declaration.parent_declaration_id == root_id,
-                )
+                ),
+                Declaration.order_id == source.order_id,
+                Declaration.client_id == source.client_id,
             )
             .order_by(Declaration.revision_no.asc(), Declaration.id.asc())
         )
@@ -1113,9 +1139,8 @@ def list_admin_declaration_revisions(
 @router.get("/admin/system/submit_arm_state", response_model=SubmitArmStateOut)
 def get_admin_submit_arm_state(
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles("admin", "manager")),
+    current_user: User = Depends(require_designated_global_admin),
 ) -> SubmitArmStateOut:
-    _ = current_user
     state = get_submit_arm_state(db)
     return SubmitArmStateOut(
         armed=bool(state.get("armed")),
@@ -1130,7 +1155,7 @@ def put_admin_submit_arm_state(
     payload: SubmitArmStateUpdateRequest,
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles("admin", "manager")),
+    current_user: User = Depends(require_designated_global_admin),
 ) -> SubmitArmStateOut:
     state_before = get_submit_arm_state(db)
     env_master_lock = bool(settings.SUBMIT_ARMED)
@@ -1175,10 +1200,8 @@ def submit_admin_declaration(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    declaration: Declaration = Depends(require_accessible_declaration),
 ) -> DeclarationSubmitOut:
-    declaration = db.execute(select(Declaration).where(Declaration.id == declaration_id)).scalar_one_or_none()
-    if not declaration:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Declaration not found")
     from app.services.exporter_gate import reject_unbound_export
     reject_unbound_export()
 
@@ -1366,11 +1389,8 @@ def get_admin_declaration_submit_readiness(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    declaration: Declaration = Depends(require_accessible_declaration),
 ) -> DeclarationSubmitReadinessOut:
-    declaration = db.execute(select(Declaration).where(Declaration.id == declaration_id)).scalar_one_or_none()
-    if not declaration:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Declaration not found")
-
     readiness = compute_submit_readiness(db, declaration, settings)
     log_event(
         db=db,
@@ -1396,11 +1416,8 @@ def list_admin_declaration_submission_attempts(
     declaration_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    declaration: Declaration = Depends(require_accessible_declaration),
 ) -> list[DeclarationSubmissionAttemptOut]:
-    _ = current_user
-    declaration = db.execute(select(Declaration).where(Declaration.id == declaration_id)).scalar_one_or_none()
-    if not declaration:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Declaration not found")
     rows = (
         db.execute(
             select(DeclarationSubmissionAttempt)
@@ -1423,14 +1440,11 @@ def build_admin_declaration_em_vartai_payload_preview(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    declaration: Declaration = Depends(require_accessible_declaration),
 ) -> EmVartaiPayloadPreviewOut:
-    _ = current_user
     if not settings.EM_VARTAI_STUB_ENABLED:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="em_vartai_stub_disabled")
 
-    declaration = db.execute(select(Declaration).where(Declaration.id == declaration_id)).scalar_one_or_none()
-    if not declaration:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Declaration not found")
     if str(declaration.status or "") != "draft_xml":
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="declaration_status_not_previewable")
     if not str(declaration.xml_text or "").strip():
@@ -1464,15 +1478,8 @@ def get_order_ai_suggestions(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    order: Order = Depends(require_accessible_order),
 ) -> dict[str, OrderAiSuggestionsOut]:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
-    role_name = current_user.role.name if getattr(current_user, "role", None) else None
-    if role_name not in ("admin", "manager") and order.client_id != current_user.client_id:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
-
     suggestions = generate_order_suggestions(db, order_id)
     suggestion_count = (
         len(suggestions.get("risk_flags") or [])
@@ -1498,19 +1505,8 @@ def get_order_email_status(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    order: Order = Depends(require_accessible_order),
 ) -> OrderEmailStatusOut:
-    # Load order (for client_id + RBAC)
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
-    role_name = current_user.role.name if getattr(current_user, "role", None) else None
-
-    # RBAC: admin/manager can read any; client only own client_id
-    if role_name not in ("admin", "manager"):
-        if order.client_id != current_user.client_id:
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
-
     # Fetch recent email audit logs for this client, newest first.
     # We first narrow by event_type + client_id and a cheap LIKE on meta_json,
     # then parse JSON and verify order_id precisely.
@@ -1577,18 +1573,8 @@ def get_declaration_data(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    order: Order = Depends(require_accessible_order),
 ) -> DeclarationDataOut:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
-    role_name = current_user.role.name if getattr(current_user, "role", None) else None
-
-    # RBAC: admin/manager can read any; client only own client_id
-    if role_name not in ("admin", "manager"):
-        if order.client_id != current_user.client_id:
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
-
     stored = load_declaration(order_id)
     if not stored:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Declaration data not found")
@@ -1622,11 +1608,8 @@ def put_declaration_data(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> DeclarationDataOut:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
     stored = save_declaration(order_id, payload.message_type, payload.data_json, current_user.id)
 
     # validate after save (non-blocking; status in response)
@@ -1663,11 +1646,8 @@ def validate_declaration_data(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> ValidationResult:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
     stored = load_declaration(order_id)
     if not stored:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Declaration data not found")
@@ -1749,11 +1729,8 @@ def list_goods_items(
     order_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin")),
+    order: Order = Depends(require_accessible_order),
 ) -> list[OrderGoodsItemOut]:
-    order = db.execute(select(Order).where(Order.id == order_id, Order.client_id == current_user.client_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
     items = (
         db.execute(
             select(OrderGoodsItem)
@@ -1772,11 +1749,8 @@ def create_goods_item(
     payload: OrderGoodsItemCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin")),
+    order: Order = Depends(require_accessible_order),
 ) -> OrderGoodsItemOut:
-    order = db.execute(select(Order).where(Order.id == order_id, Order.client_id == current_user.client_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
     item = OrderGoodsItem(
         order_id=order_id,
         line_no=payload.line_no,
@@ -1799,11 +1773,8 @@ async def import_declaration_xml(
     message_type: str | None = None,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> DeclarationDataOut:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-
     raw = await file.read()
     try:
         imported = import_customs_xml(raw, override_message_type=message_type)
@@ -1848,10 +1819,8 @@ def generate_declaration_xml(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> GenerateXmlOut:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
     from app.services.exporter_gate import reject_unbound_export
     reject_unbound_export()
 
@@ -1919,6 +1888,7 @@ async def avilda_upload_declaration_xml(
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> AvildaUploadOut:
     """
     FAZ? 1:
@@ -1927,9 +1897,6 @@ async def avilda_upload_declaration_xml(
         POST http://server-as:8085/api/muitinelan/storage/upload
       (patvirtinta tavo testu: HTTP 200 be auth)
     """
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
     from app.services.exporter_gate import reject_unbound_export
     reject_unbound_export()
 
@@ -2078,10 +2045,8 @@ def attach_submission_mrn(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> SubmissionAttemptOut:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=404, detail="order_not_found")
     parsed_attempt_id = _parse_attempt_id(attempt_id)
     attempt = get_by_order_and_id(db, order_id, parsed_attempt_id)
     if attempt is None:
@@ -2135,10 +2100,8 @@ def attach_submission_lrn(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> SubmissionAttemptOut:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=404, detail="order_not_found")
     parsed_attempt_id = _parse_attempt_id(attempt_id)
     attempt = get_by_order_and_id(db, order_id, parsed_attempt_id)
     if attempt is None:
@@ -2191,10 +2154,8 @@ def poll_submission_remote(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> PollRemoteOut:
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=404, detail="order_not_found")
     parsed_attempt_id = _parse_attempt_id(attempt_id)
     attempt = get_by_order_and_id(db, order_id, parsed_attempt_id)
     if attempt is None:
@@ -2349,6 +2310,7 @@ def attach_tradlog2_ie599_as_document(
     dry_run: bool = Query(default=True),
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> dict:
     """
     Phase 2.1:
@@ -2356,10 +2318,6 @@ def attach_tradlog2_ie599_as_document(
     - Find IE599 by MRN in filename
     - Attach as OrderDocument (doc_type=ex1, source=customs)
     """
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=404, detail="Order not found")
-
     stored = load_declaration(order_id)
     if not stored:
         raise HTTPException(status_code=404, detail="Declaration data not found")
@@ -2547,10 +2505,11 @@ def attach_arch01summary_validate_as_document(
     order_id: int,
     request: Request,
     db: Session = Depends(get_db),
-    user=Depends(get_current_user),
+    user: User = Depends(require_roles("admin", "manager")),
     date: str = Query(..., description="YYMMDD folder in ARCH_01SUMMARY (required)"),
     limit: int = Query(default=10, ge=1, le=50),
     dry_run: bool = Query(default=True),
+    order: Order = Depends(require_accessible_order),
 ):
     """
     Phase 2.2:
@@ -2558,12 +2517,6 @@ def attach_arch01summary_validate_as_document(
     - Find *.validate.xml by MRN in content
     - Attach as OrderDocument (doc_type=other, source=customs)
     """
-    require_roles(user, ["admin", "manager"])
-
-    order = db.query(Order).filter(Order.id == order_id).first()
-    if not order:
-        raise HTTPException(status_code=404, detail="order_not_found")
-
     stored = load_declaration(order_id)
     if not stored:
         raise HTTPException(status_code=404, detail="Declaration data not found")
@@ -2598,6 +2551,7 @@ def attach_arch01summary_validate_as_document(
     attached = 0
     skipped = 0
     results: list[dict] = []
+    pending_audit_events: list[dict] = []
 
     storage_root = Path(__file__).resolve().parents[4] / "storage"
 
@@ -2677,6 +2631,7 @@ def fetch_tradlog2_by_mrn(
     limit: int = 10,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> Tradlog2FetchOut:
     """
     Phase 2 MVP:
@@ -2686,10 +2641,6 @@ def fetch_tradlog2_by_mrn(
     """
     if limit < 1 or limit > 50:
         raise HTTPException(status_code=400, detail="limit must be between 1 and 50")
-
-    order = db.execute(select(Order).where(Order.id == order_id)).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
 
     stored = load_declaration(order_id)
     if not stored:
@@ -2792,7 +2743,12 @@ def fetch_tradlog2_by_mrn(
 
 
 @router.get("/orders/{order_id}/validation_reports")
-def get_validation_reports(order_id: int, db=Depends(get_db), user=Depends(require_roles("admin", "manager"))):
+def get_validation_reports(
+    order_id: int,
+    db=Depends(get_db),
+    user=Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
+):
     from app.services.validation_report_access import read_validation_reports
     return read_validation_reports(db, order_id, user)
 
@@ -2805,15 +2761,10 @@ def notify_order_email(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> dict:
     if payload.template not in EMAIL_TEMPLATES:
         raise HTTPException(status_code=400, detail="Invalid template")
-
-    order = db.execute(
-        select(Order).where(Order.id == order_id, Order.client_id == current_user.client_id)
-    ).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
 
     result = send_order_email(
         db=db,
@@ -2838,15 +2789,10 @@ def preview_notify_email(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
+    order: Order = Depends(require_accessible_order),
 ) -> OrderNotifyEmailPreviewOut:
     if payload.template not in EMAIL_TEMPLATES:
         raise HTTPException(status_code=400, detail="Invalid template")
-
-    order = db.execute(
-        select(Order).where(Order.id == order_id, Order.client_id == current_user.client_id)
-    ).scalar_one_or_none()
-    if not order:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
 
     rendered = render_template(
         payload.template,

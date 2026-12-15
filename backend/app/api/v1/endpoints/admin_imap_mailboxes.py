@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.deps import get_db, require_roles
+from app.core.deps import get_db, require_designated_global_mb_admin
 from app.models.imap_mailbox import ImapMailbox
 from app.models.user import User
 from app.schemas.imap_mailbox import ImapMailboxOut, ImapMailboxPatch
@@ -15,7 +15,7 @@ router = APIRouter()
 def admin_list_imap_mailboxes(
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles("admin", "manager")),
+    current_user: User = Depends(require_designated_global_mb_admin),
 ) -> list[ImapMailboxOut]:
     rows = db.execute(select(ImapMailbox).order_by(ImapMailbox.id.asc())).scalars().all()
 
@@ -37,7 +37,7 @@ def admin_patch_imap_mailbox(
     payload: ImapMailboxPatch,
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles("admin", "manager")),
+    current_user: User = Depends(require_designated_global_mb_admin),
 ) -> ImapMailboxOut:
     if payload.is_enabled is None:
         raise HTTPException(status_code=422, detail="Provide is_enabled")

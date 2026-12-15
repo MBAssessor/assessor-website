@@ -4,7 +4,10 @@ import sys
 import unittest
 from datetime import datetime
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
+from fastapi import HTTPException
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 
@@ -12,6 +15,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
+from app.api.v1.endpoints import bap_user_certificates as api  # noqa: E402
 from app.schemas.bap_user_certificates import BapUserCertRequestCreate  # noqa: E402
 
 
@@ -261,6 +265,76 @@ class TestBapUserCertificatesService(unittest.TestCase):
         self.assertEqual(result[1], result[5])  # subject_given_name == first_name
         self.assertEqual(result[2], result[6])  # subject_surname == last_name
         self.assertEqual(result[3], result[7])  # san_email == email
+
+
+class TestBapCertificateTenantScope(unittest.TestCase):
+    class FakeResult:
+        def __init__(self, row=None):
+            self.row = row
+
+        def scalar_one_or_none(self):
+            return self.row
+
+        def scalars(self):
+            return self
+
+        def all(self):
+            return []
+
+    class FakeDb:
+        def __init__(self, row=None):
+            self.row = row
+            self.query = None
+
+        def execute(self, query):
+            self.query = str(query)
+            return TestBapCertificateTenantScope.FakeResult(self.row)
+
+    def test_request_lookup_rejects_foreign_tenant(self):
+        row = SimpleNamespace(client_id=99)
+        db = self.FakeDb(row)
+        user = SimpleNamespace(client_id=42)
+
+        with patch.object(api, "can_access_client", return_value=False) as access:
+            with self.assertRaises(HTTPException) as denied:
+                api._get_bap_cert_request(db, user, 7)
+
+        self.assertEqual(denied.exception.status_code, 404)
+        access.assert_called_once_with(user, 99, staff_only=True, db=db)
+
+    def test_request_lookup_preserves_authorized_access(self):
+        row = SimpleNamespace(client_id=42)
+        db = self.FakeDb(row)
+        user = SimpleNamespace(client_id=42)
+
+        with patch.object(api, "can_access_client", return_value=True):
+            self.assertIs(api._get_bap_cert_request(db, user, 7), row)
+
+    def test_list_scopes_ordinary_staff_to_client(self):
+        db = self.FakeDb()
+        user = SimpleNamespace(client_id=42)
+
+        with (
+            patch.object(api, "can_access_client", return_value=True),
+            patch.object(api, "is_designated_global_mb_admin", return_value=False),
+        ):
+            result = api.list_bap_cert_requests(db=db, current_user=user)
+
+        self.assertEqual(result.items, [])
+        self.assertIn("bap_user_cert_requests.client_id =", db.query)
+
+    def test_list_preserves_designated_global_access(self):
+        db = self.FakeDb()
+        user = SimpleNamespace(client_id=42)
+
+        with (
+            patch.object(api, "can_access_client", return_value=True),
+            patch.object(api, "is_designated_global_mb_admin", return_value=True),
+        ):
+            result = api.list_bap_cert_requests(db=db, current_user=user)
+
+        self.assertEqual(result.items, [])
+        self.assertNotIn("WHERE", db.query)
 
 
 if __name__ == "__main__":

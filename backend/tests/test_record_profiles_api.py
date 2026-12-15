@@ -156,16 +156,35 @@ class TestRecordProfilesApi(unittest.TestCase):
         self.assertEqual(len(out), 1)
         self.assertEqual(out[0].name, "mine")
 
-    def test_list_profiles_rbac_admin_sees_shared_and_own(self) -> None:
+    def test_list_profiles_rbac_manager_sees_shared_and_own_for_client(self) -> None:
         self._insert_profile(client_id=1, owner_user_id=10, name="mine", is_shared=False)
         self._insert_profile(client_id=1, owner_user_id=11, name="shared", is_shared=True)
         self._insert_profile(client_id=1, owner_user_id=12, name="private-other", is_shared=False)
+        self._insert_profile(client_id=2, owner_user_id=20, name="other-client-shared", is_shared=True)
         with self.SessionLocal() as db:
-            out = list_record_profiles(db=db, current_user=_User(id=10, client_id=1, role=_Role("admin")))
+            out = list_record_profiles(db=db, current_user=_User(id=10, client_id=1, role=_Role("manager")))
         names = {item.name for item in out}
         self.assertIn("mine", names)
         self.assertIn("shared", names)
         self.assertNotIn("private-other", names)
+        self.assertNotIn("other-client-shared", names)
+
+    def test_update_profile_hides_other_client_shared_profile(self) -> None:
+        profile_id = self._insert_profile(client_id=2, owner_user_id=20, name="other-client", is_shared=True)
+        with self.SessionLocal() as db:
+            with self.assertRaises(HTTPException) as ctx:
+                update_record_profile(
+                    profile_id=profile_id,
+                    payload=RecordProfileUpdateIn(name="disclosed"),
+                    request=_request(f"/api/records/profiles/{profile_id}"),
+                    db=db,
+                    current_user=_User(id=10, client_id=1, role=_Role("manager")),
+                )
+            stored_name = db.execute(
+                text("SELECT name FROM list_profiles WHERE id = :profile_id"), {"profile_id": profile_id}
+            ).scalar_one()
+        self.assertEqual(ctx.exception.status_code, 404)
+        self.assertEqual(stored_name, "other-client")
 
     def test_update_profile_generates_audit(self) -> None:
         profile_id = self._insert_profile(client_id=1, owner_user_id=1, name="old", is_shared=False)

@@ -7,7 +7,9 @@ from fastapi.responses import Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.client_resource_access import can_access_client
 from app.core.deps import get_db, require_roles
+from app.core.global_mb_policy import is_designated_global_mb_admin
 from app.domain.bap.storage import save_bap_file, get_artifact_path, list_request_artifacts, BapStorageError, BapFileTooLarge, BapUnsupportedFileType
 from app.domain.bap.windows_package import add_windows_helper
 from app.models.audit_log import AuditLog
@@ -32,6 +34,30 @@ from app.services.audit import log_event
 router = APIRouter()
 
 
+def _get_bap_cert_request(
+    db: Session,
+    current_user: User,
+    request_id: int,
+) -> BapUserCertRequest:
+    cert_req = db.execute(
+        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
+    ).scalar_one_or_none()
+
+    if not cert_req or not can_access_client(
+        current_user, cert_req.client_id, staff_only=True, db=db
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={
+                "code": "BAP_REQUEST_NOT_FOUND",
+                "message": "Prašymas nerastas",
+                "hint": "Patikrinkite request_id",
+            },
+        )
+
+    return cert_req
+
+
 @router.post("/admin/bap-cert-requests", response_model=BapUserCertRequestOut, status_code=status.HTTP_201_CREATED)
 def create_bap_cert_request(
     payload: BapUserCertRequestCreate,
@@ -40,6 +66,11 @@ def create_bap_cert_request(
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> BapUserCertRequestOut:
     """Create a new BAP user certificate request."""
+    if not can_access_client(
+        current_user, current_user.client_id, staff_only=True, db=db
+    ):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
+
     cert_req = BapUserCertRequest(
         client_id=current_user.client_id,
         created_by_user_id=current_user.id,
@@ -83,10 +114,16 @@ def list_bap_cert_requests(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> BapUserCertRequestList:
-    """List all BAP user certificate requests."""
-    rows = db.execute(
-        select(BapUserCertRequest).offset(skip).limit(limit)
-    ).scalars().all()
+    """List accessible BAP user certificate requests."""
+    if not can_access_client(
+        current_user, current_user.client_id, staff_only=True, db=db
+    ):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
+
+    stmt = select(BapUserCertRequest)
+    if not is_designated_global_mb_admin(current_user):
+        stmt = stmt.where(BapUserCertRequest.client_id == current_user.client_id)
+    rows = db.execute(stmt.offset(skip).limit(limit)).scalars().all()
 
     return BapUserCertRequestList(
         items=[BapUserCertRequestOut.model_validate(r) for r in rows],
@@ -101,19 +138,7 @@ def get_bap_cert_request(
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> BapUserCertRequestOut:
     """Get a specific BAP user certificate request by ID."""
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     return BapUserCertRequestOut.model_validate(cert_req)
 
@@ -127,19 +152,7 @@ def generate_bap_cert_request(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> BapUserCertGenerateResponse:
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     if payload.generator_mode not in ("windows_inf", "openssl_linux"):
         raise HTTPException(
@@ -190,19 +203,7 @@ async def upload_crt_bap_cert_request(
     current_user: User = Depends(require_roles("admin", "manager")),
 ):
     """Upload CRT certificate file for BAP certificate request."""
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     if not file.filename or not file.filename.strip():
         raise HTTPException(
@@ -298,19 +299,7 @@ async def upload_csr_bap_cert_request(
     current_user: User = Depends(require_roles("admin", "manager")),
 ):
     """Upload CSR certificate signing request file for BAP certificate request."""
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     try:
         info = await save_bap_file(request_id, "csr", file)
@@ -337,19 +326,7 @@ def generate_pfx_bap_cert_request(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ) -> BapUserCertGeneratePfxResponse:
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     response = BapUserCertGeneratePfxResponse(
         request_id=request_id,
@@ -410,19 +387,7 @@ OID=1.3.6.1.5.5.7.3.2
 
 @router.get("/admin/bap-cert-requests/{request_id}/bundle")
 def get_bap_cert_request_bundle(request_id: int, request: Request = None, db: Session = Depends(get_db), current_user: User = Depends(require_roles("admin", "manager"))):
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     bundle_filename = f"bap_cert_{request_id}_bundle.zip"
     bundle_entries = [f"bap_cert_{request_id}.inf"]
@@ -497,19 +462,7 @@ def get_bap_cert_request_bundle(request_id: int, request: Request = None, db: Se
 # Phase 28A.3 Windows INF generator scaffold
 @router.get("/admin/bap-cert-requests/{request_id}/artifacts/windows-inf", response_model=BapUserCertWindowsInfResponse)
 def get_bap_cert_request_windows_inf(request_id: int, request: Request = None, db: Session = Depends(get_db), current_user: User = Depends(require_roles("admin", "manager"))):
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     if cert_req.generator_mode != "windows_inf":
         raise HTTPException(
@@ -562,19 +515,7 @@ def get_bap_cert_request_windows_inf_instructions(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ):
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     if cert_req.generator_mode != "windows_inf":
         raise HTTPException(
@@ -631,19 +572,7 @@ def download_bap_cert_windows_inf(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ):
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     if cert_req.generator_mode != "windows_inf":
         raise HTTPException(
@@ -694,19 +623,7 @@ def get_bap_cert_request_setup_wizard(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin", "manager")),
 ):
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     # Determine current step based on generation_meta_json
     meta = cert_req.generation_meta_json or {}
@@ -767,19 +684,7 @@ def get_bap_cert_request_setup_wizard(
 
 @router.get("/admin/bap-cert-requests/{request_id}/artifacts/{artifact_name}", response_model=BapUserCertArtifactResponse)
 def get_bap_cert_request_artifact(request_id: int, artifact_name: str, request: Request = None, db: Session = Depends(get_db), current_user: User = Depends(require_roles("admin", "manager"))):
-    cert_req = db.execute(
-        select(BapUserCertRequest).where(BapUserCertRequest.id == request_id)
-    ).scalar_one_or_none()
-
-    if not cert_req:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail={
-                "code": "BAP_REQUEST_NOT_FOUND",
-                "message": "Prašymas nerastas",
-                "hint": "Patikrinkite request_id",
-            },
-        )
+    cert_req = _get_bap_cert_request(db, current_user, request_id)
 
     if artifact_name not in ALLOWED_ARTIFACTS:
         raise HTTPException(

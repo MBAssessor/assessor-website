@@ -34,6 +34,7 @@ class _User:
     id: int
     client_id: int
     role: _Role
+    is_active: bool = True
 
 
 def _request(path: str = "/api/records") -> Request:
@@ -50,10 +51,12 @@ def _request(path: str = "/api/records") -> Request:
 class TestRecordsApi(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        from app.models.client import Client
+
         cls.engine = create_engine("sqlite+pysqlite:///:memory:", future=True)
+        Client.__table__.create(cls.engine)
         with cls.engine.begin() as conn:
             conn.execute(text("CREATE TABLE lrn_sequences (year_yy TEXT, user_code TEXT, last_seq INTEGER, PRIMARY KEY(year_yy,user_code))"))
-            conn.execute(text("CREATE TABLE clients (id INTEGER PRIMARY KEY, name TEXT)"))
             conn.execute(text("CREATE TABLE roles (id INTEGER PRIMARY KEY, name TEXT)"))
             conn.execute(
                 text(
