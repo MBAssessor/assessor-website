@@ -108,6 +108,17 @@ class Settings(BaseSettings):
     IMAP_STORAGE_DIR: str = str(_REPO_ROOT / ".runtime" / "storage")
     IMAP_STORAGE_ROOT: str | None = None
     IMAP_INGEST_LOG_SKIPS: bool = True
+    # Persistent physical-byte/job budgets; RAW, TEMP and published copies all
+    # consume capacity. No automatic deletion or reservation refund is enabled.
+    STORAGE_QUOTA_GLOBAL_BYTES: int = 1024 * 1024 * 1024
+    STORAGE_QUOTA_MAILBOX_BYTES: int = 256 * 1024 * 1024
+    STORAGE_QUOTA_SENDER_BYTES: int = 64 * 1024 * 1024
+    STORAGE_QUOTA_CLIENT_BYTES: int = 256 * 1024 * 1024
+    STORAGE_QUOTA_GLOBAL_JOBS: int = 10000
+    STORAGE_QUOTA_MAILBOX_JOBS: int = 2000
+    STORAGE_QUOTA_SENDER_JOBS: int = 500
+    STORAGE_QUOTA_CLIENT_JOBS: int = 2000
+    STORAGE_QUOTA_MIN_FREE_BYTES: int = 256 * 1024 * 1024
     # Official customs FX tables, separate from immutable iMDAS/NTKS code lists.
     FX_REFERENCE_ENABLED: bool = False
     FX_REFERENCE_DIR: str = str(_REPO_ROOT / ".runtime" / "storage" / "reference-data" / "fx")

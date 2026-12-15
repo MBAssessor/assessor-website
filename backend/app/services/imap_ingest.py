@@ -9,7 +9,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from typing import Iterable
 
-from sqlalchemy import func
+from sqlalchemy import func, update, or_
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -29,6 +29,10 @@ class ImapIngestError(Exception):
     pass
 
 
+class PermanentMimeError(ImapIngestError):
+    """Only deterministic message-content rejection, never storage/DB errors."""
+
+
 class ImapIngestService:
     """
     Deterministic IMAP ingest service (no AI).
@@ -46,6 +50,7 @@ class ImapIngestService:
         use_ssl: bool = True,
         use_starttls: bool = False,
         timeout_seconds: int | None = None,
+        mailbox_id: int | None = None,
     ) -> None:
         self.host = host
         self.port = port
@@ -56,6 +61,8 @@ class ImapIngestService:
         self.use_ssl = use_ssl
         self.use_starttls = use_starttls
         self.timeout_seconds = timeout_seconds
+        self.mailbox_id = mailbox_id
+        self.uid_validity = None
 
     @staticmethod
     def _normalize_key_part(value: str | None) -> str:
@@ -65,7 +72,8 @@ class ImapIngestService:
         host = self._normalize_key_part(self.host)
         username = self._normalize_key_part(self.username)
         mailbox = self._normalize_key_part(self.mailbox)
-        return f"imap:{host}:{username}:{mailbox}:{uid}"
+        generation = f":v{self.uid_validity}" if self.uid_validity is not None else ""
+        return f"imap:{host}:{username}:{mailbox}{generation}:{uid}"
 
     @staticmethod
     def _normalize_sender_email(value: str | None) -> str:
@@ -123,29 +131,10 @@ class ImapIngestService:
         *,
         inbound: InboundMessage,
     ) -> int | None:
-        if not settings.INBOUND_AUTO_ASSIGN_CLIENT:
-            return None
-        if inbound.client_id is not None:
-            return None
-
-        suggested_client_id = self._resolve_suggested_client_id(db, inbound.from_email)
-        if suggested_client_id is None:
-            return None
-
-        inbound.client_id = suggested_client_id
-        log_event_system(
-            db,
-            event_type="system.inbound_message.auto_assign_client",
-            client_id=int(suggested_client_id),
-            meta_dict={
-                "message_id": inbound.id,
-                "assigned_client_id": suggested_client_id,
-                "previous_client_id": None,
-                "from_email": inbound.from_email,
-                "reason": "suggested_contact_match",
-            },
-        )
-        return int(suggested_client_id)
+        # A presentation From (including a unique known contact) is not tenant
+        # identity. The legacy feature flag cannot authorize a tenant binding.
+        # Existing permission-checked operator assignment remains available.
+        return None
 
     def _maybe_auto_create_order(
         self,
@@ -342,6 +331,7 @@ class ImapIngestService:
         reason: str,
         msg: Message | None = None,
         extra: dict | None = None,
+        commit: bool = True,
     ) -> None:
         message_id = self._clip(msg.get("Message-ID")) if msg else ""
         subject = self._clip(msg.get("Subject")) if msg else ""
@@ -378,6 +368,7 @@ class ImapIngestService:
             db,
             event_type="admin.imap.message_skipped",
             meta_dict=meta,
+            commit=commit,
         )
 
     # ------------------------
@@ -446,8 +437,10 @@ class ImapIngestService:
             raise ImapIngestError(f"IMAP FETCH failed for UID={uid}")
 
         raw = data[0][1]
-        if not isinstance(raw, bytes) or len(raw) > MAX_MESSAGE_BYTES:
-            raise ImapIngestError("message_size_limit")
+        if not isinstance(raw, bytes):
+            raise ImapIngestError("invalid_imap_fetch_response")
+        if len(raw) > MAX_MESSAGE_BYTES:
+            raise PermanentMimeError("message_size_limit")
         return raw
 
     # ------------------------
@@ -472,6 +465,87 @@ class ImapIngestService:
         db: Session,
         since_uid: int | None,
     ) -> dict[str, int | None]:
+        from app.services.imap_pipeline_recovery import provider_lock
+        # Serialize a mailbox across the independent per-UID progress commits.
+        # UID-level locking alone would allow a later UID to overtake an earlier
+        # one in another process and incorrectly advance the durable cursor.
+        identity = ':'.join(self._normalize_key_part(v) for v in
+                            (self.host, self.username, self.mailbox))
+        with provider_lock(db, "mailbox:" + identity) as check_lease:
+            self._check_mailbox_lease = check_lease
+            try:
+                return self._ingest_locked(db=db, since_uid=since_uid)
+            finally:
+                self._check_mailbox_lease = None
+
+    def _commit_uid(self, db: Session, uid: int) -> None:
+        self._check_mailbox_lease()
+        if self.mailbox_id is not None:
+            from app.models.imap_mailbox import ImapMailbox
+            mailbox = db.get(ImapMailbox, self.mailbox_id)
+            if (mailbox is None or mailbox.host != self.host or mailbox.port != self.port
+                    or mailbox.username != self.username or mailbox.mailbox != self.mailbox):
+                raise ImapIngestError("mailbox_checkpoint_identity_changed")
+            db.execute(update(ImapMailbox).where(
+                ImapMailbox.id == self.mailbox_id,
+                or_(ImapMailbox.last_uid.is_(None), ImapMailbox.last_uid < uid),
+            ).values(last_uid=uid))
+        log_event_system(db, "admin.imap.uid_committed", meta_dict={
+            "mailbox_id": self.mailbox_id, "uid": uid,
+            "provider_message_id": self._provider_message_id(uid),
+            "uid_validity": self.uid_validity,
+        }, commit=False)
+        db.commit()
+
+    def _bind_uid_validity(self, db: Session, imap, since_uid):
+        kind, values = imap.response("UIDVALIDITY")
+        if (kind != "UIDVALIDITY" or not values or len(values) != 1
+                or not isinstance(values[0], bytes) or not values[0].isdigit()
+                or not 1 <= int(values[0]) <= 4294967295):
+            raise ImapIngestError("uid_validity_unavailable")
+        generation = int(values[0])
+        if self.mailbox_id is not None:
+            from app.models.imap_mailbox import ImapMailbox
+            mailbox = db.get(ImapMailbox, self.mailbox_id)
+            if (mailbox is None or mailbox.host != self.host or mailbox.port != self.port
+                    or mailbox.username != self.username or mailbox.mailbox != self.mailbox):
+                raise ImapIngestError("mailbox_checkpoint_identity_changed")
+            if mailbox.uid_validity is None:
+                if mailbox.last_uid is not None or since_uid is not None:
+                    raise ImapIngestError("legacy_uid_validity_requires_operator_review")
+                mailbox.uid_validity = generation
+                db.commit()
+            elif mailbox.uid_validity != generation:
+                raise ImapIngestError("uid_validity_changed_requires_operator_review")
+        elif since_uid is not None:
+            raise ImapIngestError("durable_mailbox_checkpoint_required")
+        self.uid_validity = generation
+
+    @staticmethod
+    def _validated_parts(msg, raw_bytes):
+        from app.services.document_pipeline import (
+            MAX_ATTACHMENTS, MAX_FILE_BYTES, MAX_MESSAGE_BYTES, ALLOWED_EXTENSIONS,
+        )
+        if len(raw_bytes) > MAX_MESSAGE_BYTES:
+            raise PermanentMimeError("message_size_limit")
+        parts = [part for part in msg.walk() if not part.is_multipart() and part.get_filename()]
+        if len(parts) > MAX_ATTACHMENTS:
+            raise PermanentMimeError("attachment_count_limit")
+        for part in parts:
+            try:
+                filename = attachment_filename(part)
+            except ValueError as exc:
+                if str(exc) != 'invalid_filename':
+                    raise
+                raise PermanentMimeError('invalid_filename') from exc
+            if Path(filename).suffix.lower() not in ALLOWED_EXTENSIONS:
+                raise PermanentMimeError("unsupported_file_type")
+            payload = part.get_payload(decode=True) or b""
+            if not payload or len(payload) > MAX_FILE_BYTES:
+                raise PermanentMimeError("file_size_limit")
+        return parts
+
+    def _ingest_locked(self, *, db: Session, since_uid: int | None) -> dict:
         """
         Ingest new messages from IMAP.
         Returns last processed UID (or None if nothing processed).
@@ -483,6 +557,7 @@ class ImapIngestService:
 
         try:
             imap = self._connect()
+            self._bind_uid_validity(db, imap, since_uid)
             uids = self._search_uids(imap, since_uid)
             uids_found = len(uids)
             print(f"[imap-ingest] mailbox={self.mailbox} since_uid={since_uid} uids={len(uids)}")
@@ -501,60 +576,64 @@ class ImapIngestService:
                 }
 
             for uid in uids:
+                self._check_mailbox_lease()
                 try:
                     raw_bytes = self._fetch_message(imap, uid)
-                except Exception as exc:
+                except PermanentMimeError as exc:
                     self._log_skip(
                         db,
                         uid=uid,
-                        reason="skip_fetch_failed",
+                        reason="message_size_limit",
                         extra={"error": exc.__class__.__name__},
+                        commit=False,
                     )
                     last_uid = uid
+                    self._commit_uid(db, uid)
                     continue
 
                 try:
                     msg = email.message_from_bytes(raw_bytes)
-                except Exception as exc:
+                except (ValueError, TypeError) as exc:
                     self._log_skip(
                         db,
                         uid=uid,
                         reason="skip_parse_error",
                         extra={"error": exc.__class__.__name__},
+                        commit=False,
                     )
                     last_uid = uid
+                    self._commit_uid(db, uid)
                     continue
 
                 provider_message_id = self._provider_message_id(uid)
 
-                # Validate the complete MIME attachment set before any message
-                # row or audit can commit a partial oversized/unsupported mail.
-                from app.services.document_pipeline import (MAX_ATTACHMENTS, MAX_FILE_BYTES,
-                    MAX_MESSAGE_BYTES, ALLOWED_EXTENSIONS)
-                if len(raw_bytes) > MAX_MESSAGE_BYTES:
-                    raise ImapIngestError("message_size_limit")
-                parts = list(self._iter_attachments(msg))
-                if len(parts) > MAX_ATTACHMENTS:
-                    raise ImapIngestError("attachment_count_limit")
-                for part in parts:
-                    filename = attachment_filename(part)
-                    if Path(filename).suffix.lower() not in ALLOWED_EXTENSIONS:
-                        raise ImapIngestError("unsupported_file_type")
-                    payload = part.get_payload(decode=True) or b""
-                    if not payload or len(payload) > MAX_FILE_BYTES:
-                        raise ImapIngestError("file_size_limit")
+                # Only this pure message-validation boundary is permanently
+                # rejected. Storage, DB, recovery and locking errors below must
+                # still stop intake; they must never become poison-mail skips.
+                try:
+                    parts = self._validated_parts(msg, raw_bytes)
+                except PermanentMimeError as exc:
+                    db.rollback()
+                    reason = str(exc)
+                    self._log_skip(db, uid=uid, reason=reason,
+                                   extra={"provider_message_id": provider_message_id}, commit=False)
+                    self._commit_uid(db, uid)
+                    last_uid = uid
+                    continue
 
                 from app.services.imap_pipeline_recovery import provider_lock, ingest_message
                 with provider_lock(db, provider_message_id):
                     changed = ingest_message(db, self, msg, raw_bytes, parts, provider_message_id)
                 if not changed:
                     self._log_skip(db, uid=uid, reason="skip_duplicate_or_seen", msg=msg,
-                                   extra={"provider_message_id": provider_message_id})
+                                   extra={"provider_message_id": provider_message_id}, commit=False)
                     last_uid = uid
+                    self._commit_uid(db, uid)
                     continue
 
                 last_uid = uid
                 processed_count += 1
+                self._commit_uid(db, uid)
 
             db.commit()
 

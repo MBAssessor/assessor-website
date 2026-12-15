@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, Integer, String
+from sqlalchemy import BigInteger, DateTime, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.session import Base
@@ -19,7 +19,8 @@ class ImapMailbox(Base):
     username: Mapped[str] = mapped_column(String(255), nullable=False)
     mailbox: Mapped[str] = mapped_column(String(255), nullable=False, default="INBOX")
 
-    last_uid: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    last_uid: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    uid_validity: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
 
     is_enabled: Mapped[int] = mapped_column(Integer, nullable=False, default=1)  # 1/0 for SQLite
 

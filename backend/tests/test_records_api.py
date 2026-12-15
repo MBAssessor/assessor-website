@@ -55,7 +55,13 @@ class TestRecordsApi(unittest.TestCase):
 
         cls.engine = create_engine("sqlite+pysqlite:///:memory:", future=True)
         Client.__table__.create(cls.engine)
+        from app.models.order_submission import OrderSubmission
+        OrderSubmission.__table__.create(cls.engine)
         with cls.engine.begin() as conn:
+            conn.execute(text('''CREATE TABLE order_submission_attempts (
+                id INTEGER PRIMARY KEY, order_submission_id INTEGER, attempt_no INTEGER,
+                mode TEXT, provider TEXT, provider_ok BOOLEAN, provider_error_code TEXT,
+                created_at DATETIME)'''))
             conn.execute(text("CREATE TABLE lrn_sequences (year_yy TEXT, user_code TEXT, last_seq INTEGER, PRIMARY KEY(year_yy,user_code))"))
             conn.execute(text("CREATE TABLE roles (id INTEGER PRIMARY KEY, name TEXT)"))
             conn.execute(
@@ -525,7 +531,7 @@ class TestRecordsApi(unittest.TestCase):
             self.assertEqual(getattr(ctx.exception, "status_code", None), 404)
 
     def test_archive_record_audit_created_only_once(self) -> None:
-        record_id = self._insert_record(client_id=2, record_type="EX", status="ready")
+        record_id = self._insert_record(client_id=1, record_type="EX", status="ready")
         with self.SessionLocal() as db:
             archive_record(
                 record_id=record_id,
@@ -545,6 +551,16 @@ class TestRecordsApi(unittest.TestCase):
             self.assertEqual(len(rows), 1)
             meta = json.loads(str(rows[0][1])) if rows[0][1] else {}
             self.assertEqual(int(meta.get("record_id") or 0), record_id)
+
+    def test_foreign_manager_cannot_archive_or_emit_success_audit(self) -> None:
+        record_id = self._insert_record(client_id=2, record_type="EX", status="ready")
+        with self.SessionLocal() as db:
+            with self.assertRaises(Exception) as ctx:
+                archive_record(record_id=record_id, request=_request(), db=db,
+                               current_user=_User(id=7, client_id=1, role=_Role("manager")))
+            self.assertEqual(ctx.exception.status_code, 404)
+            self.assertFalse(db.execute(text("SELECT is_archived FROM records WHERE id=:id"), {'id':record_id}).scalar_one())
+            self.assertEqual(db.execute(text("SELECT COUNT(*) FROM audit_log")).scalar_one(), 0)
 
     def test_link_document_generates_audit(self) -> None:
         record_id = self._insert_record(client_id=1, record_type="IM", status="draft")

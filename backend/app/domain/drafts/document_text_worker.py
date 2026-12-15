@@ -16,6 +16,7 @@ import hashlib
 from uuid import uuid4
 
 MAX_TEXT = 100_000
+MAX_NORMALIZED_ARTIFACT_BYTES = 25 * 1024 * 1024
 MAX_XML = 8 * 1024 * 1024
 MAX_EXPANDED = 24 * 1024 * 1024
 MAX_CELLS = 20_000
@@ -226,6 +227,13 @@ def _row_text(values):
     return " ".join(value for value in values if value)
 
 
+class _BoundedArtifactBuffer(io.BytesIO):
+    def write(self, data):
+        if self.tell() + len(data) > MAX_NORMALIZED_ARTIFACT_BYTES:
+            raise ValueError('normalized_artifact_size_limit')
+        return super().write(data)
+
+
 def image_ocr(data, artifact_directory=None):
     from PIL import Image, ImageOps
     Image.MAX_IMAGE_PIXELS = 16_000_000
@@ -235,8 +243,14 @@ def image_ocr(data, artifact_directory=None):
         image = ImageOps.exif_transpose(source).convert("RGB")
     normalized = None
     if artifact_directory:
-        target = Path(artifact_directory) / ("normalized_" + uuid4().hex + ".pdf")
-        image.save(target, "PDF", resolution=150.0)
+        target = Path(artifact_directory) / 'normalized.pdf'
+        # Complete encoding is bounded BEFORE any persistent bytes are written.
+        with _BoundedArtifactBuffer() as encoded:
+            image.save(encoded, "PDF", resolution=150.0)
+            with target.open('xb') as destination:
+                destination.write(encoded.getbuffer())
+                destination.flush()
+                os.fsync(destination.fileno())
         os.chmod(target, 0o600)
         normalized = {"filename": target.name, "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                       "source_sha256": hashlib.sha256(data).hexdigest(), "size_bytes": target.stat().st_size}
